@@ -34,9 +34,13 @@ application into an **asset graph**, attacks it, and produces an
 
 ## Quickstart (no credentials, no GPU)
 
+Full step-by-step guide: **[docs/running-locally.md](docs/running-locally.md)**.
+
 ```powershell
 pip install -e .[dev]
-ablab run http://localhost:8080 --mock-llm   # uses the deterministic mock LLM
+python -m pytest tests -q                          # 24 tests, no target needed
+docker compose -f lab/docker-compose.crapi.yml up -d   # crAPI lab on :8888
+python -m ablab.cli run http://localhost:8888 --mock-llm   # deterministic mock LLM
 ```
 
 The mock LLM drives the full pipeline (recon → plan → swarm → validate →
@@ -44,12 +48,15 @@ report) so the core flow is testable end-to-end offline. Run artifacts land in
 `.ablab/runs/<ts>/`: `events.jsonl`, `findings.jsonl`, `asset-graph.json`,
 `report.md`.
 
+> On Windows the `ablab` script can install to a `Scripts` dir that isn't on
+> `PATH`; the `python -m ablab.cli` form used here works everywhere.
+
 ## Real targets
 
 ```powershell
 docker compose -f lab/docker-compose.crapi.yml up -d          # crAPI on :8888
 docker compose -f lab/docker-compose.crapi.yml --profile xss up -d  # + Juice Shop :3000
-ablab run http://localhost:8888
+python -m ablab.cli run http://localhost:8888
 ```
 
 ## LLM backends
@@ -65,9 +72,12 @@ Copy `.env.example` → `.env` and fill in:
 ## HUD
 
 ```powershell
-ablab serve            # API + WebSocket on :8000 (serves web/dist when built)
+python -m ablab.cli serve   # API + WebSocket on :8000 (serves web/dist when built)
 cd web; npm install; npm run dev   # HUD dev server on :5173
 ```
+
+No backend? Replay a canned run at
+`http://localhost:5173/?replay=/replay/sample-run.jsonl`.
 
 ## Microsoft Agent Framework
 
@@ -90,6 +100,6 @@ the same roles can run as MAF `ChatAgent`s against the same endpoints
 | `web/` | React HUD (react-flow asset graph, attack feed) |
 | `infra/` | Bicep + cloud-init for the GPU VM + vLLM gateway |
 | `lab/` | docker-compose for crAPI + Juice Shop |
-| `docs/` | event schema, GPU endpoint guide |
+| `docs/` | [local run guide](docs/running-locally.md), event schema, GPU endpoint guide |
 
 Inspired by [ARTEX](https://github.com/BaaRai/ARTEX) (AGPL-3.0) — evidence-backed findings, scope enforcement.
