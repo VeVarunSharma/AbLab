@@ -27,6 +27,9 @@ class EndpointConfig(BaseModel):
     base_url: str
     api_key: str = "not-needed"
     model: str
+    # True → authenticate with an Entra ID token per call (Foundry accounts
+    # with disableLocalAuth=true). False → static Bearer api_key.
+    use_entra: bool = False
 
 
 class Settings(BaseModel):
@@ -92,13 +95,37 @@ class Settings(BaseModel):
                 model=self.abliterated_model,
             )
         if backend == ModelBackend.FOUNDRY:
+            # Key auth if a key is configured, otherwise fall back to Entra ID
+            # (required on accounts with disableLocalAuth=true).
             return EndpointConfig(
                 base_url=self.foundry_endpoint,
                 api_key=self.foundry_api_key,
                 model=self.foundry_model,
+                use_entra=not self.foundry_api_key,
             )
         raise ValueError("mock backend has no endpoint")
 
 
+def _load_dotenv(path: Path) -> None:
+    """Minimal .env loader: KEY=VALUE lines, '#' comments, optional quotes.
+
+    Real environment variables always win over .env entries.
+    """
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and not value:
+            continue  # empty value in .env means "unset", not "empty string"
+        if key:
+            os.environ.setdefault(key, value)
+
+
 def load_settings() -> Settings:
+    _load_dotenv(Path.cwd() / ".env")
     return Settings()

@@ -54,7 +54,10 @@ class ModelRouter:
                         "AZURE_AI_FOUNDRY_* env vars or run with --mock-llm"
                     )
                 self._clients[backend] = OpenAICompatClient(
-                    base_url=ep.base_url, api_key=ep.api_key, model=ep.model
+                    base_url=ep.base_url,
+                    api_key=ep.api_key,
+                    model=ep.model,
+                    use_entra=ep.use_entra,
                 )
         return self._clients[backend]
 

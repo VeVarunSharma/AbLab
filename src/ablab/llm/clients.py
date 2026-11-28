@@ -22,19 +22,54 @@ class ChatClient(Protocol):
 
 
 class OpenAICompatClient:
-    def __init__(self, base_url: str, api_key: str, model: str, timeout: float = 120.0) -> None:
+    """OpenAI-compatible /chat/completions client.
+
+    Auth is either a static API key (vLLM gateway, key-enabled Foundry) or
+    Microsoft Entra ID (Foundry accounts with disableLocalAuth=true): pass
+    use_entra=True and tokens are fetched via azure-identity's
+    DefaultAzureCredential (az login, managed identity, env vars, ...).
+    The credential caches and refreshes tokens internally.
+    """
+
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str,
+        model: str,
+        timeout: float = 120.0,
+        *,
+        use_entra: bool = False,
+        entra_scope: str = "https://cognitiveservices.azure.com/.default",
+    ) -> None:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
-        self._client = httpx.AsyncClient(
-            timeout=timeout,
-            headers={"Authorization": f"Bearer {api_key}"},
-        )
+        self._use_entra = use_entra
+        self._scope = entra_scope
+        self._credential: Any = None
+        headers = {} if use_entra else {"Authorization": f"Bearer {api_key}"}
+        self._client = httpx.AsyncClient(timeout=timeout, headers=headers)
+
+    async def _entra_headers(self) -> dict[str, str]:
+        if self._credential is None:
+            try:
+                from azure.identity.aio import DefaultAzureCredential
+            except ImportError as exc:
+                raise RuntimeError(
+                    "Foundry endpoint has key auth disabled (disableLocalAuth); "
+                    "install azure-identity (`pip install 'ablab[foundry]'`) and "
+                    "sign in (`az login`) to use Entra ID tokens"
+                ) from exc
+            self._credential = DefaultAzureCredential()
+        token = await self._credential.get_token(self._scope)
+        return {"Authorization": f"Bearer {token.token}"}
 
     async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2) -> str:
+        headers = await self._entra_headers() if self._use_entra else {}
         resp = await self._client.post(
             f"{self.base_url}/chat/completions",
             json={"model": self.model, "messages": messages, "temperature": temperature},
+            headers=headers,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -42,6 +77,8 @@ class OpenAICompatClient:
 
     async def close(self) -> None:
         await self._client.aclose()
+        if self._credential is not None:
+            await self._credential.close()
 
 
 def extract_json(text: str) -> Any:
