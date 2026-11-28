@@ -67,20 +67,29 @@ docker compose -f lab\docker-compose.crapi.yml up -d
 docker compose -f lab/docker-compose.crapi.yml up -d
 ```
 
-This brings up the full [OWASP crAPI](https://github.com/OWASP/crAPI) stack
-(from `lab/docker-compose.crapi.yml`):
+This brings up the [OWASP crAPI](https://github.com/OWASP/crAPI) stack —
+`lab/docker-compose.crapi.yml` follows the official upstream deployment,
+trimmed for a lab demo (chatbot / chromadb / API-gateway services dropped):
 
-| Service | Port | What |
+| Service | Host port | What |
 |---|---|---|
-| `crapi-web` | **8888** | crAPI web app + API gateway — **the target** |
-| `crapi-identity` | 10001 | identity/auth service |
-| `crapi-community` | 10002 | community service (MongoDB-backed) |
-| `crapi-workshop` | 10003 | workshop service |
+| `crapi-web` | **8888** | crAPI web app + nginx API gateway — **the target** |
 | `mailhog` | 8025 | captured email UI |
-| `mongodb`, `postgres` | internal | datastores (not published) |
+| `crapi-identity` | internal only (:8080) | identity/auth service |
+| `crapi-community` | internal only (:8087) | community service |
+| `crapi-workshop` | internal only (:8000) | workshop service |
+| `mongodb`, `postgresdb` | internal only | datastores (mongo 4.4, postgres 14) |
 
-Verify the target is up by opening <http://localhost:8888>. First boot pulls
-several images, so give it a few minutes.
+Only **8888** (web) and **8025** (mailhog UI) are exposed on the host — all
+backend traffic goes through the nginx gateway on :8888. The backend services
+have healthchecks and `crapi-web` waits for them (`service_healthy`), so first
+boot takes a few minutes: image pulls, then healthchecks (15s interval, up to
+15 retries), then web starts. Verify the target is up by opening
+<http://localhost:8888> — signup/login should work.
+
+The identity service ships two vulnerability feature toggles,
+`ENABLE_SHELL_INJECTION` and `ENABLE_LOG4J` (both `"false"` in the compose
+file — flip to `"true"` if you want those vuln classes live).
 
 Optional — add [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
 on <http://localhost:3000> via the `xss` compose profile:
@@ -276,8 +285,21 @@ Install the extra with `pip install ablab[maf]`, or use the default
 `--engine native`. The MAF path is experimental on Python 3.14.
 
 **`docker compose` pulls are slow / crAPI not ready** — first `up -d` pulls
-the mongo, postgres, mailhog, and four crAPI images. Wait until
-<http://localhost:8888> loads before starting a run.
+the mongo, postgres, mailhog, and four crAPI images, then the identity /
+community / workshop healthchecks (15s interval, up to 15 retries each) must
+pass before `crapi-web` starts. Wait until <http://localhost:8888> loads and
+signup/login work before starting a run.
+
+**502 Bad Gateway from :8888 after restarting backend services** — the
+`crapi-web` nginx pins upstream container IPs at startup. Compose starts web
+only once the backends are `service_healthy`, but if you restart
+`crapi-identity` / `crapi-community` / `crapi-workshop` afterwards they can
+come back on new IPs and web keeps proxying to the stale ones. Restart web to
+re-pin:
+
+```powershell
+docker compose -f lab\docker-compose.crapi.yml restart crapi-web
+```
 
 **Garbled box-drawing characters in an old Windows console** — the CLI
 reconfigures stdout/stderr to UTF-8 on Windows automatically; if your terminal
