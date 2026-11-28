@@ -1,0 +1,34 @@
+# AbLab GPU endpoint - Caddy reverse proxy.
+#
+# Default: self-signed ("tls internal") cert, so clients must pass -k / verify=False
+# or pin the cert. The endpoint is still encrypted and still behind bearer auth.
+
+:443 {
+	tls internal
+
+	reverse_proxy 127.0.0.1:8100
+
+	# vLLM generations can be long; don't let the proxy time them out.
+	servers {
+		timeouts {
+			read_body 30s
+			write 0
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Production option: real domain + Let's Encrypt (automatic HTTPS).
+# 1. Point a DNS A record (e.g. llm-lab.example.com) at the VM's public IP.
+# 2. Replace the block above with:
+#
+# llm-lab.example.com {
+# 	tls ops@example.com            # ACME account email (optional but recommended)
+# 	reverse_proxy 127.0.0.1:8100
+# }
+#
+# 3. sudo systemctl reload caddy
+# Caddy obtains and renews the certificate automatically. Port 443 is already
+# open in the NSG; port 80 is only needed if you use the HTTP-01 challenge with
+# an ISP that intercepts 80 - the default TLS-ALPN-01 challenge works over 443.
+# ---------------------------------------------------------------------------

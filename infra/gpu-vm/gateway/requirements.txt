@@ -1,0 +1,8 @@
+# AbLab gateway runtime dependencies (pinned floors only; the gateway is tiny).
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+
+# Test-only (not installed on the VM):
+#   pip install pytest respx
+#   python -m pytest test_gateway.py

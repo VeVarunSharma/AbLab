@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "vmName": {
+      "value": "ablab-gpu-vm"
+    },
+    "adminUsername": {
+      "value": "azureuser"
+    },
+    "sshPublicKey": {
+      "value": "REPLACE_WITH_YOUR_SSH_PUBLIC_KEY e.g. ssh-ed25519 AAAAC3NzaC... you@host"
+    },
+    "allowedSshCidr": {
+      "value": "REPLACE_WITH_YOUR_IP/32 e.g. 203.0.113.10/32"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "vmSize": {
+      "value": "Standard_NC24ads_A100_v4"
+    }
+  }
+}

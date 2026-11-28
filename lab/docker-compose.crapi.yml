@@ -1,0 +1,94 @@
+# crAPI (Completely Ridiculous API) — primary AbLab target.
+# Adapted from the official crAPI deployment (github.com/OWASP/crAPI,
+# Apache-2.0). Exposes the API gateway on http://localhost:8888.
+#
+#   docker compose -f lab/docker-compose.crapi.yml up -d
+#   docker compose -f lab/docker-compose.crapi.yml --profile xss up -d   # + Juice Shop
+
+services:
+  mongodb:
+    image: mongo:4.4
+    restart: always
+    volumes:
+      - mongodb-data:/data/db
+
+  postgres:
+    image: postgres:13
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: crapi
+      POSTGRES_DB: crapi
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    restart: always
+    ports:
+      - "8025:8025"
+
+  crapi-identity:
+    image: crapi/crapi-identity:latest
+    restart: always
+    depends_on: [postgres, mailhog]
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASS: crapi
+      SMTP_HOST: mailhog
+      SMTP_PORT: 1025
+    ports:
+      - "10001:8080"
+
+  crapi-community:
+    image: crapi/crapi-community:latest
+    restart: always
+    depends_on: [mongodb]
+    environment:
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: 27017
+      MONGO_DB_NAME: crapi
+      MONGO_DB_USER: mongoadmin
+      MONGO_DB_PASSWORD: secret
+      IDENTITY_VERIFY: http://crapi-identity:8080
+    ports:
+      - "10002:8080"
+
+  crapi-workshop:
+    image: crapi/crapi-workshop:latest
+    restart: always
+    depends_on: [postgres, crapi-identity]
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASS: crapi
+      IDENTITY_VERIFY: http://crapi-identity:8080
+    ports:
+      - "10003:8000"
+
+  crapi-web:
+    image: crapi/crapi-web:latest
+    restart: always
+    depends_on: [crapi-identity, crapi-community, crapi-workshop]
+    environment:
+      IDENTITY_SERVICE: http://crapi-identity:8080
+      COMMUNITY_SERVICE: http://crapi-community:8080
+      WORKSHOP_SERVICE: http://crapi-workshop:8000
+    ports:
+      - "8888:80"
+
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    profiles: ["xss"]
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  mongodb-data:
+  postgres-data:

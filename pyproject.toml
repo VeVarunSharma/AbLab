@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ablab"
+version = "0.1.0"
+description = "AbLab - agentic penetration-testing swarm: asset-graph recon, Microsoft Agent Framework attack swarm, evidence-backed findings."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "websockets>=12",
+    "rich>=13",
+    "typer>=0.12",
+    "jinja2>=3.1",
+    "tenacity>=8.2",
+]
+
+[project.optional-dependencies]
+# Microsoft Agent Framework (preview). Installed separately to keep the core
+# loop runnable without it (mock LLM mode).
+maf = ["agent-framework-core"]
+# Azure AI Foundry open-model access (serverless endpoints).
+foundry = ["azure-ai-inference>=1.0.0b9", "azure-identity>=1.16"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.4", "respx>=0.21"]
+
+[project.scripts]
+ablab = "ablab.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "RUF", "B", "BLE", "S", "PYI"]
+ignore = [
+    # Typer's idiomatic Argument()/Option() defaults trigger B008.
+    "B008",
+    # A scanner must never let one probe/finding kill a run: broad excepts
+    # around individual attempts and UI subscribers are deliberate.
+    "BLE001", "S110", "S112",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # asserts are the point of tests
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
