@@ -37,9 +37,11 @@ class RunResult:
 
 
 class EngagementWorkflow:
-    def __init__(self, targets: list[str], settings: Settings | None = None) -> None:
+    def __init__(self, targets: list[str], settings: Settings | None = None,
+                 engine: str = "native") -> None:
         self.settings = settings or load_settings()
         self.targets = targets
+        self.engine = engine
         self.scope = ScopeGuard.for_targets(targets)
         run_dir = self.settings.runs_dir / time.strftime("%Y%m%d-%H%M%S")
         self.bus = EventBus(persist_path=run_dir / "events.jsonl")
@@ -60,7 +62,10 @@ class EngagementWorkflow:
     # -- phases -------------------------------------------------------------
     async def run(self) -> RunResult:
         started = time.perf_counter()
-        router = ModelRouter(self.settings)
+        router: ModelRouter = ModelRouter(self.settings)
+        if self.engine == "maf":
+            from ablab.agents.maf_adapter import MafRouter
+            router = MafRouter(router)  # type: ignore[assignment]
         result = RunResult(run_id=self.bus.run_id, graph=self.graph)
         try:
             async with ScopedHttpClient(self.scope, timeout=self.settings.request_timeout_s) as http:

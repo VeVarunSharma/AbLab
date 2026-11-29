@@ -135,11 +135,16 @@ Multiple targets can be passed as separate arguments
 
 ### Optional: Microsoft Agent Framework engine
 
-`--engine maf` runs the same roles as MAF `ChatAgent`s instead of the built-in
-executor. It requires the extra `pip install ablab[maf]`
-(`agent-framework-core`) — **experimental and unverified on Python 3.14**;
-without the package the CLI exits with a clear error telling you to install it
-or use `--engine native` (the default).
+`--engine maf` runs the LLM-backed roles (planner, exploit agents, validator,
+reporter) as real MAF `Agent`s instead of the built-in executor. It requires
+the extra `pip install ablab[maf]` (`agent-framework-core`; verified on
+Python 3.14 with agent-framework-core 1.22). Each MAF agent's chat client is a
+thin bridge onto AbLab's routed client, so Entra auth, custom TLS, and the
+benign/adversarial model split apply unchanged — only the agent runtime
+differs (MAF sessions/middleware/telemetry). Without the package the CLI
+exits with a clear error telling you to install it or use `--engine native`
+(the default). `--engine maf --mock-llm` also works and is covered by a
+dedicated end-to-end test.
 
 ## 5. HUD (React heads-up display)
 
@@ -331,7 +336,7 @@ copy `.env.example` to `.env` and fill in the Foundry / abliterated values
 
 **`agent-framework-core is not installed`** — you passed `--engine maf`.
 Install the extra with `pip install ablab[maf]`, or use the default
-`--engine native`. The MAF path is experimental on Python 3.14.
+`--engine native`. Verified on Python 3.14 with agent-framework-core 1.22.
 
 **`docker compose` pulls are slow / crAPI not ready** — first `up -d` pulls
 the mongo, postgres, mailhog, and four crAPI images, then the identity /

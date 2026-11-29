@@ -62,6 +62,20 @@ async def test_full_engagement_mock_llm(vuln_server: str, tmp_path, monkeypatch)
 
 
 @pytest.mark.asyncio
+async def test_full_engagement_maf_engine(vuln_server: str, tmp_path, monkeypatch) -> None:
+    """Same loop, but role clients run as MAF agents over the mock LLM."""
+    pytest.importorskip("agent_framework")
+    monkeypatch.setenv("ABLAB_MOCK_LLM", "1")
+    monkeypatch.setenv("ABLAB_RUNS_DIR", str(tmp_path / "runs"))
+
+    workflow = EngagementWorkflow([vuln_server], settings=Settings(), engine="maf")
+    result = await workflow.run()
+
+    assert result.report_path and result.report_path.exists()
+    assert any(f.confirmed for f in result.findings)
+
+
+@pytest.mark.asyncio
 async def test_scope_guard_blocks_out_of_scope_url(vuln_server: str, tmp_path, monkeypatch) -> None:
     """Even if the LLM/crawler tried to leave scope, the HTTP client refuses."""
     from ablab.scope import ScopeGuard, ScopeViolation

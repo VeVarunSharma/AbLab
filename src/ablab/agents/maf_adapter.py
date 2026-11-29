@@ -1,9 +1,11 @@
 """Microsoft Agent Framework (MAF) integration.
 
-When `agent-framework-core` is installed, the swarm's LLM-backed roles run as
-MAF ``ChatAgent``s with our OpenAI-compatible clients — the abliterated vLLM
-gateway and Foundry serverless endpoints plug in through
-``agent_framework.openai.OpenAIChatClient(base_url=...)``.
+When `agent-framework-core` is installed and the workflow runs with
+``engine="maf"``, every LLM-backed role (planner, exploit agents, validator,
+reporter) runs as a MAF ``Agent`` whose chat client is a thin bridge back onto
+AbLab's routed ``ChatClient`` — so Entra auth, custom TLS, and the
+benign/adversarial model split all still apply; only the agent runtime
+changes (MAF sessions, middleware, telemetry).
 
 The native executor (`ablab.agents.swarm`) remains the reference
 implementation and the fallback when MAF is not installed; both share the
@@ -13,10 +15,13 @@ behaviour is identical apart from the agent runtime.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ablab.config import Settings, load_settings
-from ablab.llm.router import ModelRouter, Role
+from ablab.llm.clients import ChatClient
+from ablab.llm.router import Role
+
+if TYPE_CHECKING:
+    from ablab.llm.router import ModelRouter
 
 
 def maf_available() -> bool:
@@ -27,21 +32,64 @@ def maf_available() -> bool:
         return False
 
 
-def build_chat_agent(role: Role, instructions: str, router: ModelRouter,
-                     settings: Settings | None = None) -> Any:
-    """Create a MAF ChatAgent for one role backed by the routed endpoint.
+def _ablab_chat_client(inner: ChatClient, model_id: str) -> Any:
+    """Wrap an AbLab ChatClient as a MAF BaseChatClient (lazy import)."""
+    from agent_framework import BaseChatClient, ChatResponse, Message
 
-    Requires the ``maf`` extra: pip install ablab[maf]
+    class AbLabChatClient(BaseChatClient):
+        async def _inner_get_response(self, *, messages, stream, options, **kwargs):
+            ours = [{"role": str(m.role), "content": m.text} for m in messages]
+            text = await inner.chat(ours)
+            return ChatResponse(messages=[Message(role="assistant", contents=[text])],
+                                model=model_id)
+
+    return AbLabChatClient()
+
+
+class MafRoleClient(ChatClient):
+    """AbLab ChatClient protocol, but each call runs through a MAF Agent."""
+
+    def __init__(self, role: Role, inner: ChatClient, model_id: str) -> None:
+        self._agent = _ablab_chat_client(inner, model_id).as_agent(name=f"ablab-{role.value}")
+        self._inner = inner
+
+    async def chat(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+        from agent_framework import Message
+
+        maf_messages = [Message(role=m["role"], contents=[m["content"]]) for m in messages]
+        response = await self._agent.run(maf_messages)
+        return response.text
+
+    async def close(self) -> None:
+        close = getattr(self._inner, "close", None)
+        if close:
+            await close()
+
+
+class MafRouter:
+    """ModelRouter decorator: role clients run as MAF agents.
+
+    Same routing decisions (backend per role), same underlying clients —
+    ``client_for`` simply returns the MAF-wrapped variant.
     """
-    from agent_framework import ChatAgent
-    from agent_framework.openai import OpenAIChatClient
 
-    settings = settings or load_settings()
-    backend = router.backend_for(role)
-    ep = settings.endpoint_for(backend)
-    client = OpenAIChatClient(base_url=ep.base_url, api_key=ep.api_key, model_id=ep.model)
-    return ChatAgent(
-        chat_client=client,
-        name=f"ablab-{role.value}",
-        instructions=instructions,
-    )
+    def __init__(self, inner: ModelRouter) -> None:
+        self.inner = inner
+        self._clients: dict[Role, MafRoleClient] = {}
+
+    def backend_for(self, role: Role):
+        return self.inner.backend_for(role)
+
+    def client_for(self, role: Role) -> ChatClient:
+        if role not in self._clients:
+            inner_client = self.inner.client_for(role)
+            backend = self.inner.backend_for(role)
+            try:
+                model_id = self.inner.settings.endpoint_for(backend).model
+            except ValueError:  # mock backend has no endpoint
+                model_id = backend.value
+            self._clients[role] = MafRoleClient(role, inner_client, model_id)
+        return self._clients[role]
+
+    async def close(self) -> None:
+        await self.inner.close()

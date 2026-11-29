@@ -71,17 +71,16 @@ def run(
     settings = load_settings()
 
     if engine == "maf":
-        try:
-            import agent_framework  # noqa: F401
-        except ImportError:
+        from ablab.agents.maf_adapter import maf_available
+        if not maf_available():
             console.print("[red]agent-framework-core is not installed.[/] "
                           "Install with `pip install ablab[maf]` or use --engine native.")
-            raise typer.Exit(2) from None
+            raise typer.Exit(2)
 
     async def _run():
         from ablab.agents import EngagementWorkflow
 
-        workflow = EngagementWorkflow(list(target), settings=settings)
+        workflow = EngagementWorkflow(list(target), settings=settings, engine=engine)
         workflow.bus.subscribe(_rich_subscriber(console))
         return await workflow.run()
 
