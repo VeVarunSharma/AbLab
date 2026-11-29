@@ -194,9 +194,14 @@ The backend exposes:
 | `POST /api/runs` | start a run (returns `202`) |
 | `GET /api/runs`, `GET /api/runs/{id}` | list / inspect runs |
 | `POST /api/runs/{id}/stop` | **kill switch** — stops a running engagement |
+| `GET /api/chat/health` | abliterated LLM liveness, latency, and GPU metadata probe |
+| `POST /api/chat` | direct cybersecurity Q&A chat proxied to the exploit backend |
 | `WS /ws/runs/{id}` | live event stream for the HUD |
 
 The HUD's **KILL** button calls `POST /api/runs/{id}/stop` — verified working.
+Switch to **LLM CHAT** in the top bar (or open `/?view=chat`) to check model
+liveness and converse directly with the abliterated model. A matching Copilot
+App extension canvas also lives at `.github/extensions/abliterated-chat/`.
 
 ### Replay mode & example selector (no backend required)
 

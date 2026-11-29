@@ -3,8 +3,21 @@ import { initialRunState, reduceEvent, type RunEvent, type RunState } from './ev
 
 export type ConnectionStatus = 'idle' | 'connecting' | 'live' | 'replaying' | 'offline';
 export type FeedMode = 'live' | 'replay';
+export type ActiveView = 'hud' | 'chat';
+export type ChatHealthStatus = 'probing' | 'up' | 'down';
+
+function initialView(): ActiveView {
+  if (typeof window === 'undefined') return 'hud';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'chat' || window.location.hash === '#chat') {
+    return 'chat';
+  }
+  return 'hud';
+}
 
 export interface HudStore extends RunState {
+  activeView: ActiveView;
+  chatStatus: ChatHealthStatus;
   connection: ConnectionStatus;
   feedMode: FeedMode;
   replayPath: string | null;
@@ -16,6 +29,8 @@ export interface HudStore extends RunState {
   focusedNodeId: string | null;
   fxEnabled: boolean;
   autoFit: boolean;
+  setActiveView: (view: ActiveView) => void;
+  setChatStatus: (status: ChatHealthStatus) => void;
   ingest: (ev: RunEvent) => void;
   setConnection: (c: ConnectionStatus) => void;
   setFeedSource: (mode: FeedMode, replayPath: string | null) => void;
@@ -28,6 +43,8 @@ export interface HudStore extends RunState {
 
 export const useHudStore = create<HudStore>()((set) => ({
   ...initialRunState,
+  activeView: initialView(),
+  chatStatus: 'probing',
   connection: 'idle',
   feedMode: 'live',
   replayPath: null,
@@ -38,6 +55,8 @@ export const useHudStore = create<HudStore>()((set) => ({
   focusedNodeId: null,
   fxEnabled: true,
   autoFit: true,
+  setActiveView: (activeView) => set({ activeView }),
+  setChatStatus: (chatStatus) => set({ chatStatus }),
   ingest: (ev) =>
     set((s) => {
       const next = reduceEvent(s, ev);
