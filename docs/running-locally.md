@@ -215,6 +215,55 @@ abliterated model `huihui-ai/Huihui-Qwen3.8-27B-abliterated`
 (`ABLAB_ABLITERATED_MODEL`). Deploying the GPU endpoint is covered by
 [`infra/deploy.md`](../infra/deploy.md) and [`docs/gpu-endpoint.md`](gpu-endpoint.md).
 
+### Entra ID auth (no API keys)
+
+Both Foundry accounts with `disableLocalAuth=true` and role-protected
+self-hosted gateways authenticate with Entra ID tokens instead of static
+keys. Leave `AZURE_AI_FOUNDRY_API_KEY` empty and AbLab falls back to
+`azure.identity`'s `DefaultAzureCredential` — `az login` for your user, or a
+service principal via env vars:
+
+```
+AZURE_TENANT_ID / AZURE_CLIENT_ID / AZURE_CLIENT_SECRET
+```
+
+One service principal can serve both endpoints: grant it **Cognitive
+Services User** on the Foundry account, and assign it the gateway's app role
+(see below). Tokens are requested per endpoint with the right scope
+(`https://cognitiveservices.azure.com/.default` for Foundry).
+
+### The qwythos H100 gateway (verified live)
+
+The reference abliterated deployment (image `qwythos-serving:huihui-h100`)
+serves `huihui-qwen3.5-9b-abliterated` via llama.cpp on an H100 spot VM,
+fronted by a FastAPI gateway that requires an Entra token with the
+`runtime.invoke` app role (`api://36b3f4f6-…/.default`) and presents a
+self-signed TLS cert. The VM has **no public IP**; reach it through an
+Azure Bastion tunnel:
+
+```powershell
+az vm start -g rg-eush100-gpu-spot -n vm-eush100-cuqnq5
+az network bastion tunnel --name vm-eush100-cuqnq5-bastion -g rg-eush100-gpu-spot `
+  --target-resource-id (az vm show -g rg-eush100-gpu-spot -n vm-eush100-cuqnq5 --query id -o tsv) `
+  --resource-port 8443 --port 8443
+```
+
+Matching `.env` (plus the SP vars above):
+
+```
+ABLAB_ABLITERATED_BASE_URL=https://localhost:8443/v1
+ABLAB_ABLITERATED_MODEL=huihui-qwen3.5-9b-abliterated
+ABLAB_ABLITERATED_ENTRA_SCOPE=api://36b3f4f6-1241-4d62-a3d0-ef199fdd4104/.default
+ABLAB_ABLITERATED_TLS_VERIFY=0        # self-signed cert behind the tunnel
+ABLAB_SWARM_CONCURRENCY=2             # runtime serializes generations (max 1 active)
+```
+
+`ABLAB_ABLITERATED_TLS_VERIFY=0` disables cert verification — acceptable here
+because traffic already travels inside the authenticated, encrypted Bastion
+tunnel. To pin the gateway CA instead, fetch `/tls/ca.pem` from the VM and
+set `ABLAB_ABLITERATED_CA_PATH`. Stop burning GPU spend when done:
+`az vm deallocate -g rg-eush100-gpu-spot -n vm-eush100-cuqnq5`.
+
 With `.env` populated, drop `--mock-llm`:
 
 ```powershell
