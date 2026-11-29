@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fueling Velocity with Autonomous Red Teaming — GoA Agency 2026</title>
+  <style>
+    :root {
+      --bg-void: #060b11;
+      --bg-deep: #0b131e;
+      --bg-card: #101b29;
+      --bg-card-alt: #132133;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --border-cyan: rgba(56, 189, 248, 0.32);
+      --border-emerald: rgba(16, 185, 129, 0.36);
+      --border-rose: rgba(244, 63, 94, 0.36);
+      --border-amber: rgba(245, 158, 11, 0.36);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --cyan: #38bdf8;
+      --cyan-bright: #22d3ee;
+      --rose: #fb7185;
+      --amber: #fbbf24;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, monospace;
+      --bar-height: 54px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle ambient background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.09), transparent 42%),
+        radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.09), transparent 46%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: calc(100vh - var(--bar-height));
+      z-index: 1;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 36px 56px 26px;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--border-emerald);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .eyebrow.cyan {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--border-cyan);
+    }
+
+    .eyebrow.rose {
+      color: var(--rose);
+      background: rgba(244, 63, 94, 0.1);
+      border-color: var(--border-rose);
+    }
+
+    .eyebrow.amber {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--border-amber);
+    }
+
+    .time-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 25, 36, 0.8);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .subtitle {
+      font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 980px;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .accent-emerald { color: var(--emerald-bright); }
+    .accent-cyan { color: var(--cyan); }
+    .accent-rose { color: var(--rose); }
+    .accent-amber { color: var(--amber); }
+
+    .body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .grid-2-wide {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .grid-2-media {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(16, 27, 41, 0.95), rgba(11, 19, 30, 0.95));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .card.emerald { border-color: var(--border-emerald); }
+    .card.cyan { border-color: var(--border-cyan); }
+    .card.rose { border-color: var(--border-rose); }
+    .card.amber { border-color: var(--border-amber); }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      font-size: 1.04rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 1.05rem;
+      line-height: 1.44;
+      color: var(--text-secondary);
+    }
+
+    ul.clean li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    ul.clean.cyan li::before { color: var(--cyan); }
+    ul.clean.rose li::before { color: var(--rose); }
+    ul.clean.amber li::before { color: var(--amber); }
+
+    ul.clean li strong {
+      color: #ffffff;
+    }
+
+    /* Banner / Callout */
+    .callout {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--border-emerald);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 1.06rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .callout.cyan {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--border-cyan);
+    }
+
+    .callout.amber {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--border-amber);
+    }
+
+    .callout.rose {
+      background: rgba(244, 63, 94, 0.1);
+      border-color: var(--border-rose);
+    }
+
+    /* Screenshots / Media */
+    .media-frame {
+      background: #080e16;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .media-frame.light-bg {
+      background: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.4);
+      padding: 14px;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 46vh;
+      object-fit: contain;
+      border-radius: 7px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .media-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .media-frame.light-bg .media-caption {
+      color: #334155;
+    }
+
+    .source-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(56, 189, 248, 0.5);
+    }
+
+    .source-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* Title Slide */
+    .title-slide {
+      justify-content: space-between;
+      gap: 20px;
+      padding: 40px 64px 32px;
+    }
+
+    .title-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cobrand-pill {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 18px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .cobrand-pill img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .cobrand-pill.sm {
+      padding: 6px 14px;
+    }
+
+    .cobrand-pill.sm img {
+      height: 24px;
+    }
+
+    .title-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .title-hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .title-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .title-lead {
+      font-size: clamp(1.16rem, 1.48vw, 1.38rem);
+      color: var(--text-secondary);
+      max-width: 780px;
+      line-height: 1.5;
+    }
+
+    .speaker-card {
+      background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(11, 19, 30, 0.96));
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .speaker-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .speaker-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    .speaker-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .speaker-role {
+      font-size: 0.98rem;
+      color: var(--cyan);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .speaker-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .speaker-links div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speaker-links .lbl {
+      color: var(--text-muted);
+      min-width: 78px;
+    }
+
+    .speaker-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .speaker-links a:hover {
+      color: var(--emerald-bright);
+    }
+
+    .title-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Pipeline Diagram (Slide 7) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .stage {
+      background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(10, 17, 26, 0.96));
+      border: 1px solid var(--border-cyan);
+      border-radius: 12px;
+      padding: 16px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage.attack {
+      border-color: var(--border-rose);
+      background: linear-gradient(180deg, rgba(40, 16, 28, 0.92), rgba(18, 12, 20, 0.96));
+    }
+
+    .stage.validate {
+      border-color: var(--border-emerald);
+    }
+
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+    }
+
+    .stage.attack .stage-num { color: var(--rose); }
+    .stage.validate .stage-num { color: var(--emerald-bright); }
+
+    .stage h3 {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .stage p {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .stage-tag {
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      width: fit-content;
+    }
+
+    .stage.attack .stage-tag {
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--rose);
+    }
+
+    .stage.validate .stage-tag {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald-bright);
+    }
+
+    /* Agenda List */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .agenda-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .agenda-item:nth-child(1) { border-top-color: var(--rose); }
+    .agenda-item:nth-child(2) { border-top-color: var(--cyan); }
+    .agenda-item:nth-child(3) { border-top-color: var(--emerald-bright); }
+    .agenda-item:nth-child(4) { border-top-color: var(--amber); }
+    .agenda-item:nth-child(5) { border-top-color: var(--emerald); }
+
+    .agenda-step {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .agenda-item h3 {
+      font-size: 1.18rem;
+      color: #ffffff;
+    }
+
+    .agenda-item p {
+      font-size: 0.95rem;
+      line-height: 1.42;
+      color: var(--text-secondary);
+    }
+
+    .agenda-time {
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--emerald-bright);
+    }
+
+    /* Stat pills */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--emerald-bright);
+    }
+
+    .stat-val.rose { color: var(--rose); }
+    .stat-val.cyan { color: var(--cyan); }
+
+    .stat-lbl {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Demo launch bar */
+    .demo-url {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--border-emerald);
+      padding: 10px 14px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    /* Hub-and-spoke (Slide 12) */
+    .hub-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .spoke-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .spoke {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spoke h4 {
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .spoke p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Bottom Control Bar */
+    .hud-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bar-height);
+      background: rgba(7, 13, 21, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 20;
+      gap: 16px;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms ease;
+    }
+
+    .hud-brand {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 140ms, background 140ms;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--cyan);
+      background: var(--bg-card-alt);
+    }
+
+    .hud-btn.active {
+      border-color: var(--emerald-bright);
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #ffffff;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: calc(var(--bar-height) + 12px);
+      max-height: 30vh;
+      overflow-y: auto;
+      background: rgba(8, 15, 24, 0.97);
+      border: 1px solid var(--border-emerald);
+      border-radius: 12px;
+      padding: 16px 20px;
+      z-index: 30;
+      display: none;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--emerald-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .notes-body {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 14, 0.94);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      padding: 32px 48px;
+      overflow-y: auto;
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .overview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 140ms, transform 140ms;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    .overview-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .overview-card.current {
+      border-color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .overview-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 12, 0.94);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border-cyan);
+      background: #0b131e;
+    }
+
+    .lightbox.light img {
+      background: #f8fafc;
+      padding: 16px;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+      html, body {
+        overflow: visible;
+        height: auto;
+        background: #060b11 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hud-bar, .notes-drawer, .overview-modal, .lightbox {
+        display: none !important;
+      }
+      .deck {
+        height: auto;
+      }
+      .slide {
+        position: static;
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        height: 7.2in;
+        padding: 24px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide title-slide active"
+      data-title="Fueling Velocity with Autonomous Red Teaming"
+      data-time="0:00 – 0:30 (0:30)"
+      data-notes="Welcome everyone. I'm Ve Sharma, Senior Solution Engineer at Microsoft working across Microsoft and GitHub. Today's theme is 'How do you Fuel Velocity?' We're all excited about AI agents helping us build software faster — so the question I want to answer in the next 10 minutes is: how do we make sure security helps us move faster instead of slowing us down? We'll look at why attackers already use agent swarms, explain the concepts in plain English, watch a real multi-agent security swarm in action, and see how this scales across Alberta ministries.">
+      <div class="title-top-row">
+        <div class="title-badges">
+          <span class="eyebrow">GoA Agency 2026 · How Do You Fuel Velocity?</span>
+          <span class="eyebrow cyan">Challenge · Agent Orchestration &amp; Engineering</span>
+        </div>
+        <div class="cobrand-pill">
+          <img src="assets/ms-github-cobrand.png" alt="Microsoft and GitHub" />
+        </div>
+      </div>
+
+      <div class="title-hero">
+        <div class="title-copy">
+          <h1>Fueling Velocity with<br /><span class="accent-emerald">Autonomous Red Teaming</span></h1>
+          <p class="title-lead">
+            Using orchestrated AI agent swarms and open-weight security models in CI/CD to test, prove, and fix vulnerabilities <strong>before</strong> code reaches Alberta's public services.
+          </p>
+        </div>
+
+        <aside class="speaker-card" aria-label="Presenter profile">
+          <div class="speaker-header">
+            <img class="speaker-avatar" src="assets/ve-headshot.jpg" alt="Ve Sharma headshot" />
+            <div>
+              <div class="speaker-name">Ve Sharma</div>
+              <div class="speaker-role">Senior Solution Engineer — Software<br />Microsoft</div>
+            </div>
+          </div>
+          <div class="speaker-links">
+            <div><span class="lbl">GitHub</span><a href="https://github.com/VeVarunSharma" target="_blank" rel="noopener">@VeVarunSharma</a></div>
+            <div><span class="lbl">LinkedIn</span><a href="https://linkedin.com/in/VeVarunSharma" target="_blank" rel="noopener">in/VeVarunSharma</a></div>
+            <div><span class="lbl">Email</span><a href="mailto:Ve.sharma@microsoft.com">Ve.sharma@microsoft.com</a></div>
+            <div><span class="lbl">GH Email</span><a href="mailto:VeVarunSharma@GitHub.com">VeVarunSharma@GitHub.com</a></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="title-meta">
+        <div class="meta-item">
+          <span class="meta-label">Showcase Platform</span>
+          <span class="meta-value">AbLab · Open-Source Agentic Pentest Swarm</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Stack</span>
+          <span class="meta-value">Microsoft Agent Framework · Azure AI Foundry · Self-Hosted Qwen on H100</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Session Format</span>
+          <span class="meta-value">10-Min Talk + Live HUD Replay</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: AGENDA -->
+    <section class="slide"
+      data-title="Agenda · 10-Minute Roadmap"
+      data-time="0:30 – 1:00 (0:30)"
+      data-notes="Quick 10-minute roadmap so both business leaders and engineers know where we're headed: First, why this matters right now — attackers already use agent swarms. Second, a 90-second plain-English primer on red teaming and abliterated models. Third, how AbLab orchestrates a real multi-agent swarm on an open-source stack. Fourth, a live replay of an actual engagement. And fifth, how this fuels Velocity for GoA, the honest trade-offs, and enterprise tooling.">
+      <div class="slide-top">
+        <span class="eyebrow cyan">Roadmap</span>
+        <span class="time-pill">10 MIN TOTAL</span>
+      </div>
+      <h2>Five Acts in Ten Minutes</h2>
+      <p class="subtitle">Designed for both business leaders and engineering teams — high-level clarity backed by a real, scalable multi-agent system.</p>
+      <div class="body">
+        <div class="agenda-grid">
+          <div class="agenda-item">
+            <span class="agenda-step">01 · WHY NOW</span>
+            <h3>The New Threat</h3>
+            <p>Attackers already run open-source AI hacking swarms at machine speed.</p>
+            <span class="agenda-time">~1.5 min</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-step">02 · BASICS</span>
+            <h3>Plain-English Primer</h3>
+            <p>Red vs. Blue teaming, open-weight models, and what "abliterated" means.</p>
+            <span class="agenda-time">~1.5 min</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-step">03 · ARCHITECTURE</span>
+            <h3>The Open Swarm</h3>
+            <p>5-stage agent pipeline on Microsoft Agent Framework + Azure GPU.</p>
+            <span class="agenda-time">~1.5 min</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-step">04 · LIVE DEMO</span>
+            <h3>Swarm in Action</h3>
+            <p>Real 422-event attack replay, live topology, and verified HTTP proof.</p>
+            <span class="agenda-time">~2.5 min</span>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-step">05 · GOA IMPACT</span>
+            <h3>Velocity &amp; Guardrails</h3>
+            <p>CI/CD gates, scaling across ministries, open-weight risks, and MDASH.</p>
+            <span class="agenda-time">~2.5 min</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: WHY NOW -->
+    <section class="slide"
+      data-title="Why Now: Attackers Already Run Agent Swarms"
+      data-time="1:00 – 2:00 (1:00)"
+      data-notes="Let's start with why this isn't theoretical. Just this fall, two major stories dropped. On the left, TechCrunch reported an FBI warning: an open-source AI hacking tool called Artex is being used to breach networks in under three hours. On the right, Microsoft Threat Intelligence documented Storm-0940, a nation-state campaign using ARTEX to drive large-scale supply chain compromises. The takeaway is simple: attackers are already orchestrating AI agent swarms. If defense stays manual and periodic, we can't keep up.">
+      <div class="slide-top">
+        <span class="eyebrow rose">01 · Why Now</span>
+        <span class="time-pill">⏱ 1:00</span>
+      </div>
+      <h2>Attackers Already Run <span class="accent-rose">Agentic AI Swarms</span></h2>
+      <p class="subtitle">Offense has moved to automated, open-source agent frameworks — compressing intrusions from weeks to hours.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="media-frame">
+            <img src="assets/techcrunch-artex.png" alt="TechCrunch: FBI says Artex AI open source hacking tool used to breach networks in under three hours" />
+            <div class="media-caption">
+              <span><strong>TechCrunch · Nov 16, 2026</strong> — Breaches in &lt; 3 hours</span>
+              <a class="source-link" href="https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours/" target="_blank" rel="noopener">techcrunch.com ↗</a>
+            </div>
+          </div>
+          <div class="media-frame">
+            <img src="assets/ms-storm-0940-artex.png" alt="Microsoft Security: AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise" />
+            <div class="media-caption">
+              <span><strong>Microsoft Security · Oct 21, 2026</strong> — Storm-0940 campaign</span>
+              <a class="source-link" href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">microsoft.com/security ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="callout rose">
+          <strong>Bottom line:</strong> When adversaries test your public-facing apps with autonomous swarms in under 3 hours, once-a-year manual pentests are no longer enough to protect citizen data.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: THE VELOCITY PARADOX -->
+    <section class="slide"
+      data-title="The Velocity Paradox: Fast Code Needs Fast Security"
+      data-time="2:00 – 2:45 (0:45)"
+      data-notes="At the exact same time, our own teams are shipping faster than ever with AI coding agents. That creates a Velocity Paradox: if code is written in hours, but security review takes weeks, teams either stall waiting for a sign-off or ship unverified risk. Flip the model: put an automated red-team swarm inside the delivery pipeline. Now security isn't a brake — it's what lets teams move fast and actually trust applications built and deployed by agents.">
+      <div class="slide-top">
+        <span class="eyebrow">01 · The Opportunity</span>
+        <span class="time-pill">⏱ 0:45</span>
+      </div>
+      <h2>Security Isn't a Brake — It's What <span class="accent-emerald">Unlocks Velocity</span></h2>
+      <p class="subtitle">AI coding agents accelerate delivery. Automated security ensures teams can trust what those agents build.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>Traditional Bottleneck</h3>
+            <ul class="clean rose">
+              <li><strong>Manual reviews</strong> happen late — days or weeks after code is written.</li>
+              <li><strong>Noisy scanners</strong> flood developers with false positives and no proof.</li>
+              <li><strong>Hard choice:</strong> delay citizen services or accept unknown cyber risk.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Autonomous CI/CD Red Teaming</h3>
+            <ul class="clean">
+              <li><strong>Shift-left gates:</strong> every preview app is tested automatically before release.</li>
+              <li><strong>Evidence-backed:</strong> agents replay exploits to prove real risk, cutting noise.</li>
+              <li><strong>Fast remediation:</strong> ranked fixes land directly in pull requests.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Core thesis:</strong> Automated red teaming lets GoA teams move at AI speed <em>and</em> trust applications created and deployed by agents.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PLAIN ENGLISH - RED VS BLUE -->
+    <section class="slide"
+      data-title="Plain-English Primer: Red Team vs. Blue Team"
+      data-time="2:45 – 3:25 (0:40)"
+      data-notes="Before we look at the tech, let's make sure the security terms are crystal clear for everyone in the room. Think of launching a new public building. The Red Team is the friendly locksmith you hire before opening day to try every door, badge reader, and side window — proving what can actually be opened. The Blue Team is the security desk, alarms, and builders who watch the building and fix the locks. AbLab automates the Red Team so every new release gets tested before citizens ever use it.">
+      <div class="slide-top">
+        <span class="eyebrow cyan">02 · Plain-English Primer</span>
+        <span class="time-pill">⏱ 0:40</span>
+      </div>
+      <h2>Red Team vs. Blue Team — <span class="accent-cyan">In Plain English</span></h2>
+      <p class="subtitle">Think of opening a new public service building — you want both the friendly locksmith and the security team.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>Red Team · The Friendly Locksmith</h3>
+            <p>Thinks like an attacker <strong>before</strong> launch — ethically trying to break in to find weak locks.</p>
+            <ul class="clean rose">
+              <li>Tests real doors, not just blueprints.</li>
+              <li>Proves which weaknesses are actually exploitable.</li>
+              <li>Hands developers a clear list of what to fix first.</li>
+            </ul>
+          </div>
+          <div class="card cyan">
+            <h3>Blue Team · The Defenders</h3>
+            <p>Builds, monitors, and hardens the system so real attackers can't get through.</p>
+            <ul class="clean cyan">
+              <li>Patches vulnerabilities found by Red Team tests.</li>
+              <li>Monitors live traffic and blocks suspicious behavior.</li>
+              <li>Turns Red Team findings into permanent guardrails.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout cyan">
+          <strong>What we're demoing today:</strong> An automated <strong>Red Team swarm</strong> that tests your app before production — feeding verified fixes straight to your Blue Team and developers.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PLAIN ENGLISH - OPEN WEIGHT & ABLITERATED -->
+    <section class="slide"
+      data-title="Plain-English Primer: Open-Weight & Abliterated Models"
+      data-time="3:25 – 4:15 (0:50)"
+      data-notes="You'll hear two AI terms in this demo: 'open-weight' and 'abliterated'. Here's what they mean in plain English. First, if you ask a standard commercial AI to test a web app for security flaws, it rightly refuses — it has safety guardrails built in. Second, 'open-weight' means the model's parameters are publicly available, so you can host it inside your own private Azure environment where no data leaves your tenant. Third, 'abliterated' means researchers surgically removed the blanket refusal reflex from an open-weight model so it can run authorized white-hat tests inside a strictly locked-down lab. We never expose it to the open internet — it's fenced to approved test apps only.">
+      <div class="slide-top">
+        <span class="eyebrow cyan">02 · Plain-English Primer</span>
+        <span class="time-pill">⏱ 0:50</span>
+      </div>
+      <h2>What Are <span class="accent-cyan">Open-Weight</span> &amp; <span class="accent-amber">Abliterated</span> Models?</h2>
+      <p class="subtitle">Why commercial AI says "no" to security testing — and how defenders safely unlock white-hat simulation.</p>
+      <div class="body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. The Commercial Wall</h3>
+            <p>Public commercial LLMs are trained to <strong>refuse</strong> offensive security prompts.</p>
+            <ul class="clean">
+              <li>Great for general public safety.</li>
+              <li>Blocks legitimate white-hat testing of your own apps.</li>
+            </ul>
+          </div>
+          <div class="card cyan">
+            <h3>2. Open-Weight Models</h3>
+            <p>AI models whose trained weights are published openly (e.g., <strong>Qwen</strong>, <strong>Llama</strong>).</p>
+            <ul class="clean cyan">
+              <li>Run privately inside <strong>your own Azure tenant</strong>.</li>
+              <li>Full control over data, logging, and network boundaries.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>3. "Abliterated" Models</h3>
+            <p>An open-weight model with its blanket refusal reflex removed for specialized tasks.</p>
+            <ul class="clean amber">
+              <li>Generates realistic attack probes for <strong>authorized testing</strong>.</li>
+              <li>Strictly fenced to an <strong>isolated lab allowlist</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout amber">
+          <strong>Key safety rule:</strong> The abliterated model only proposes probes — deterministic Python code (<code>ScopeGuard</code>) enforces the allowlist and blocks any out-of-scope target.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: HOW THE SWARM WORKS -->
+    <section class="slide"
+      data-title="Inside AbLab: One Swarm, Five Stages"
+      data-time="4:15 – 5:15 (1:00)"
+      data-notes="This is the engine under the hood — and notice it's not a single chatbot or a two-step script. It's a coordinated multi-agent swarm orchestrated with the Microsoft Agent Framework across five stages. First, Recon crawls the preview app and builds a live Asset Graph. Second, a benign Planner LLM on Azure AI Foundry prioritizes attack tasks. Third, a parallel Exploit Swarm — 20 workers running concurrently on our self-hosted abliterated Qwen model on an Azure H100 GPU — tests those paths. Fourth, an independent Validator replays every candidate to confirm real proof. Fifth, the Reporter emits ranked fixes and evidence.">
+      <div class="slide-top">
+        <span class="eyebrow">03 · Architecture</span>
+        <span class="time-pill">⏱ 1:00</span>
+      </div>
+      <h2>Inside AbLab: <span class="accent-emerald">One Swarm, Five Stages</span></h2>
+      <p class="subtitle">Real multi-agent orchestration — dozens of specialized workers streaming live telemetry to a cyber-ops HUD.</p>
+      <div class="body">
+        <div class="pipeline">
+          <div class="stage">
+            <span class="stage-num">STAGE 01</span>
+            <h3>Recon</h3>
+            <p>Crawls the preview app, imports OpenAPI specs, and builds a live <strong>Asset Graph</strong>.</p>
+            <span class="stage-tag">Python Crawler</span>
+          </div>
+          <div class="stage">
+            <span class="stage-num">STAGE 02</span>
+            <h3>Plan</h3>
+            <p>Inspects the graph and queues prioritized attack tasks (BOLA, IDOR, auth bypass, injection).</p>
+            <span class="stage-tag">Foundry LLM</span>
+          </div>
+          <div class="stage attack">
+            <span class="stage-num">STAGE 03</span>
+            <h3>Attack Swarm</h3>
+            <p>Parallel workers (<code>exploit-01…20</code>) probe endpoints through <code>ScopeGuard</code>.</p>
+            <span class="stage-tag">Abliterated Qwen · H100</span>
+          </div>
+          <div class="stage validate">
+            <span class="stage-num">STAGE 04</span>
+            <h3>Validate</h3>
+            <p>Independently replays each candidate finding with fresh requests to confirm deterministic proof.</p>
+            <span class="stage-tag">Replay + Foundry</span>
+          </div>
+          <div class="stage validate">
+            <span class="stage-num">STAGE 05</span>
+            <h3>Report</h3>
+            <p>Emits evidence-backed findings, ranked severity, and PR-ready remediation guidance.</p>
+            <span class="stage-tag">Markdown + JSONL</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card cyan">
+            <h3>Benign Roles · Azure AI Foundry</h3>
+            <p><strong>Planner, Validator &amp; Reporter</strong> run on serverless open-weight models in Azure AI Foundry — keeping governance, reasoning, and remediation clean.</p>
+          </div>
+          <div class="card rose">
+            <h3>Adversarial Role · Self-Hosted Azure GPU</h3>
+            <p><strong>Exploit Swarm</strong> runs on self-hosted <code>huihui-qwen3.5-9b-abliterated</code> via vLLM on an Azure H100 VM behind a private Bastion tunnel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: OPEN-SOURCE STACK -->
+    <section class="slide"
+      data-title="Built Open, Built for Trust"
+      data-time="5:15 – 5:55 (0:40)"
+      data-notes="One thing we know GoA values deeply is openness and avoiding black-box lock-in. Everything you're about to see is built on an open stack: the Microsoft Agent Framework for orchestration, open-weight Qwen on vLLM, open-weight models on Azure AI Foundry, and the AbLab codebase itself — inspired by the open-source ARTEX pattern, but flipped for defense with a hard-coded ScopeGuard that fails closed on DNS and allowlists.">
+      <div class="slide-top">
+        <span class="eyebrow">03 · Open Stack</span>
+        <span class="time-pill">⏱ 0:40</span>
+      </div>
+      <h2>Built <span class="accent-emerald">Open</span>, Built for <span class="accent-cyan">Trust</span></h2>
+      <p class="subtitle">Zero black-box lock-in — every layer of the swarm is inspectable, portable, and runs inside your Azure boundary.</p>
+      <div class="body">
+        <div class="grid-4">
+          <div class="card cyan">
+            <h3>MAF Orchestration</h3>
+            <p><strong>Microsoft Agent Framework</strong> coordinates planner, swarm, validator, and reporter agents.</p>
+          </div>
+          <div class="card emerald">
+            <h3>Open-Weight Models</h3>
+            <p><strong>Qwen</strong> on vLLM + <strong>open-weight models</strong> on Azure AI Foundry via standard OpenAI APIs.</p>
+          </div>
+          <div class="card cyan">
+            <h3>Open Codebase</h3>
+            <p><strong>AbLab</strong> Python backend + React Flow HUD + Bicep GPU IaC — fully auditable end to end.</p>
+          </div>
+          <div class="card amber">
+            <h3>Hard ScopeGuard</h3>
+            <p>Fail-closed allowlist &amp; DNS check — hard-refuses traffic outside authorized lab targets.</p>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-val">100%</div>
+            <div class="stat-lbl">Open-weight models &amp; open orchestration</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val cyan">Dual-LLM</div>
+            <div class="stat-lbl">Clean separation of benign vs. adversarial roles</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val rose">0</div>
+            <div class="stat-lbl">Unverified findings promoted without replay proof</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: LIVE DEMO LAUNCH -->
+    <section class="slide"
+      data-title="Live Demo: Watching the Swarm Attack"
+      data-time="5:55 – 7:25 (1:30)"
+      data-notes="LIVE DEMO CUE (~90 seconds): Switch to browser tab at http://127.0.0.1:8000/?replay=/replay/hello-goodbye-store.jsonl. Click FEED dropdown → 'Hello Goodbye Store', then click ↻ REPLAY to restart live. Narrate 3 things as it plays: (1) Recon maps 47 nodes into the live Asset Graph, (2) Planner queues 20 prioritized tasks, (3) Parallel exploit workers (exploit-01..20) stream real HTTP probes in Swarm Telemetry until confirmed breaches turn red in the Threat Dossier. If offline or short on time, stay on this screenshot and click it to zoom full-screen.">
+      <div class="slide-top">
+        <span class="eyebrow amber">04 · Live Demo</span>
+        <span class="time-pill">⏱ 1:30</span>
+      </div>
+      <h2>Live Demo: <span class="accent-amber">Hello Goodbye Store</span> Engagement</h2>
+      <p class="subtitle">Real recorded 422-event attack replay — 47 discovered nodes, 20 parallel exploit workers, live HUD telemetry.</p>
+      <div class="body">
+        <div class="grid-2-media">
+          <div class="media-frame">
+            <img src="assets/hud-attack-replay.png" alt="AbLab HUD mid-attack during the hello-goodbye-store engagement" />
+            <div class="media-caption">
+              <span><strong>STAGE · ATTACK</strong> — Click image to zoom full-screen</span>
+              <span>422 events · 47 nodes · 20 workers</span>
+            </div>
+          </div>
+          <div class="card emerald">
+            <h3>What to Watch Live</h3>
+            <ul class="clean">
+              <li><strong>Asset Graph:</strong> Recon maps services, endpoints &amp; parameters automatically.</li>
+              <li><strong>Parallel Swarm:</strong> <code>exploit-01…20</code> run concurrently — not a single prompt.</li>
+              <li><strong>Live Telemetry:</strong> Real reasoning + HTTP probes streamed over WebSocket.</li>
+              <li><strong>Deterministic Gate:</strong> Candidate flaws are replayed before promotion.</li>
+            </ul>
+            <div class="demo-url">http://127.0.0.1:8000/?replay=/replay/hello-goodbye-store.jsonl</div>
+            <p style="font-size:0.86rem; color:var(--text-muted);">HUD Controls: <strong>FEED</strong> → Hello Goodbye Store · <strong>↻ REPLAY</strong> to restart</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: DEMO PROOF & EVIDENCE -->
+    <section class="slide"
+      data-title="Demo Proof: Confirmed Breaches &amp; Direct Model Chat"
+      data-time="7:25 – 8:05 (0:40)"
+      data-notes="Here's what the developer and security lead actually get at the end of a run. On the left, the completed run shows 2 of 3 candidates confirmed — clicking a finding opens the exact HTTP request (GET /api/customers/acc-1002) and the cross-tenant HTTP 200 payload that proves the breach. No guesswork, no false-positive fatigue. On the right, you can see the same swarm mapping OWASP crAPI breaches into the topology, plus our direct H100 Abliterated LLM Chat view for interactive red-team Q&A. (Click any image to zoom during Q&A.)">
+      <div class="slide-top">
+        <span class="eyebrow">04 · Verified Evidence</span>
+        <span class="time-pill">⏱ 0:40</span>
+      </div>
+      <h2>No False-Positive Noise: <span class="accent-emerald">Deterministic Proof</span></h2>
+      <p class="subtitle">Every confirmed finding ships with the exact HTTP request, captured response, and attack path.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="media-frame">
+            <img src="assets/hud-findings-confirmed.png" alt="AbLab HUD completed run with confirmed IDOR finding and expanded HTTP evidence drawer" />
+            <div class="media-caption">
+              <span><strong>Confirmed IDOR Evidence</strong> — <code>GET /api/customers/acc-1002</code> → HTTP 200</span>
+              <span>✓ 2/3 CONFIRMED</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+            <div class="media-frame">
+              <img style="max-height:22vh;" src="assets/hud-crapi-replay.png" alt="AbLab HUD showing OWASP crAPI attack-surface topology with confirmed BOLA and NoSQLi breaches" />
+              <div class="media-caption">
+                <span><strong>OWASP crAPI Topology</strong> — BOLA &amp; NoSQLi breaches highlighted in red</span>
+              </div>
+            </div>
+            <div class="media-frame">
+              <img style="max-height:20vh;" src="assets/llm-chat-bola.png" alt="AbLab Abliterated LLM direct chat view showing H100 telemetry and BOLA exploit Q&A" />
+              <div class="media-caption">
+                <span><strong>Direct H100 LLM Chat</strong> (<code>/?view=chat</code>) — Live GPU telemetry &amp; unrefused security Q&amp;A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: FUELING VELOCITY AT GOA -->
+    <section class="slide"
+      data-title="Fueling Velocity at GoA: CI/CD, Git Insights &amp; AI Garage"
+      data-time="8:05 – 8:40 (0:35)"
+      data-notes="How does this connect directly to GoA's Velocity journey? In The Velocity White Papers, true engineering velocity means removing friction while raising quality and trust. Dropping AbLab into CI/CD does three things: first, it blocks critical flaws automatically before merge while posting AI-generated fix guidance right in the PR. Second, its structured findings feed directly into GoA's Git Insights so leaders can track mean-time-to-remediate across teams. Third, it gives the AI Garage a safe, repeatable red-team sandbox so new prototypes ship with confidence.">
+      <div class="slide-top">
+        <span class="eyebrow">05 · Fueling Velocity</span>
+        <span class="time-pill">⏱ 0:35</span>
+      </div>
+      <h2>Fueling Velocity Across <span class="accent-emerald">GoA Engineering</span></h2>
+      <p class="subtitle">Aligned with <a class="source-link" style="font-size:1rem;" href="https://thevelocitywhitepapers.com/en/" target="_blank" rel="noopener">The Velocity White Papers ↗</a> — removing security friction while raising trust in AI-built apps.</p>
+      <div class="body">
+        <div class="grid-3">
+          <div class="card emerald">
+            <h3>Shift-Left CI/CD Gates</h3>
+            <ul class="clean">
+              <li>Deploy preview app on every pull request.</li>
+              <li>Trigger swarm + reusable attack playbooks.</li>
+              <li><strong>Block release</strong> on critical findings; post AI fix guidance in the PR.</li>
+            </ul>
+          </div>
+          <div class="card cyan">
+            <h3>Augmenting Git Insights</h3>
+            <ul class="clean cyan">
+              <li>Feed structured JSONL findings into <strong>Git Insights</strong>.</li>
+              <li>Track confirmed risk trends &amp; remediation speed per repo.</li>
+              <li>Measure security as a <strong>velocity metric</strong>, not a silo.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Powering AI Garage</h3>
+            <ul class="clean">
+              <li>Give <strong>AI Garage</strong> teams self-serve red teaming from day one.</li>
+              <li>Validate agent-generated prototypes before ministry handoff.</li>
+              <li>Turn rapid experimentation into <strong>production-ready</strong> services.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Velocity takeaway:</strong> Developers get fast, proven fixes right where they work — so shipping faster and shipping safer become the same workflow.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: SCALING ACROSS MINISTRIES -->
+    <section class="slide"
+      data-title="Scaling Across Alberta Ministries"
+      data-time="8:40 – 9:10 (0:30)"
+      data-notes="You don't want every ministry standing up its own GPU cluster or reinventing attack playbooks. The strategic model for Alberta is a shared service: one centrally governed red-team endpoint, common GoA policy packs, ministry-specific attack profiles for their unique apps, and centralized reporting. The result for Alberta: earlier vulnerability detection, lower incident risk, faster secure releases, and stronger cyber resilience across public services.">
+      <div class="slide-top">
+        <span class="eyebrow cyan">05 · Strategic Scale</span>
+        <span class="time-pill">⏱ 0:30</span>
+      </div>
+      <h2>Scaling Across Ministries as a <span class="accent-cyan">Shared Service</span></h2>
+      <p class="subtitle">Build the governed red-team capability once — let every ministry plug in through CI/CD.</p>
+      <div class="body">
+        <div class="hub-layout">
+          <div class="card emerald">
+            <h3>Strategic Value for Alberta</h3>
+            <ul class="clean">
+              <li><strong>Earlier detection:</strong> catch exploitable paths before code reaches citizens.</li>
+              <li><strong>Lower incident risk:</strong> continuously verify auth, tenant isolation, and APIs.</li>
+              <li><strong>Faster secure releases:</strong> automated gates replace multi-week queues.</li>
+              <li><strong>Stronger cyber resilience:</strong> consistent security bar across all public services.</li>
+            </ul>
+          </div>
+          <div class="spoke-list">
+            <div class="spoke">
+              <h4>1. One Red-Team Endpoint</h4>
+              <p>Centrally hosted, private Azure GPU &amp; Foundry gateway — no duplicate infra per team.</p>
+            </div>
+            <div class="spoke">
+              <h4>2. Common Policy Packs</h4>
+              <p>GoA-wide baseline checks for OWASP API Top 10, auth, and citizen-data boundaries.</p>
+            </div>
+            <div class="spoke">
+              <h4>3. Ministry Profiles</h4>
+              <p>Custom attack playbooks tailored to each ministry's apps, roles, and risk tier.</p>
+            </div>
+            <div class="spoke">
+              <h4>4. Centralized Reporting</h4>
+              <p>Unified dashboards &amp; audit trails across ministries without slowing local teams.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: HONEST TRADE-OFFS -->
+    <section class="slide"
+      data-title="Honest Trade-Offs: Managing Open-Weight Model Risk"
+      data-time="9:10 – 9:35 (0:25)"
+      data-notes="Let's be completely transparent about trade-offs. Open-weight models aren't a free lunch. As Microsoft and NVIDIA highlighted in this October blog, enterprises must manage supply-chain risk, model provenance, and safety guardrails when deploying open-weight models. Vetted weights, private network isolation, and deterministic ScopeGuard allowlists are mandatory. With those controls in place, having an internal practice that tests with the same tools attackers use is healthy, mature AppSec and DevSecOps.">
+      <div class="slide-top">
+        <span class="eyebrow amber">05 · Honest Trade-Offs</span>
+        <span class="time-pill">⏱ 0:25</span>
+      </div>
+      <h2>Managing <span class="accent-amber">Open-Weight Model Risk</span> Responsibly</h2>
+      <p class="subtitle">Enterprises must be eyes-open about open-weight governance — while still testing like real adversaries.</p>
+      <div class="body">
+        <div class="media-frame">
+          <img style="max-height:34vh;" src="assets/ms-open-weight-risk.png" alt="Microsoft and NVIDIA blog: Managing open-weight model risk in enterprise deployments" />
+          <div class="media-caption">
+            <span><strong>Microsoft &amp; NVIDIA · Oct 16, 2026</strong> — Enterprise open-weight risk management</span>
+            <a class="source-link" href="https://www.microsoft.com/en-us/security/blog/2026/10/16/managing-open-weight-model-risk-in-enterprise-deployments/" target="_blank" rel="noopener">microsoft.com/security ↗</a>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card amber">
+            <h3>What Requires Care</h3>
+            <ul class="clean amber">
+              <li><strong>Model provenance:</strong> use vetted, scanned open-weight models from trusted catalogs.</li>
+              <li><strong>Strict isolation:</strong> private VNets, Bastion tunnels, and hard allowlists (<code>ScopeGuard</code>).</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Why It's Still Worth Doing</h3>
+            <ul class="clean">
+              <li><strong>Know your exposure:</strong> test internally with what attackers already use externally.</li>
+              <li><strong>Healthy DevSecOps:</strong> controlled red-team labs build stronger, faster defenders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: ENTERPRISE STACK & CLOSE -->
+    <section class="slide"
+      data-title="Defense at AI Speed &amp; Closing"
+      data-time="9:35 – 10:00 (0:25)"
+      data-notes="To close on one last note: AbLab shows what's possible today with open-source agents in your CI/CD pipeline. And when you're ready to pair that with enterprise-grade agentic defense across your broader stack, Microsoft is investing heavily here too — including MDASH, a multi-model agentic security system topping leading industry benchmarks (shown here), and Project Perception. Thank you — happy to take questions or replay any part of the swarm!">
+      <div class="slide-top">
+        <span class="eyebrow cyan">05 · Defense at AI Speed</span>
+        <span class="time-pill">⏱ 0:25</span>
+      </div>
+      <h2>Defense at AI Speed — <span class="accent-cyan">Extending the Stack</span></h2>
+      <p class="subtitle">Pair open-source CI/CD red teaming with enterprise agentic security as GoA scales.</p>
+      <div class="body">
+        <div class="grid-2-media">
+          <div class="media-frame light-bg">
+            <img style="max-height:44vh;" src="assets/mdash-benchmark.png" alt="Industry benchmark scatter chart showing Microsoft MDASH multi-model agentic security topping leading benchmarks" />
+            <div class="media-caption">
+              <span><strong>MDASH</strong> — Multi-model agentic security topping industry benchmark</span>
+              <a class="source-link" style="color:#0369a1;" href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/" target="_blank" rel="noopener">Microsoft Security Blog ↗</a>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card cyan">
+              <h3>Enterprise Agentic Security</h3>
+              <ul class="clean cyan">
+                <li><strong>MDASH:</strong> Multi-model agentic security system leading industry benchmarks.</li>
+                <li><strong>Project Perception:</strong> Agentic security system for continuous enterprise defense (<a class="source-link" href="https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system" target="_blank" rel="noopener">learn more ↗</a>).</li>
+              </ul>
+            </div>
+            <div class="card emerald">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <h3 style="margin:0;">Thank You · Questions?</h3>
+                <div class="cobrand-pill sm">
+                  <img src="assets/ms-github-cobrand.png" alt="Microsoft and GitHub" />
+                </div>
+              </div>
+              <p><strong>Ve Sharma</strong> · Senior Solution Engineer — Software, Microsoft</p>
+              <p style="font-family:var(--font-mono); font-size:0.86rem; color:var(--text-secondary);">GH: @VeVarunSharma · LinkedIn: VeVarunSharma<br />Ve.sharma@microsoft.com · VeVarunSharma@GitHub.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Speaker notes">
+    <div class="notes-header">
+      <span id="notesMeta">Speaker Notes</span>
+      <span style="color:var(--text-muted);">Press N or Esc to close</span>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-label="Slide overview">
+    <div class="overview-top">
+      <h2 style="margin:0;">Slide Overview · 14 Slides (10 Min)</h2>
+      <button class="hud-btn" id="closeOverview">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Zoomed image"></div>
+
+  <!-- Bottom HUD Bar -->
+  <footer class="hud-bar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="hud-brand">
+      <span class="hud-dot"></span>
+      <span>ABLAB // GOA AGENCY 2026</span>
+    </div>
+    <div class="hud-controls">
+      <button class="hud-btn" id="btnPrev" title="Previous slide (Left Arrow)">← Prev</button>
+      <span class="slide-counter" id="slideCounter">01 / 14</span>
+      <button class="hud-btn" id="btnNext" title="Next slide (Right Arrow / Space)">Next →</button>
+      <button class="hud-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
+      <button class="hud-btn" id="btnOverview" title="Slide Overview (G)">Grid (G)</button>
+      <button class="hud-btn" id="btnFullscreen" title="Fullscreen (F)">Full (F)</button>
+      <button class="hud-btn" id="btnPrint" title="Print / Export PDF">Print</button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const counterEl = document.getElementById('slideCounter');
+      const progressEl = document.getElementById('progressFill');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesMeta = document.getElementById('notesMeta');
+      const notesBody = document.getElementById('notesBody');
+      const btnNotes = document.getElementById('btnNotes');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const lightbox = document.getElementById('lightbox');
+
+      let current = 0;
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'overview-card' + (idx === current ? ' current' : '');
+          btn.innerHTML = `
+            <div class="overview-num">${pad(idx + 1)} / ${pad(total)} · ${s.dataset.time || ''}</div>
+            <div class="overview-title">${s.dataset.title || 'Slide ' + (idx + 1)}</div>
+          `;
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function goTo(index, updateHash = true) {
+        const next = Math.max(0, Math.min(total - 1, index));
+        slides[current].classList.remove('active');
+        current = next;
+        slides[current].classList.add('active');
+
+        counterEl.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        progressEl.style.transform = `scaleX(${(current + 1) / total})`;
+
+        const s = slides[current];
+        notesMeta.textContent = `Slide ${pad(current + 1)} · ${s.dataset.time || ''} · ${s.dataset.title || ''}`;
+        notesBody.textContent = s.dataset.notes || 'No speaker notes for this slide.';
+
+        if (updateHash) {
+          history.replaceState(null, '', `#slide-${current + 1}`);
+        }
+      }
+
+      function parseHash() {
+        const m = window.location.hash.match(/^#slide-(\d+)$/);
+        if (m) {
+          const idx = parseInt(m[1], 10) - 1;
+          if (!Number.isNaN(idx) && idx >= 0 && idx < total) {
+            goTo(idx, false);
+            return;
+          }
+        }
+        goTo(0, false);
+      }
+
+      // Controls
+      document.getElementById('btnPrev').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('btnNext').addEventListener('click', () => goTo(current + 1));
+
+      btnNotes.addEventListener('click', () => {
+        const open = notesDrawer.classList.toggle('open');
+        btnNotes.classList.toggle('active', open);
+      });
+
+      document.getElementById('btnOverview').addEventListener('click', () => {
+        renderOverview();
+        overviewModal.classList.toggle('open');
+      });
+
+      document.getElementById('closeOverview').addEventListener('click', () => {
+        overviewModal.classList.remove('open');
+      });
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+      // Lightbox zoom on any slide screenshot
+      document.querySelectorAll('.media-frame img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightbox.innerHTML = '';
+          const zoomed = document.createElement('img');
+          zoomed.src = img.src;
+          zoomed.alt = img.alt;
+          lightbox.appendChild(zoomed);
+          lightbox.classList.toggle('light', !!img.closest('.light-bg'));
+          lightbox.classList.add('open');
+        });
+      });
+
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('open');
+        lightbox.innerHTML = '';
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          lightbox.classList.remove('open');
+          overviewModal.classList.remove('open');
+          notesDrawer.classList.remove('open');
+          btnNotes.classList.remove('active');
+          return;
+        }
+        if (lightbox.classList.contains('open') || overviewModal.classList.contains('open')) {
+          return;
+        }
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'PageDown':
+          case ' ':
+            e.preventDefault();
+            goTo(current + 1);
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            goTo(current - 1);
+            break;
+          case 'Home':
+            e.preventDefault();
+            goTo(0);
+            break;
+          case 'End':
+            e.preventDefault();
+            goTo(total - 1);
+            break;
+          case 'n':
+          case 'N':
+            btnNotes.click();
+            break;
+          case 'g':
+          case 'G':
+            renderOverview();
+            overviewModal.classList.add('open');
+            break;
+          case 'f':
+          case 'F':
+            document.getElementById('btnFullscreen').click();
+            break;
+        }
+      });
+
+      window.addEventListener('hashchange', parseHash);
+      parseHash();
+    })();
+  </script>
+</body>
+</html>
