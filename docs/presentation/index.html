@@ -135,6 +135,21 @@
       border-radius: 6px;
     }
 
+    .slide-header-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .velocity-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
     h1 {
       font-size: clamp(2.4rem, 3.8vw, 3.5rem);
       font-weight: 700;
@@ -1084,9 +1099,9 @@
     <section class="slide"
       data-title="Why Now: Attackers Already Run Agent Swarms"
       data-time="1:00 – 2:00 (1:00)"
-      data-notes="Let's start with why this isn't theoretical. Just this fall, two major stories dropped. On the left, TechCrunch reported an FBI warning: an open-source AI hacking tool called Artex is being used to breach networks in under three hours. On the right, Microsoft Threat Intelligence documented Storm-0940, a nation-state campaign using ARTEX to drive large-scale supply chain compromises. The takeaway is simple: attackers are already orchestrating AI agent swarms. If defense stays manual and periodic, we can't keep up.">
+      data-notes="Let's start with why this isn't theoretical. Just this fall, two major stories dropped. On the left, TechCrunch reported an FBI warning: an open-source AI hacking tool called Artex is being used to breach networks in under three hours. On the right, Microsoft Threat Intelligence documented Storm-0940, a nation-state campaign using ARTEX for supply chain compromises. And as GoA's own Velocity White Paper 'The Cyber Imperative' highlights, Alberta's cyber controls now block 189 million connection attempts every single day — more than double two years ago — while AI turns proof-of-concept exploits into weapons in hours. Defense has to match that speed.">
       <div class="slide-top">
-        <span class="eyebrow rose">01 · Why Now</span>
+        <span class="eyebrow rose">01 · Why Now · The Cyber Imperative</span>
         <span class="time-pill">⏱ 1:00</span>
       </div>
       <h2>Attackers Already Run <span class="accent-rose">Agentic AI Swarms</span></h2>
@@ -1109,7 +1124,7 @@
           </div>
         </div>
         <div class="callout rose">
-          <strong>Bottom line:</strong> When adversaries test your public-facing apps with autonomous swarms in under 3 hours, once-a-year manual pentests are no longer enough to protect citizen data.
+          <strong><a class="source-link" style="font-size:1rem; color:#fda4af;" href="https://thevelocitywhitepapers.com/en/paper/mwo98" target="_blank" rel="noopener">The Cyber Imperative (Velocity Paper No. 02) ↗</a>:</strong> Alberta's cyber controls now block <strong>189M connection attempts/day</strong> (2× in two years) as AI weaponizes exploits in hours — making automated defense a velocity requirement.
         </div>
       </div>
     </section>
@@ -1445,17 +1460,22 @@
       </div>
     </section>
 
-    <!-- SLIDE 11: FUELING VELOCITY AT GOA -->
+    <!-- SLIDE 12: FUELING VELOCITY AT GOA -->
     <section class="slide"
-      data-title="Fueling Velocity at GoA: CI/CD, Git Insights &amp; AI Garage"
+      data-title="Fueling Velocity at GoA: CI/CD, GitInsights &amp; AI Garage"
       data-time="8:05 – 8:40 (0:35)"
-      data-notes="How does this connect directly to GoA's Velocity journey? In The Velocity White Papers, true engineering velocity means removing friction while raising quality and trust. Dropping AbLab into CI/CD does three things: first, it blocks critical flaws automatically before merge while posting AI-generated fix guidance right in the PR. Second, its structured findings feed directly into GoA's Git Insights so leaders can track mean-time-to-remediate across teams. Third, it gives the AI Garage a safe, repeatable red-team sandbox so new prototypes ship with confidence.">
+      data-notes="How does this plug straight into GoA's Velocity roadmap? In The Velocity White Papers — specifically 'The Cyber Imperative' and 'The Four Approaches to AI Modernization' — security and modernization move together. First, in CI/CD, AbLab deploys a preview app, runs reusable playbooks, blocks criticals, and posts AI-generated fixes in the PR. Second, its structured evidence feeds directly into GitInsights so teams track confirmed risk and remediation velocity across repos. Third, it augments the AI Garage's repair-remediate-rebuild loop — testing public-facing systems first and proving AI-rebuilt systems are secure before they ship.">
       <div class="slide-top">
         <span class="eyebrow">05 · Fueling Velocity</span>
         <span class="time-pill">⏱ 0:35</span>
       </div>
-      <h2>Fueling Velocity Across <span class="accent-emerald">GoA Engineering</span></h2>
-      <p class="subtitle">Aligned with <a class="source-link" style="font-size:1rem;" href="https://thevelocitywhitepapers.com/en/" target="_blank" rel="noopener">The Velocity White Papers ↗</a> — removing security friction while raising trust in AI-built apps.</p>
+      <div class="slide-header-brand">
+        <div>
+          <h2>Fueling Velocity Across <span class="accent-emerald">GoA Engineering</span></h2>
+          <p class="subtitle" style="margin-bottom:14px;">Grounded in <a class="source-link" style="font-size:0.96rem;" href="https://thevelocitywhitepapers.com/en/paper/mwo98" target="_blank" rel="noopener">The Cyber Imperative ↗</a> &amp; <a class="source-link" style="font-size:0.96rem;" href="https://thevelocitywhitepapers.com/en/paper/zgym1" target="_blank" rel="noopener">The Four Approaches to AI Modernization ↗</a>.</p>
+        </div>
+        <img class="velocity-logo" src="assets/velocity-logo.png" alt="The Velocity White Papers logo" />
+      </div>
       <div class="body">
         <div class="grid-3">
           <div class="card emerald">
@@ -1467,24 +1487,24 @@
             </ul>
           </div>
           <div class="card cyan">
-            <h3>Augmenting Git Insights</h3>
+            <h3>Augmenting GitInsights</h3>
             <ul class="clean cyan">
-              <li>Feed structured JSONL findings into <strong>Git Insights</strong>.</li>
-              <li>Track confirmed risk trends &amp; remediation speed per repo.</li>
-              <li>Measure security as a <strong>velocity metric</strong>, not a silo.</li>
+              <li>Feed structured JSONL findings directly into <strong>GitInsights</strong>.</li>
+              <li>Track confirmed risk trends &amp; remediation velocity per repo.</li>
+              <li>Make security a measurable <strong>engineering velocity metric</strong>.</li>
             </ul>
           </div>
           <div class="card emerald">
-            <h3>Powering AI Garage</h3>
+            <h3>Augmenting the AI Garage</h3>
             <ul class="clean">
-              <li>Give <strong>AI Garage</strong> teams self-serve red teaming from day one.</li>
-              <li>Validate agent-generated prototypes before ministry handoff.</li>
-              <li>Turn rapid experimentation into <strong>production-ready</strong> services.</li>
+              <li>Accelerates the Garage's <strong>repair · remediate · rebuild</strong> loop (Paper No. 05).</li>
+              <li>Tests <strong>public-facing systems first</strong> — proving security exposures before back-office work.</li>
+              <li>Verifies AI-modernized apps are safe before ministry release.</li>
             </ul>
           </div>
         </div>
         <div class="callout">
-          <strong>Velocity takeaway:</strong> Developers get fast, proven fixes right where they work — so shipping faster and shipping safer become the same workflow.
+          <strong>Velocity takeaway:</strong> Automated red teaming turns <em>The Cyber Imperative</em> into a repeatable CI/CD guardrail — powering both <strong>AI Garage</strong> modernization and <strong>GitInsights</strong> visibility.
         </div>
       </div>
     </section>
