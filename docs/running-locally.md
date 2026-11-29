@@ -1,0 +1,306 @@
+# Running AbLab locally
+
+Everything you need to go from a fresh clone to a full agentic pentest run —
+with or without credentials, GPU, or even a target. Commands are Windows-first
+(PowerShell); bash equivalents are given where they differ.
+
+> ⚠️ **Authorized lab targets only.** AbLab's scope guard hard-refuses traffic
+> to anything outside an explicit allowlist (localhost + the targets you pass
+> on the command line). Use it against deliberately-vulnerable apps such as
+> OWASP crAPI and OWASP Juice Shop — nothing else.
+
+## Prerequisites
+
+| Tool | Why | Verify |
+|---|---|---|
+| Python 3.11+ (verified on 3.14) | core swarm, CLI, API | `python --version` |
+| Node.js 18+ and npm | React HUD | `node --version` |
+| Docker Desktop | crAPI / Juice Shop lab targets | `docker version` |
+
+## 1. Install
+
+```powershell
+git clone https://github.com/VeVarunSharma/AbLab.git
+cd AbLab
+pip install -e .[dev]
+```
+
+```bash
+# bash equivalent (quote the extras spec so the shell doesn't glob it)
+pip install -e '.[dev]'
+```
+
+This installs the `ablab` console script. **On Windows the script may land in
+`%APPDATA%\Python\Python314\Scripts`, which is often not on `PATH`** — so this
+guide uses the module form, which works identically everywhere:
+
+```powershell
+python -m ablab.cli --help
+```
+
+If `ablab` works on your machine, you can substitute it for
+`python -m ablab.cli` in every command below.
+
+## 2. Sanity check: tests and lint
+
+No credentials or targets needed — the end-to-end test runs a full engagement
+against an in-process vulnerable fixture:
+
+```powershell
+python -m pytest tests -q     # 24 passed
+python -m ruff check src tests
+```
+
+## 3. Start a lab target (Docker)
+
+The mock-LLM run below still does real recon over HTTP, so it needs a live
+target. **Start Docker Desktop first** — if `docker version` fails with an
+`npipe` error (`error during connect ... dockerDesktopLinuxEngine`), launch
+Docker Desktop and wait ~60 seconds for the engine to come up.
+
+```powershell
+docker compose -f lab\docker-compose.crapi.yml up -d
+```
+
+```bash
+# bash equivalent
+docker compose -f lab/docker-compose.crapi.yml up -d
+```
+
+This brings up the [OWASP crAPI](https://github.com/OWASP/crAPI) stack —
+`lab/docker-compose.crapi.yml` follows the official upstream deployment,
+trimmed for a lab demo (chatbot / chromadb / API-gateway services dropped):
+
+| Service | Host port | What |
+|---|---|---|
+| `crapi-web` | **8888** | crAPI web app + nginx API gateway — **the target** |
+| `mailhog` | 8025 | captured email UI |
+| `crapi-identity` | internal only (:8080) | identity/auth service |
+| `crapi-community` | internal only (:8087) | community service |
+| `crapi-workshop` | internal only (:8000) | workshop service |
+| `mongodb`, `postgresdb` | internal only | datastores (mongo 4.4, postgres 14) |
+
+Only **8888** (web) and **8025** (mailhog UI) are exposed on the host — all
+backend traffic goes through the nginx gateway on :8888. The backend services
+have healthchecks and `crapi-web` waits for them (`service_healthy`), so first
+boot takes a few minutes: image pulls, then healthchecks (15s interval, up to
+15 retries), then web starts. Verify the target is up by opening
+<http://localhost:8888> — signup/login should work.
+
+The identity service ships two vulnerability feature toggles,
+`ENABLE_SHELL_INJECTION` and `ENABLE_LOG4J` (both `"false"` in the compose
+file — flip to `"true"` if you want those vuln classes live).
+
+Optional — add [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
+on <http://localhost:3000> via the `xss` compose profile:
+
+```powershell
+docker compose -f lab\docker-compose.crapi.yml --profile xss up -d
+```
+
+Tear everything down when done:
+
+```powershell
+docker compose -f lab\docker-compose.crapi.yml down
+```
+
+## 4. First run: mock LLM (no credentials)
+
+```powershell
+python -m ablab.cli run http://localhost:8888 --mock-llm
+```
+
+The deterministic mock LLM drives the full pipeline with no API keys, and the
+phases stream live to the console:
+
+```
+━━ RECON ━━   crawler maps the app into an asset graph
+━━ PLAN ━━    planner turns the graph into a task list
+━━ ATTACK ━━  exploit swarm works the tasks concurrently
+━━ VALIDATE ━━ findings are replayed and judged on deterministic signals
+━━ REPORT ━━  evidence-backed markdown report
+```
+
+Run artifacts land in `.ablab\runs\<timestamp>\`:
+
+| File | Contents |
+|---|---|
+| `report.md` | vulnerability report with request/response evidence |
+| `asset-graph.json` | the recon asset graph (nodes/edges/status) |
+| `events.jsonl` | every streamed run event (this is what the HUD replays) |
+| `findings.jsonl` | raw findings, one JSON object per line |
+
+Multiple targets can be passed as separate arguments
+(`python -m ablab.cli run http://localhost:8888 http://localhost:3000 --mock-llm`).
+
+### Optional: Microsoft Agent Framework engine
+
+`--engine maf` runs the same roles as MAF `ChatAgent`s instead of the built-in
+executor. It requires the extra `pip install ablab[maf]`
+(`agent-framework-core`) — **experimental and unverified on Python 3.14**;
+without the package the CLI exits with a clear error telling you to install it
+or use `--engine native` (the default).
+
+## 5. HUD (React heads-up display)
+
+Two terminals:
+
+```powershell
+# Terminal 1 — FastAPI backend on http://127.0.0.1:8000
+python -m ablab.cli serve
+
+# Terminal 2 — Vite dev server
+cd web
+npm install        # first time only
+npm run dev
+```
+
+Open <http://localhost:5173>. Vite proxies `/api` and `/ws` to the backend on
+:8000, so the HUD can start runs and stream them live.
+
+The backend exposes:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/runs` | start a run (returns `202`) |
+| `GET /api/runs`, `GET /api/runs/{id}` | list / inspect runs |
+| `POST /api/runs/{id}/stop` | **kill switch** — stops a running engagement |
+| `WS /ws/runs/{id}` | live event stream for the HUD |
+
+The HUD's **KILL** button calls `POST /api/runs/{id}/stop` — verified working.
+
+### Replay mode (no backend at all)
+
+To see the HUD without installing the Python side, the dev server can replay a
+canned 88-event crAPI run straight from a static file:
+
+<http://localhost:5173/?replay=/replay/sample-run.jsonl>
+
+(The KILL button is a no-op in replay mode — there is no backend to stop.)
+
+### Production-ish mode (one port)
+
+Build the HUD and let the FastAPI backend serve it — no Vite dev server:
+
+```powershell
+cd web
+npm run build
+cd ..
+python -m ablab.cli serve
+```
+
+Then open <http://localhost:8000> (`ablab serve` mounts `web/dist` when built).
+
+## 6. Real LLM backends
+
+Copy the template and fill it in:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```bash
+cp .env.example .env
+```
+
+Model routing (in `src/ablab/llm/router.py`) splits roles by risk:
+
+| Role | Backend | Env vars |
+|---|---|---|
+| planner, validator, reporter, recon-summary | Azure AI Foundry serverless open-weight model | `AZURE_AI_FOUNDRY_ENDPOINT`, `AZURE_AI_FOUNDRY_API_KEY` |
+| exploit swarm | self-hosted abliterated model (vLLM gateway on an Azure GPU VM) | `ABLAB_ABLITERATED_BASE_URL` (default `http://localhost:8100/v1`), `ABLAB_ABLITERATED_API_KEY` |
+
+Defaults: Foundry model `Llama-3.3-70B-Instruct` (`ABLAB_FOUNDRY_MODEL`),
+abliterated model `huihui-ai/Huihui-Qwen3.8-27B-abliterated`
+(`ABLAB_ABLITERATED_MODEL`). Deploying the GPU endpoint is covered by
+[`infra/deploy.md`](../infra/deploy.md) and [`docs/gpu-endpoint.md`](gpu-endpoint.md).
+
+With `.env` populated, drop `--mock-llm`:
+
+```powershell
+python -m ablab.cli run http://localhost:8888
+```
+
+**Fail-fast behaviour:** without `--mock-llm` and without the env vars, a run
+stops immediately with:
+
+```
+foundry endpoint not configured; set the ABLAB_* / AZURE_AI_FOUNDRY_* env vars
+or run with --mock-llm
+```
+
+Tuning knobs (also in `.env.example`): `ABLAB_SWARM_CONCURRENCY` (default 4),
+`ABLAB_MAX_AGENT_STEPS` (default 40), `ABLAB_REQUEST_TIMEOUT_S` (default 15),
+`ABLAB_RUNS_DIR` (default `.ablab/runs`).
+
+## 7. Scope guard
+
+Every network-touching action goes through `ScopeGuard`
+(`src/ablab/scope/guard.py`): an allowlist of `localhost`, `127.0.0.0/8`,
+`::1`, plus the hosts of the targets you passed to `run`. Hostnames are
+DNS-resolved and the guard **fails closed** on resolution errors, so
+DNS-rebinding-style bypasses and out-of-scope hosts — e.g. the cloud metadata
+endpoint `http://169.254.169.254/latest/meta-data` — are refused.
+
+Check a URL without attacking anything:
+
+```powershell
+python -m ablab.cli scope-check http://169.254.169.254/latest/meta-data
+# REFUSED: target outside engagement scope: ...
+
+python -m ablab.cli scope-check http://localhost:8888/identity/api/auth/login
+# ALLOWED: http://localhost:8888/identity/api/auth/login
+```
+
+## Troubleshooting
+
+**`'ablab' is not recognized`** — the console script installed to
+`%APPDATA%\Python\Python314\Scripts`, which isn't on your `PATH`. Use
+`python -m ablab.cli ...` (works everywhere), or add that directory to `PATH`.
+
+**`docker version` fails with an npipe error** — Docker Desktop isn't running.
+Start it and wait ~60 seconds for the engine, then retry.
+
+**Port already in use (8888 / 8000 / 5173)** — find the owner and stop it, or
+move the port:
+
+```powershell
+netstat -ano | findstr :8888          # note the PID, then:
+Stop-Process -Id <PID>
+```
+
+- crAPI: edit the `crapi-web` port mapping in `lab\docker-compose.crapi.yml`
+  and target the new port.
+- API: `python -m ablab.cli serve --port 8001` (then update the proxy target
+  in `web\vite.config.ts`).
+- HUD: `npm run dev -- --port 5174`.
+
+**`foundry endpoint not configured; ...`** — you ran without `--mock-llm` and
+without LLM env vars. Either add `--mock-llm` for the offline dev loop, or
+copy `.env.example` to `.env` and fill in the Foundry / abliterated values
+(section 6).
+
+**`agent-framework-core is not installed`** — you passed `--engine maf`.
+Install the extra with `pip install ablab[maf]`, or use the default
+`--engine native`. The MAF path is experimental on Python 3.14.
+
+**`docker compose` pulls are slow / crAPI not ready** — first `up -d` pulls
+the mongo, postgres, mailhog, and four crAPI images, then the identity /
+community / workshop healthchecks (15s interval, up to 15 retries each) must
+pass before `crapi-web` starts. Wait until <http://localhost:8888> loads and
+signup/login work before starting a run.
+
+**502 Bad Gateway from :8888 after restarting backend services** — the
+`crapi-web` nginx pins upstream container IPs at startup. Compose starts web
+only once the backends are `service_healthy`, but if you restart
+`crapi-identity` / `crapi-community` / `crapi-workshop` afterwards they can
+come back on new IPs and web keeps proxying to the stale ones. Restart web to
+re-pin:
+
+```powershell
+docker compose -f lab\docker-compose.crapi.yml restart crapi-web
+```
+
+**Garbled box-drawing characters in an old Windows console** — the CLI
+reconfigures stdout/stderr to UTF-8 on Windows automatically; if your terminal
+still mangles glyphs, use Windows Terminal or VS Code's integrated terminal.
