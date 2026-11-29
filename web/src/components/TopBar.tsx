@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { currentMode, killRun, restartReplay } from '../lib/connection';
+import { killRun, restartReplay, selectLive, selectReplay } from '../lib/connection';
+import {
+  DEFAULT_REPLAY_EXAMPLES,
+  formatReplayLabel,
+  loadReplayExamples,
+  type ReplayExample,
+} from '../lib/replays';
 import { useHudStore } from '../lib/store';
 
 function ConnectionBadge() {
@@ -105,7 +111,7 @@ function EventRateMeter() {
   const rate = rateWindow.filter((ts) => now - ts < 2000).length / 2;
 
   return (
-    <div className="hud-chip gap-2.5 py-1">
+    <div className="hud-chip hidden gap-2.5 py-1 min-[1380px]:inline-flex">
       <svg
         width="44"
         height="18"
@@ -137,6 +143,74 @@ function EventRateMeter() {
   );
 }
 
+const LIVE_OPTION_VALUE = '__live__';
+
+function ExampleSelector({ onSwitch }: { onSwitch: () => void }) {
+  const feedMode = useHudStore((s) => s.feedMode);
+  const replayPath = useHudStore((s) => s.replayPath);
+  const [examples, setExamples] = useState<ReplayExample[]>(DEFAULT_REPLAY_EXAMPLES);
+
+  useEffect(() => {
+    let active = true;
+    void loadReplayExamples().then((items) => {
+      if (active) setExamples(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const currentValue = feedMode === 'replay' && replayPath ? replayPath : LIVE_OPTION_VALUE;
+  const hasCustomReplay =
+    feedMode === 'replay' &&
+    Boolean(replayPath) &&
+    !examples.some((ex) => ex.path === replayPath);
+
+  const onChange = (value: string) => {
+    onSwitch();
+    if (value === LIVE_OPTION_VALUE) {
+      selectLive();
+    } else {
+      selectReplay(value);
+    }
+  };
+
+  return (
+    <label
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border px-2 py-1 text-[10.5px] leading-none transition ${
+        feedMode === 'replay'
+          ? 'border-hud-cyan/40 bg-hud-cyan/[0.06]'
+          : 'border-white/[0.1] bg-white/[0.025]'
+      }`}
+      title="Switch between live backend stream and bundled replay examples"
+    >
+      <span className="font-display text-[9px] font-semibold uppercase tracking-[0.18em] text-hud-dim">
+        FEED
+      </span>
+      <select
+        aria-label="Select live feed or replay example"
+        value={currentValue}
+        onChange={(e) => onChange(e.target.value)}
+        className="max-w-[175px] cursor-pointer bg-transparent pr-1 font-display text-[10.5px] font-semibold tracking-[0.06em] text-hud-cyan focus:outline-none"
+      >
+        <option value={LIVE_OPTION_VALUE} className="bg-[#050a0e] text-hud-green">
+          Live Stream
+        </option>
+        {examples.map((ex) => (
+          <option key={ex.id} value={ex.path} className="bg-[#050a0e] text-hud-bright">
+            {ex.label}
+          </option>
+        ))}
+        {hasCustomReplay && replayPath && (
+          <option value={replayPath} className="bg-[#050a0e] text-hud-cyan">
+            {formatReplayLabel(replayPath)}
+          </option>
+        )}
+      </select>
+    </label>
+  );
+}
+
 export default function TopBar() {
   const runId = useHudStore((s) => s.runId);
   const scope = useHudStore((s) => s.scope);
@@ -145,11 +219,12 @@ export default function TopBar() {
   const failed = useHudStore((s) => s.failed);
   const killed = useHudStore((s) => s.killed);
   const connection = useHudStore((s) => s.connection);
+  const feedMode = useHudStore((s) => s.feedMode);
   const fxEnabled = useHudStore((s) => s.fxEnabled);
   const toggleFx = useHudStore((s) => s.toggleFx);
   const [killResult, setKillResult] = useState<'sent' | 'replay' | null>(null);
 
-  const isReplay = connection === 'replaying' || currentMode() === 'replay';
+  const isReplay = feedMode === 'replay' || connection === 'replaying';
 
   const onKill = () => {
     if (killed) return;
@@ -168,7 +243,7 @@ export default function TopBar() {
       : 'KILL SENT';
 
   return (
-    <header className="relative z-30 flex h-[54px] shrink-0 items-center gap-3 border-b border-hud-green/20 bg-[#050a0e]/90 px-4 backdrop-blur-md">
+    <header className="relative z-30 flex h-[54px] shrink-0 items-center gap-2 border-b border-hud-green/20 bg-[#050a0e]/90 px-3.5 backdrop-blur-md">
       {/* Bottom micro-accent sheen */}
       <div
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-px"
@@ -208,13 +283,13 @@ export default function TopBar() {
       <div className="h-7 w-px shrink-0 bg-white/[0.08]" />
 
       {/* Run identity & scope chips */}
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
         <div className="hud-chip shrink-0">
           <span className="text-[9px] uppercase tracking-[0.18em] text-hud-dim">RUN</span>
           <span className="font-semibold text-hud-green">{runId ?? '—'}</span>
         </div>
         <div
-          className="hud-chip min-w-0 max-w-[380px]"
+          className="hud-chip hidden min-w-0 max-w-[230px] xl:inline-flex 2xl:max-w-[340px]"
           title={scope || targets.join(', ') || 'awaiting target scope'}
         >
           <span className="shrink-0 text-[9px] uppercase tracking-[0.18em] text-hud-dim">
@@ -226,8 +301,11 @@ export default function TopBar() {
         </div>
 
         {completed && (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border border-hud-green/45 bg-hud-green/10 px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] text-hud-green shadow-[0_0_12px_rgba(51,240,163,0.2)]">
-            ✓ COMPLETE · {completed.confirmed}/{completed.findings} CONFIRMED
+          <span
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border border-hud-green/45 bg-hud-green/10 px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] text-hud-green shadow-[0_0_12px_rgba(51,240,163,0.2)]"
+            title={`Run complete: ${completed.confirmed} of ${completed.findings} findings confirmed`}
+          >
+            ✓ {completed.confirmed}/{completed.findings} CONFIRMED
           </span>
         )}
         {failed && (
@@ -237,10 +315,9 @@ export default function TopBar() {
         )}
       </div>
 
-      <div className="flex-1" />
-
       {/* Live telemetry cluster */}
       <div className="flex shrink-0 items-center gap-2">
+        <ExampleSelector onSwitch={() => setKillResult(null)} />
         <MissionClock />
         <EventRateMeter />
         <ConnectionBadge />

@@ -132,3 +132,25 @@ async def test_scope_guard_blocks_out_of_scope_url(vuln_server: str, tmp_path, m
         with pytest.raises(ScopeViolation):
             await http.get("http://169.254.169.254/latest/meta-data")  # cloud metadata IP
         assert http.exchanges == []  # nothing was sent
+
+
+def test_api_serves_bundled_replay_fixtures() -> None:
+    """Single-origin FastAPI app serves manifest.json and every bundled replay fixture."""
+    from fastapi.testclient import TestClient
+
+    from ablab.api.main import create_app
+
+    client = TestClient(create_app())
+    manifest_res = client.get("/replay/manifest.json")
+    assert manifest_res.status_code == 200
+    manifest = manifest_res.json()
+    paths = [entry["path"] for entry in manifest]
+    assert "/replay/sample-run.jsonl" in paths
+    assert "/replay/hello-goodbye-store.jsonl" in paths
+
+    for entry in manifest:
+        res = client.get(entry["path"])
+        assert res.status_code == 200
+        events = [json.loads(line) for line in res.text.splitlines() if line.strip()]
+        assert events[0]["type"] == "run.started"
+        assert events[-1]["type"] == "run.completed"

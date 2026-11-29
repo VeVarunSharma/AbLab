@@ -20,9 +20,10 @@ npm run dev
   `ws://localhost:5173/ws/runs/{run_id}`, proxied by Vite to the FastAPI backend
   on `localhost:8000`.
 - **Replay mode** (no backend needed):
-  <http://localhost:5173/?replay=/replay/sample-run.jsonl> — drips a handcrafted
-  ~88-event run (recon → plan → attack → validate → report) into the UI on a
-  timed loop-free schedule.
+  <http://localhost:5173/?replay=/replay/sample-run.jsonl> or
+  <http://localhost:5173/?replay=/replay/hello-goodbye-store.jsonl> — or switch
+  between Live Stream and bundled examples directly from the TopBar **FEED**
+  selector. Replay examples are indexed in `public/replay/manifest.json`.
 
 Other commands:
 
@@ -41,11 +42,15 @@ src/
                     maps, activity feed, findings, logs, current phase).
     store.ts        Zustand store: RunState + connection status, event-rate
                     window, kill flag. ingest() applies reduceEvent per event.
+    replays.ts      Replay example catalog loader (/replay/manifest.json) with
+                    built-in defaults for crAPI Lab and Hello Goodbye Store.
     connection.ts   Feed driver. ?replay=<path> fetches a static JSONL file and
                     drips events scaled from their recorded timestamps;
                     otherwise opens a WebSocket to /ws/runs/{run_id} with
-                    backoff reconnect. killRun() POSTs /api/runs/{id}/stop in
-                    live mode and is a local no-op in replay mode.
+                    backoff reconnect. Supports live switching between Live
+                    Stream and bundled replay examples. killRun() POSTs
+                    /api/runs/{id}/stop in live mode and halts playback locally
+                    in replay mode.
   components/
     TopBar.tsx        Logo mark, run id, scope, mode badge, live ev/s counter,
                       big red KILL switch.

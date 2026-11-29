@@ -2,9 +2,12 @@ import { create } from 'zustand';
 import { initialRunState, reduceEvent, type RunEvent, type RunState } from './events';
 
 export type ConnectionStatus = 'idle' | 'connecting' | 'live' | 'replaying' | 'offline';
+export type FeedMode = 'live' | 'replay';
 
 export interface HudStore extends RunState {
   connection: ConnectionStatus;
+  feedMode: FeedMode;
+  replayPath: string | null;
   eventCount: number;
   // timestamps (ms) of recently ingested events, for the rate counter + sparkline
   rateWindow: number[];
@@ -15,6 +18,7 @@ export interface HudStore extends RunState {
   autoFit: boolean;
   ingest: (ev: RunEvent) => void;
   setConnection: (c: ConnectionStatus) => void;
+  setFeedSource: (mode: FeedMode, replayPath: string | null) => void;
   setKilled: () => void;
   setFocusedNode: (id: string | null) => void;
   toggleFx: () => void;
@@ -25,6 +29,8 @@ export interface HudStore extends RunState {
 export const useHudStore = create<HudStore>()((set) => ({
   ...initialRunState,
   connection: 'idle',
+  feedMode: 'live',
+  replayPath: null,
   eventCount: 0,
   rateWindow: [],
   startedAt: null,
@@ -45,6 +51,7 @@ export const useHudStore = create<HudStore>()((set) => ({
       };
     }),
   setConnection: (connection) => set({ connection }),
+  setFeedSource: (feedMode, replayPath) => set({ feedMode, replayPath }),
   setKilled: () => set({ killed: true }),
   setFocusedNode: (focusedNodeId) => set({ focusedNodeId }),
   toggleFx: () => set((s) => ({ fxEnabled: !s.fxEnabled })),
