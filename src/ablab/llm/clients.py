@@ -17,7 +17,8 @@ import httpx
 
 
 class ChatClient(Protocol):
-    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2) -> str:
+    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2,
+                   max_tokens: int = 1024) -> str:
         ...
 
 
@@ -72,16 +73,29 @@ class OpenAICompatClient:
         token = await self._credential.get_token(self._scope)
         return {"Authorization": f"Bearer {token.token}"}
 
-    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2) -> str:
+    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2,
+                   max_tokens: int = 1024) -> str:
         headers = await self._entra_headers() if self._use_entra else {}
         resp = await self._client.post(
             f"{self.base_url}/chat/completions",
-            json={"model": self.model, "messages": messages, "temperature": temperature},
+            json={"model": self.model, "messages": messages, "temperature": temperature,
+                  "max_tokens": max_tokens},
             headers=headers,
         )
         resp.raise_for_status()
         data = resp.json()
-        return data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        content = (choice.get("message") or {}).get("content")
+        if not content:
+            # Reasoning models can burn the whole budget on hidden reasoning
+            # (content null, finish_reason "length"); retry with a larger cap.
+            if max_tokens < 4096:
+                return await self.chat(messages, temperature=temperature,
+                                       max_tokens=max_tokens * 2)
+            raise RuntimeError(
+                f"empty completion from {self.model}: "
+                f"finish_reason={choice.get('finish_reason')!r}")
+        return content
 
     async def close(self) -> None:
         await self._client.aclose()
@@ -108,7 +122,8 @@ class MockChatClient:
     """Scripted responses keyed on the [ROLE:...] marker every agent prompt
     carries. Makes `ablab run --mock-llm` exercise the real loop end to end."""
 
-    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2) -> str:
+    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2,
+                   max_tokens: int = 1024) -> str:
         prompt = "\n".join(m.get("content", "") for m in messages)
         role = re.search(r"\[ROLE:([a-z\-:]+)\]", prompt)
         key = role.group(1) if role else ""

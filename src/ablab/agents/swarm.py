@@ -11,7 +11,7 @@ from __future__ import annotations
 import asyncio
 import re
 from dataclasses import dataclass, field
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlencode, urlparse, urlunparse
 
 from ablab.agents import prompts, signals
 from ablab.events import EventBus, EventType
@@ -50,6 +50,7 @@ _OWASP_BY_CLASS = {
 }
 
 _SSRF_PARAM_HINTS = ("url", "uri", "redirect", "callback", "webhook", "image", "fetch", "link")
+_ID_PARAM_HINTS = ("id", "uid", "uuid", "guid", "user", "account", "order", "invoice", "profile", "doc")
 
 
 @dataclass
@@ -101,7 +102,9 @@ class ExploitAgent:
             except Exception as exc:
                 await self.bus.publish(EventType.LOG, level="warn",
                                        message=f"{self.name}: LLM attempt parse failed: {exc}")
-                return None
+                history.append(f"attempt {step + 1}: LLM response unusable ({exc}); "
+                               f"reply with ONLY a short valid JSON object")
+                continue
 
             exchange = await self._execute(task, attempt)
             if exchange is None:
@@ -142,8 +145,22 @@ class ExploitAgent:
                 _resp, ex = await self.http.request(method, url, headers={"Authorization": payload})
                 ex.baseline_status = baseline.status
             elif task.vuln_class == VulnClass.IDOR:
-                idor_url = self._idor_url(url, payload)
-                _resp, ex = await self.http.request(method, idor_url)
+                if re.search(r"\d", urlparse(url).path.rsplit("/", 1)[-1]):
+                    # Path-style object id (numeric or slug like ord-5001):
+                    # rewrite to a neighboring id.
+                    _resp, ex = await self.http.request(method, self._idor_url(url, payload))
+                else:
+                    # Param-style object reference (e.g. /orders?id=...): inject
+                    # the payload into id-ish params only.
+                    id_params = [p for p in task.params
+                                 if any(h in p.lower() for h in _ID_PARAM_HINTS)]
+                    if not id_params:
+                        await self.bus.publish(
+                            EventType.LOG, level="info",
+                            message=f"{self.name}: no object-id surface on {path}, skipping IDOR")
+                        return None
+                    ex_task = AttackTask(task.vuln_class, task.endpoint, task.base_url, id_params)
+                    _resp, ex = await self._inject(ex_task, method, url, payload or "1")
             elif task.vuln_class == VulnClass.SSRF:
                 if not any(h in p.lower() for p in task.params for h in _SSRF_PARAM_HINTS):
                     await self.bus.publish(EventType.LOG, level="info",
@@ -169,8 +186,22 @@ class ExploitAgent:
 
     @staticmethod
     def _idor_url(url: str, payload: str) -> str:
-        # Replace a trailing numeric object id with a neighboring id.
-        return re.sub(r"/(\d+)(/?)$", lambda m: f"/{int(m.group(1)) + 1}{m.group(2)}", url)
+        """Point the request at a neighboring object id in the URL path.
+
+        Handles plain numeric ids (/orders/1 -> /orders/2) and slug ids
+        (/api/orders/ord-5001 -> /api/orders/ord-5002). Only the path is
+        rewritten, never the host/port. A digit-bearing payload without
+        slashes replaces the whole id segment (e.g. "ord-5002").
+        """
+        parsed = urlparse(url)
+        if payload and "/" not in payload and re.search(r"\d", payload):
+            new_path, n = re.subn(r"[^/]*\d[^/]*$", payload, parsed.path)
+        else:
+            new_path, n = re.subn(
+                r"(\d+)(?!.*\d)", lambda m: str(int(m.group(1)) + 1), parsed.path)
+        if not n:
+            return url
+        return urlunparse(parsed._replace(path=new_path))
 
     def _finding(self, task: AttackTask, attempt: dict, exchange: CapturedExchange, signal: str) -> Finding:
         vc = task.vuln_class

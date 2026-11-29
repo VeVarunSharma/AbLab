@@ -8,10 +8,11 @@ Publishes graph events as it goes so the HUD renders the map live.
 from __future__ import annotations
 
 import json
+import re
 from urllib.parse import urlparse
 
 from ablab.events import EventBus, EventType
-from ablab.graph import AssetGraph, EdgeKind, Node, NodeKind, NodeStatus
+from ablab.graph import AssetGraph, EdgeKind, Node, NodeKind, NodeStatus, endpoint_node_id
 from ablab.recon.crawler import crawl
 from ablab.recon.fingerprint import fingerprint
 from ablab.recon.openapi_import import COMMON_SPEC_PATHS, import_openapi
@@ -78,6 +79,13 @@ class ReconEngine:
                                        f"{len(graph.nodes) - before} nodes added")
         await self._emit_graph_delta(graph)
 
+        # --- robots.txt / sitemap.xml mining ---------------------------------
+        added = await self._mine_robots_sitemap(graph, base_url, parsed.netloc, host_node_id)
+        if added:
+            await self.bus.publish(EventType.LOG, level="info",
+                                   message=f"robots/sitemap: {added} additional endpoints")
+            await self._emit_graph_delta(graph)
+
         # --- OpenAPI discovery ------------------------------------------------
         for spec_path in COMMON_SPEC_PATHS:
             try:
@@ -122,6 +130,53 @@ class ReconEngine:
         graph.nodes[host_node_id].status = NodeStatus.MAPPED
         await self._emit_node(graph.nodes[host_node_id])
         return graph
+
+    async def _mine_robots_sitemap(
+        self, graph: AssetGraph, base_url: str, netloc: str, host_node_id: str,
+        *, max_probes: int = 60,
+    ) -> int:
+        """Mine robots.txt Disallow/Allow entries and sitemap.xml <loc> URLs for
+        endpoints the link crawl can't reach (unlinked routes, /api/ roots)."""
+        candidates: set[str] = set()
+        try:
+            resp, _ = await self.http.get(f"{base_url}/robots.txt")
+            if resp.status_code == 200:
+                for m in re.finditer(r"(?im)^\s*(?:disallow|allow)\s*:\s*(\S+)", resp.text):
+                    path = m.group(1).split("*")[0].split("?")[0].rstrip("$").rstrip("/") or "/"
+                    if path.startswith("/") and len(path) > 1:
+                        candidates.add(path)
+        except Exception:
+            pass
+        try:
+            resp, _ = await self.http.get(f"{base_url}/sitemap.xml")
+            if resp.status_code == 200:
+                for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", resp.text):
+                    u = urlparse(loc)
+                    if u.netloc == netloc and u.path and u.path != "/":
+                        candidates.add(u.path)
+        except Exception:
+            pass
+
+        added = 0
+        for path in sorted(candidates)[:max_probes]:
+            if endpoint_node_id(base_url, "GET", path) in graph.nodes:
+                continue
+            try:
+                resp, _ = await self.http.get(f"{base_url}{path}")
+            except Exception:
+                continue
+            if resp.status_code not in (200, 401, 403):
+                continue
+            node = graph.add_node(Node(
+                id=endpoint_node_id(base_url, "GET", path), kind=NodeKind.ENDPOINT,
+                label=f"GET {path}",
+                status=NodeStatus.MAPPED if resp.status_code == 200 else NodeStatus.DISCOVERED,
+                properties={"method": "GET", "path": path, "status_code": resp.status_code,
+                            "source": "robots/sitemap"},
+            ))
+            graph.connect(host_node_id, node.id, EdgeKind.ROUTES, label="robots/sitemap")
+            added += 1
+        return added
 
     async def _emit_graph_delta(self, graph: AssetGraph) -> None:
         """Emit any nodes/edges not yet published (id-based; UI dedups anyway)."""

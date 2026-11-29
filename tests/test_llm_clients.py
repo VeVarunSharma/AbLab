@@ -140,6 +140,44 @@ async def test_entra_client_uses_custom_scope() -> None:
 
 
 @respx.mock
+async def test_empty_content_retries_with_larger_budget() -> None:
+    """Reasoning models can return content=null when max_tokens is consumed by
+    hidden reasoning; the client retries with a doubled cap instead of
+    returning None (which crashed the planner in extract_json)."""
+    route = respx.post("https://foundry.example/chat/completions").mock(
+        side_effect=[
+            httpx.Response(200, json={"choices": [
+                {"message": {"content": None}, "finish_reason": "length"}]}),
+            httpx.Response(200, json={"choices": [
+                {"message": {"content": "PONG"}, "finish_reason": "stop"}]}),
+        ]
+    )
+    client = OpenAICompatClient(
+        base_url="https://foundry.example", api_key="k", model="FW-Kimi-K3"
+    )
+    out = await client.chat([{"role": "user", "content": "ping"}])
+    await client.close()
+
+    assert out == "PONG"
+    assert route.call_count == 2
+    assert b'"max_tokens":2048' in route.calls[1].request.read()
+
+
+@respx.mock
+async def test_persistently_empty_content_raises_clear_error() -> None:
+    respx.post("https://foundry.example/chat/completions").mock(
+        return_value=httpx.Response(200, json={"choices": [
+            {"message": {"content": ""}, "finish_reason": "content_filter"}]})
+    )
+    client = OpenAICompatClient(
+        base_url="https://foundry.example", api_key="k", model="FW-Kimi-K3"
+    )
+    with pytest.raises(RuntimeError, match="content_filter"):
+        await client.chat([{"role": "user", "content": "ping"}], max_tokens=4096)
+    await client.close()
+
+
+@respx.mock
 async def test_static_key_client_sends_configured_key() -> None:
     route = respx.post("https://vllm.example/v1/chat/completions").mock(
         return_value=httpx.Response(

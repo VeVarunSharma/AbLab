@@ -51,10 +51,22 @@ async def crawl(
     """BFS crawl constrained to the base URL's host. Returns visited URLs."""
     base_host = urlparse(base_url).netloc
     visited: set[str] = set()
+    pages: set[str] = set()
     queue: list[tuple[str, int]] = [(base_url, 0)]
     host_node_id = f"host:{base_host}"
+    js_path_re = r'["\'`](/(?:api|identity|workshop|community)/[A-Za-z0-9_\-/{}:.]+)["\'`]'
 
-    while queue and len(visited) < max_pages:
+    def _hint(match: str) -> None:
+        api_id = endpoint_node_id(base_url, "GET", match)
+        if api_id not in graph.nodes:
+            graph.add_node(Node(
+                id=api_id, kind=NodeKind.ENDPOINT, label=f"GET {match}",
+                status=NodeStatus.DISCOVERED,
+                properties={"method": "GET", "path": match, "source": "js-hint"},
+            ))
+            graph.connect(host_node_id, api_id, EdgeKind.ROUTES, label="js-hint")
+
+    while queue and len(pages) < max_pages:
         url, depth = queue.pop(0)
         url = url.split("#")[0]
         if url in visited or urlparse(url).netloc != base_host:
@@ -65,8 +77,15 @@ async def crawl(
         except Exception:
             continue
         ctype = resp.headers.get("content-type", "")
+        if "javascript" in ctype or urlparse(url).path.endswith((".js", ".mjs")):
+            # SPA route tables and fetch() calls live in bundles, not HTML —
+            # scrape them for API paths, but don't spend the page budget.
+            for match in set(re.findall(js_path_re, resp.text)):
+                _hint(match)
+            continue
         if "text/html" not in ctype:
             continue
+        pages.add(url)
 
         parsed = urlparse(url)
         path = parsed.path or "/"
@@ -114,16 +133,8 @@ async def crawl(
                 if urlparse(absolute).netloc == base_host and absolute not in visited:
                     queue.append((absolute, depth + 1))
 
-        # Extract API-looking paths from inline JS bundles (cheap heuristic).
-        js_path_re = r'["\'](/(?:api|identity|workshop|community)/[A-Za-z0-9_\-/{}:]+)["\']'
+        # Extract API-looking paths from inline scripts (cheap heuristic).
         for match in set(re.findall(js_path_re, resp.text)):
-            api_id = endpoint_node_id(base_url, "GET", match)
-            if api_id not in graph.nodes:
-                graph.add_node(Node(
-                    id=api_id, kind=NodeKind.ENDPOINT, label=f"GET {match}",
-                    status=NodeStatus.DISCOVERED,
-                    properties={"method": "GET", "path": match, "source": "js-hint"},
-                ))
-                graph.connect(host_node_id, api_id, EdgeKind.ROUTES, label="js-hint")
+            _hint(match)
 
-    return sorted(visited)
+    return sorted(pages)

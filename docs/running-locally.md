@@ -121,6 +121,13 @@ phases stream live to the console:
 ━━ REPORT ━━  evidence-backed markdown report
 ```
 
+Recon builds the asset graph from five discovery sources: the HTML link/form
+crawl (`crawl`/`form`), API paths scraped out of external JavaScript bundles
+and inline scripts (`js-hint`), concrete `robots.txt` Disallow/Allow entries
+and `sitemap.xml` URLs (`robots/sitemap`), imported OpenAPI specs (`openapi`),
+and sensitive-path probes like `/.env` (`probe`). Bundle scraping is what
+surfaces SPA/Next.js API routes (`/api/...`) that no HTML page links to.
+
 Run artifacts land in `.ablab\runs\<timestamp>\`:
 
 | File | Contents |
