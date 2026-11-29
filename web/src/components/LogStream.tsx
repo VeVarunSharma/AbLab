@@ -2,9 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import type { LogLevel } from '../lib/events';
 import { useHudStore } from '../lib/store';
 
-const LEVEL_CLS: Record<LogLevel, string> = {
-  info: 'text-hud-green/80',
-  warn: 'text-hud-amber',
+const LEVEL_BADGE: Record<LogLevel, string> = {
+  info: 'border-hud-green/35 bg-hud-green/[0.08] text-hud-green',
+  warn: 'border-hud-amber/45 bg-hud-amber/[0.1] text-hud-amber',
+  error: 'border-hud-red/55 bg-hud-red/[0.12] text-hud-red',
+};
+
+const LEVEL_MSG: Record<LogLevel, string> = {
+  info: 'text-hud-text/90',
+  warn: 'text-hud-amber/95',
   error: 'text-hud-red',
 };
 
@@ -18,6 +24,7 @@ function fmtTs(ts: number): string {
 
 export default function LogStream() {
   const logs = useHudStore((s) => s.logs);
+  const runId = useHudStore((s) => s.runId);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
 
@@ -27,31 +34,50 @@ export default function LogStream() {
   }, [logs, paused]);
 
   return (
-    <div className="flex h-full flex-col bg-black/40">
-      <header className="panel-head">
-        <span>LOG STREAM · KERNEL</span>
-        <span className={paused ? 'text-hud-amber' : 'text-hud-dim/70'}>
-          {paused ? '⏸ HELD' : `${logs.length} LINES`}
+    <section className="hud-card hud-card-green flex h-full flex-col">
+      <header className="panel-head py-1.5">
+        <span className="flex items-center gap-2">
+          <span className="hud-pip" />
+          KERNEL · EVENT STREAM
+        </span>
+        <span className="flex items-center gap-3 text-[9.5px] tracking-[0.16em]">
+          <span className="hidden text-hud-dim sm:inline">
+            ablab@swarm:{runId ?? 'idle'}
+          </span>
+          <span className={paused ? 'text-hud-amber' : 'text-hud-dim'}>
+            {paused ? '⏸ HELD' : `${logs.length} LINES`}
+          </span>
         </span>
       </header>
       <div
         ref={scrollRef}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="min-h-0 flex-1 overflow-y-auto px-3 py-1.5 font-mono text-[11px] leading-relaxed"
+        className="min-h-0 flex-1 overflow-y-auto bg-[#030709]/80 px-3.5 py-1.5 font-mono text-[11px] leading-relaxed"
       >
-        {logs.length === 0 && <div className="text-hud-green/40">// log bus quiet…</div>}
+        {logs.length === 0 && (
+          <div className="text-hud-dim/70">
+            <span className="text-hud-green/80">ablab@swarm:~$</span> awaiting event bus frames…
+          </div>
+        )}
         {logs.map((l) => (
-          <div key={l.seq} className="whitespace-pre-wrap">
-            <span className="text-hud-dim/60">[{fmtTs(l.ts)}]</span>{' '}
-            <span className={LEVEL_CLS[l.level]}>{l.level.toUpperCase().padEnd(5)}</span>{' '}
-            <span className={l.level === 'info' ? 'text-hud-green/70' : LEVEL_CLS[l.level]}>
-              {l.message}
+          <div key={l.seq} className="flex items-baseline gap-2 whitespace-pre-wrap">
+            <span className="shrink-0 text-[10px] tabular-nums text-hud-dim/70">
+              {fmtTs(l.ts)}
             </span>
+            <span
+              className={`shrink-0 rounded-[3px] border px-1.5 py-0 font-display text-[8.5px] font-semibold tracking-[0.14em] ${LEVEL_BADGE[l.level]}`}
+            >
+              {l.level.toUpperCase()}
+            </span>
+            <span className={`min-w-0 break-words ${LEVEL_MSG[l.level]}`}>{l.message}</span>
           </div>
         ))}
-        <span className="inline-block h-3 w-2 animate-pulse bg-hud-green/70" />
+        <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-hud-green/80">
+          <span>ablab@swarm:~$</span>
+          <span className="inline-block h-3 w-2 bg-hud-green/85 hud-blink" />
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

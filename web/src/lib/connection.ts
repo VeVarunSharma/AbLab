@@ -9,6 +9,8 @@ export type FeedMode = 'live' | 'replay';
 
 let mode: FeedMode | null = null;
 let started = false;
+let activeReplayPath: string | null = null;
+let stopReplayFeed: (() => void) | null = null;
 
 export function currentMode(): FeedMode | null {
   return mode;
@@ -23,12 +25,20 @@ export function startConnection(): () => void {
   const replay = params.get('replay');
   if (replay !== null) {
     mode = 'replay';
-    const path = replay.trim() === '' ? '/replay/sample-run.jsonl' : replay;
-    return startReplay(path);
+    activeReplayPath = replay.trim() === '' ? '/replay/sample-run.jsonl' : replay;
+    return startReplay(activeReplayPath);
   }
   mode = 'live';
   const runId = params.get('run') ?? 'default';
   return startLive(runId);
+}
+
+export function restartReplay(): void {
+  if (mode !== 'replay' || !activeReplayPath) return;
+  stopReplayFeed?.();
+  useHudStore.getState().reset();
+  useHudStore.getState().setAutoFit(true);
+  startReplay(activeReplayPath);
 }
 
 function ingest(ev: RunEvent): void {
@@ -141,9 +151,6 @@ function startLive(runId: string): () => void {
     socket?.close();
   };
 }
-
-// Replay-mode kill hook: pauses the drip locally (no backend to stop).
-let stopReplayFeed: (() => void) | null = null;
 
 export async function killRun(runId: string | null): Promise<'sent' | 'replay'> {
   useHudStore.getState().setKilled();

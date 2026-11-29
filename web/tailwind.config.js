@@ -5,17 +5,30 @@ export default {
     extend: {
       colors: {
         hud: {
-          bg: '#05080a',
-          panel: '#090e13',
-          line: '#16222b',
-          cyan: '#00e5ff',
-          green: '#39ff88',
-          red: '#ff3355',
-          amber: '#ffb300',
-          dim: '#5b6b76',
+          bg: '#04070a',
+          panel: '#081014',
+          deep: '#050a0d',
+          line: '#15272e',
+          cyan: '#37d8ff',
+          green: '#33f0a3',
+          red: '#ff4d63',
+          orange: '#ff7a59',
+          amber: '#ffc24d',
+          text: '#a8c2b9',
+          bright: '#eafff6',
+          dim: '#5c7771',
         },
       },
       fontFamily: {
+        display: [
+          '"Chakra Petch"',
+          '"JetBrains Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Consolas',
+          'monospace',
+        ],
         mono: [
           '"JetBrains Mono"',
           '"IBM Plex Mono"',
