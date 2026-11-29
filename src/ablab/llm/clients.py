@@ -25,10 +25,15 @@ class OpenAICompatClient:
     """OpenAI-compatible /chat/completions client.
 
     Auth is either a static API key (vLLM gateway, key-enabled Foundry) or
-    Microsoft Entra ID (Foundry accounts with disableLocalAuth=true): pass
-    use_entra=True and tokens are fetched via azure-identity's
-    DefaultAzureCredential (az login, managed identity, env vars, ...).
+    Microsoft Entra ID (Foundry accounts with disableLocalAuth=true, or
+    role-protected self-hosted gateways): pass use_entra=True and tokens are
+    fetched via azure-identity's DefaultAzureCredential (az login, managed
+    identity, AZURE_TENANT_ID/CLIENT_ID/CLIENT_SECRET env vars, ...).
     The credential caches and refreshes tokens internally.
+
+    TLS can be relaxed for endpoints behind private tunnels with self-signed
+    certs: tls_ca_path pins a custom CA bundle, tls_verify=False disables
+    verification (dev/demo over a secure tunnel only).
     """
 
     def __init__(
@@ -40,6 +45,8 @@ class OpenAICompatClient:
         *,
         use_entra: bool = False,
         entra_scope: str = "https://cognitiveservices.azure.com/.default",
+        tls_verify: bool = True,
+        tls_ca_path: str = "",
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
@@ -48,7 +55,8 @@ class OpenAICompatClient:
         self._scope = entra_scope
         self._credential: Any = None
         headers = {} if use_entra else {"Authorization": f"Bearer {api_key}"}
-        self._client = httpx.AsyncClient(timeout=timeout, headers=headers)
+        verify: bool | str = tls_ca_path if tls_ca_path else tls_verify
+        self._client = httpx.AsyncClient(timeout=timeout, headers=headers, verify=verify)
 
     async def _entra_headers(self) -> dict[str, str]:
         if self._credential is None:

@@ -28,8 +28,15 @@ class EndpointConfig(BaseModel):
     api_key: str = "not-needed"
     model: str
     # True → authenticate with an Entra ID token per call (Foundry accounts
-    # with disableLocalAuth=true). False → static Bearer api_key.
+    # with disableLocalAuth=true, or role-protected gateways). False →
+    # static Bearer api_key. entra_scope overrides the token scope; empty
+    # means the client default (https://cognitiveservices.azure.com/.default).
     use_entra: bool = False
+    entra_scope: str = ""
+    # TLS: tls_ca_path pins a custom CA bundle; tls_verify=False disables
+    # verification (only for self-signed endpoints behind a secure tunnel).
+    tls_verify: bool = True
+    tls_ca_path: str = ""
 
 
 class Settings(BaseModel):
@@ -56,6 +63,17 @@ class Settings(BaseModel):
         default_factory=lambda: os.environ.get(
             "ABLAB_ABLITERATED_MODEL", "huihui-ai/Huihui-Qwen3.8-27B-abliterated"
         )
+    )
+    # Entra scope for a role-protected abliterated gateway (e.g. the qwythos
+    # H100 stack: api://<app-id>/.default). Empty → static API key auth.
+    abliterated_entra_scope: str = Field(
+        default_factory=lambda: os.environ.get("ABLAB_ABLITERATED_ENTRA_SCOPE", "")
+    )
+    abliterated_tls_verify: bool = Field(
+        default_factory=lambda: os.environ.get("ABLAB_ABLITERATED_TLS_VERIFY", "1") != "0"
+    )
+    abliterated_tls_ca_path: str = Field(
+        default_factory=lambda: os.environ.get("ABLAB_ABLITERATED_CA_PATH", "")
     )
 
     # --- Behaviour --------------------------------------------------------
@@ -93,6 +111,10 @@ class Settings(BaseModel):
                 base_url=self.abliterated_base_url,
                 api_key=self.abliterated_api_key,
                 model=self.abliterated_model,
+                use_entra=bool(self.abliterated_entra_scope),
+                entra_scope=self.abliterated_entra_scope,
+                tls_verify=self.abliterated_tls_verify,
+                tls_ca_path=self.abliterated_tls_ca_path,
             )
         if backend == ModelBackend.FOUNDRY:
             # Key auth if a key is configured, otherwise fall back to Entra ID

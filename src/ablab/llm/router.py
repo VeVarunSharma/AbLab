@@ -58,6 +58,9 @@ class ModelRouter:
                     api_key=ep.api_key,
                     model=ep.model,
                     use_entra=ep.use_entra,
+                    **({"entra_scope": ep.entra_scope} if ep.entra_scope else {}),
+                    tls_verify=ep.tls_verify,
+                    tls_ca_path=ep.tls_ca_path,
                 )
         return self._clients[backend]
 
