@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { startConnection } from './lib/connection';
+import { useHudStore } from './lib/store';
 import TopBar from './components/TopBar';
 import PhaseTracker from './components/PhaseTracker';
 import AssetGraph from './components/AssetGraph';
@@ -8,28 +9,32 @@ import FindingsBoard from './components/FindingsBoard';
 import LogStream from './components/LogStream';
 
 export default function App() {
+  const fxEnabled = useHudStore((s) => s.fxEnabled);
+
   useEffect(() => startConnection(), []);
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-hud-bg font-mono text-hud-cyan">
+    <div className="flex h-screen w-screen flex-col overflow-hidden font-mono text-hud-text">
       <TopBar />
-      <div className="flex min-h-0 flex-1">
-        {/* Asset graph — dominant pane (~65%) */}
-        <main className="min-w-0 flex-[65] border-r border-hud-line">
-          <AssetGraph />
-        </main>
-        {/* Right column — phase tracker / swarm feed / findings */}
-        <aside className="flex min-h-0 w-[380px] min-w-[380px] flex-[35] flex-col">
-          <PhaseTracker />
-          <SwarmFeed />
-          <FindingsBoard />
-        </aside>
+      <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-2.5">
+        <div className="flex min-h-0 flex-1 gap-2.5">
+          {/* Asset graph — dominant centerpiece (~64%) */}
+          <main className="min-w-0 flex-[64]">
+            <AssetGraph />
+          </main>
+          {/* Right tactical stack — pipeline / swarm feed / findings dossier */}
+          <aside className="flex min-h-0 w-[410px] min-w-[385px] flex-[36] flex-col gap-2.5">
+            <PhaseTracker />
+            <SwarmFeed />
+            <FindingsBoard />
+          </aside>
+        </div>
+        {/* Bottom strip — kernel telemetry log */}
+        <footer className="h-[138px] shrink-0">
+          <LogStream />
+        </footer>
       </div>
-      {/* Bottom strip — kernel log */}
-      <footer className="h-36 border-t border-hud-line">
-        <LogStream />
-      </footer>
-      <div className="crt-overlay" />
+      {fxEnabled && <div className="crt-overlay" aria-hidden="true" />}
     </div>
   );
 }
