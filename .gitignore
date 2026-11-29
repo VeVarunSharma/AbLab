@@ -16,5 +16,5 @@ web/dist/
 !.env.example
 
 # AbLab run artifacts
-.ablab/runs/
+.ablab/
 *.local.json
