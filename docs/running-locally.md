@@ -4,10 +4,10 @@ Everything you need to go from a fresh clone to a full agentic pentest run —
 with or without credentials, GPU, or even a target. Commands are Windows-first
 (PowerShell); bash equivalents are given where they differ.
 
-> ⚠️ **Authorized lab targets only.** AbLab's scope guard hard-refuses traffic
-> to anything outside an explicit allowlist (localhost + the targets you pass
-> on the command line). Use it against deliberately-vulnerable apps such as
-> OWASP crAPI and OWASP Juice Shop — nothing else.
+> ⚠️ **Authorized targets only.** AbLab's scope guard builds an explicit
+> allowlist from the target URL(s) you pass to `run` (plus loopback) and
+> hard-refuses traffic to any off-target host. Use it only against local lab
+> apps (such as OWASP crAPI / Juice Shop) or deployed demo targets you own.
 
 ## Prerequisites
 
@@ -198,14 +198,23 @@ The backend exposes:
 
 The HUD's **KILL** button calls `POST /api/runs/{id}/stop` — verified working.
 
-### Replay mode (no backend at all)
+### Replay mode & example selector (no backend required)
 
-To see the HUD without installing the Python side, the dev server can replay a
-canned 88-event crAPI run straight from a static file:
+The HUD ships with bundled replay fixtures under `web/public/replay/`
+(indexed by `web/public/replay/manifest.json`) and a **FEED** selector in the
+TopBar so you can switch between live WebSocket telemetry and recorded runs
+without editing the URL:
 
-<http://localhost:5173/?replay=/replay/sample-run.jsonl>
+- **crAPI Lab (sample):** <http://localhost:5173/?replay=/replay/sample-run.jsonl>
+- **Hello Goodbye Store:** <http://localhost:5173/?replay=/replay/hello-goodbye-store.jsonl>
 
-(The KILL button is a no-op in replay mode — there is no backend to stop.)
+Both examples work in Vite dev mode (`:5173`) and built single-origin mode
+(`python -m ablab.cli serve`). `ablab serve` mounts `web/public/replay`
+directly at `/replay`, so dropping or replacing a `.jsonl` fixture there is
+picked up immediately without rebuilding `web/dist`.
+
+(The KILL button halts playback locally in replay mode — click **↻ REPLAY** to
+restart from event 1.)
 
 ### Production-ish mode (one port)
 
@@ -218,7 +227,36 @@ cd ..
 python -m ablab.cli serve
 ```
 
-Then open <http://localhost:8000> (`ablab serve` mounts `web/dist` when built).
+Then open <http://localhost:8000> (`ablab serve` mounts `web/dist` when built)
+and pick an example from the **FEED** dropdown, or open a replay directly at
+<http://localhost:8000/?replay=/replay/hello-goodbye-store.jsonl>.
+
+### Running against your own deployed target & replaying in the HUD
+
+Passing a URL you own to `ablab run` authorizes **that exact target host** in
+`ScopeGuard` while keeping every off-target host refused:
+
+```powershell
+# Keep concurrency gentle against a hosted demo app you own
+$env:ABLAB_SWARM_CONCURRENCY = "2"
+python -m ablab.cli run https://your-demo-app.example.app
+# Or test the plumbing offline/deterministically first:
+python -m ablab.cli run https://your-demo-app.example.app --mock-llm
+```
+
+1. **Find artifacts** in `.ablab\runs\<timestamp>\`:
+   - `events.jsonl` — full streamed event log for HUD replay
+   - `findings.jsonl` — evidence-backed findings
+   - `asset-graph.json` — discovered hosts, services, and endpoints
+   - `report.md` — rendered vulnerability & remediation report
+2. **Bundle for HUD replay:** copy `events.jsonl` into
+   `web\public\replay\<name>.jsonl` (for example,
+   `web\public\replay\hello-goodbye-store.jsonl`) and optionally add an entry
+   to `web\public\replay\manifest.json` so it appears in the TopBar **FEED**
+   dropdown.
+3. **Replay it:** select it in the TopBar **FEED** selector, or open
+   `/?replay=/replay/<name>.jsonl` in either Vite dev (`:5173`) or
+   `ablab serve` (`:8000`).
 
 ## 6. Real LLM backends
 
@@ -314,13 +352,17 @@ Tuning knobs (also in `.env.example`): `ABLAB_SWARM_CONCURRENCY` (default 4),
 ## 7. Scope guard
 
 Every network-touching action goes through `ScopeGuard`
-(`src/ablab/scope/guard.py`): an allowlist of `localhost`, `127.0.0.0/8`,
-`::1`, plus the hosts of the targets you passed to `run`. Hostnames are
-DNS-resolved and the guard **fails closed** on resolution errors, so
-DNS-rebinding-style bypasses and out-of-scope hosts — e.g. the cloud metadata
-endpoint `http://169.254.169.254/latest/meta-data` — are refused.
+(`src/ablab/scope/guard.py`). When you invoke `ablab run <target...>`,
+`EngagementWorkflow` builds `ScopeGuard.for_targets(targets)` with an explicit
+allowlist of the target host(s) you passed on the command line plus local
+loopback (`localhost`, `127.0.0.0/8`, `::1`). Everything **off-target** —
+third-party domains, cross-origin redirects, or cloud metadata endpoints like
+`http://169.254.169.254/latest/meta-data` — is refused. Hostnames are
+DNS-resolved and the guard **fails closed** on resolution errors.
 
-Check a URL without attacking anything:
+`ablab scope-check <url>` tests a URL against a fixed localhost-only demo
+scope (`http://localhost:8888`) to verify out-of-scope refusal without sending
+any application traffic:
 
 ```powershell
 python -m ablab.cli scope-check http://169.254.169.254/latest/meta-data

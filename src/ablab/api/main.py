@@ -158,8 +158,17 @@ def create_app() -> FastAPI:
         finally:
             manager.unsubscribe(run_id, queue)
 
+    # Serve replay fixtures directly from web/public/replay when present so
+    # newly dropped events.jsonl files work immediately without rebuilding dist.
+    web_root = Path(__file__).parents[3] / "web"
+    replay_dir = web_root / "public" / "replay"
+    if replay_dir.exists():
+        from fastapi.staticfiles import StaticFiles
+
+        app.mount("/replay", StaticFiles(directory=replay_dir), name="replay")
+
     # Serve the built HUD when present (single-origin demo mode).
-    dist = Path(__file__).parents[3] / "web" / "dist"
+    dist = web_root / "dist"
     if dist.exists():
         from fastapi.staticfiles import StaticFiles
 

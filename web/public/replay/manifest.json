@@ -1,0 +1,16 @@
+[
+  {
+    "id": "crapi",
+    "label": "crAPI Lab (sample)",
+    "path": "/replay/sample-run.jsonl",
+    "target": "http://10.10.20.15:8888",
+    "description": "Bundled OWASP crAPI replay run"
+  },
+  {
+    "id": "hello-goodbye-store",
+    "label": "Hello Goodbye Store",
+    "path": "/replay/hello-goodbye-store.jsonl",
+    "target": "https://hello-goodbye-store.vercel.app",
+    "description": "Hello Goodbye Store deployed demo target replay"
+  }
+]

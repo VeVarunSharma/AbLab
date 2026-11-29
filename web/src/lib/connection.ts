@@ -1,19 +1,39 @@
-// Connection layer: live WebSocket feed or JSONL replay, driven by URL params.
+// Connection layer: live WebSocket feed or JSONL replay, driven by URL params
+// and switchable at runtime from the TopBar example selector.
 //   live:   ws(s)://<host>/ws/runs/{run_id}      (vite proxies to :8000)
 //   replay: ?replay=/replay/sample-run.jsonl     (static file, timed drip)
 
 import type { RunEvent } from './events';
-import { useHudStore } from './store';
+import { DEFAULT_REPLAY_PATH } from './replays';
+import { useHudStore, type FeedMode } from './store';
 
-export type FeedMode = 'live' | 'replay';
+export type { FeedMode };
 
 let mode: FeedMode | null = null;
 let started = false;
 let activeReplayPath: string | null = null;
-let stopReplayFeed: (() => void) | null = null;
+let activeRunId = 'default';
+let stopActiveFeed: (() => void) | null = null;
+let feedGeneration = 0;
 
 export function currentMode(): FeedMode | null {
   return mode;
+}
+
+function updateUrl(nextMode: FeedMode, target: string): void {
+  const url = new URL(window.location.href);
+  if (nextMode === 'replay') {
+    url.searchParams.set('replay', target);
+    url.searchParams.delete('run');
+  } else {
+    url.searchParams.delete('replay');
+    if (target && target !== 'default') {
+      url.searchParams.set('run', target);
+    } else {
+      url.searchParams.delete('run');
+    }
+  }
+  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
 export function startConnection(): () => void {
@@ -23,22 +43,63 @@ export function startConnection(): () => void {
 
   const params = new URLSearchParams(window.location.search);
   const replay = params.get('replay');
+  const runId = params.get('run');
+  if (runId) activeRunId = runId;
+
   if (replay !== null) {
-    mode = 'replay';
-    activeReplayPath = replay.trim() === '' ? '/replay/sample-run.jsonl' : replay;
-    return startReplay(activeReplayPath);
+    const path = replay.trim() === '' ? DEFAULT_REPLAY_PATH : replay.trim();
+    activateReplay(path, false);
+  } else {
+    activateLive(activeRunId, false);
   }
+
+  return () => {
+    stopActiveFeed?.();
+    stopActiveFeed = null;
+    started = false;
+  };
+}
+
+function activateReplay(path: string, syncUrl: boolean): void {
+  stopActiveFeed?.();
+  feedGeneration += 1;
+  const gen = feedGeneration;
+  mode = 'replay';
+  activeReplayPath = path;
+  if (syncUrl) updateUrl('replay', path);
+  const store = useHudStore.getState();
+  store.reset();
+  store.setAutoFit(true);
+  store.setFeedSource('replay', path);
+  stopActiveFeed = startReplay(path, gen);
+}
+
+function activateLive(runId: string, syncUrl: boolean): void {
+  stopActiveFeed?.();
+  feedGeneration += 1;
+  const gen = feedGeneration;
   mode = 'live';
-  const runId = params.get('run') ?? 'default';
-  return startLive(runId);
+  activeReplayPath = null;
+  activeRunId = runId || 'default';
+  if (syncUrl) updateUrl('live', activeRunId);
+  const store = useHudStore.getState();
+  store.reset();
+  store.setAutoFit(true);
+  store.setFeedSource('live', null);
+  stopActiveFeed = startLive(activeRunId, gen);
+}
+
+export function selectReplay(path: string): void {
+  activateReplay(path.trim() || DEFAULT_REPLAY_PATH, true);
+}
+
+export function selectLive(runId?: string): void {
+  activateLive(runId ?? activeRunId, true);
 }
 
 export function restartReplay(): void {
   if (mode !== 'replay' || !activeReplayPath) return;
-  stopReplayFeed?.();
-  useHudStore.getState().reset();
-  useHudStore.getState().setAutoFit(true);
-  startReplay(activeReplayPath);
+  activateReplay(activeReplayPath, false);
 }
 
 function ingest(ev: RunEvent): void {
@@ -60,29 +121,32 @@ function parseJsonl(text: string): RunEvent[] {
   return events;
 }
 
-function startReplay(path: string): () => void {
+function startReplay(path: string, gen: number): () => void {
   const { setConnection } = useHudStore.getState();
   setConnection('connecting');
   let cancelled = false;
   let timer: number | undefined;
+  const controller = new AbortController();
 
-  stopReplayFeed = () => {
+  const stop = () => {
+    cancelled = true;
+    controller.abort();
     if (timer !== undefined) window.clearTimeout(timer);
     timer = undefined;
   };
 
-  fetch(path)
+  fetch(path, { signal: controller.signal })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
       return res.text();
     })
     .then((text) => {
-      if (cancelled) return;
+      if (cancelled || gen !== feedGeneration) return;
       const events = parseJsonl(text);
       useHudStore.getState().setConnection('replaying');
       let idx = 0;
       const step = () => {
-        if (cancelled) return;
+        if (cancelled || gen !== feedGeneration) return;
         if (idx >= events.length) return;
         const ev = events[idx];
         ingest(ev);
@@ -97,17 +161,15 @@ function startReplay(path: string): () => void {
       step();
     })
     .catch((err: unknown) => {
+      if (cancelled || gen !== feedGeneration) return;
       console.error('[ablab] replay load failed', err);
-      if (!cancelled) useHudStore.getState().setConnection('offline');
+      useHudStore.getState().setConnection('offline');
     });
 
-  return () => {
-    cancelled = true;
-    if (timer !== undefined) window.clearTimeout(timer);
-  };
+  return stop;
 }
 
-function startLive(runId: string): () => void {
+function startLive(runId: string, gen: number): () => void {
   const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
   const url = `${proto}://${window.location.host}/ws/runs/${encodeURIComponent(runId)}`;
   let closed = false;
@@ -116,14 +178,16 @@ function startLive(runId: string): () => void {
   let retryTimer: number | undefined;
 
   const open = () => {
-    if (closed) return;
+    if (closed || gen !== feedGeneration) return;
     useHudStore.getState().setConnection('connecting');
     socket = new WebSocket(url);
     socket.onopen = () => {
+      if (closed || gen !== feedGeneration) return;
       retries = 0;
       useHudStore.getState().setConnection('live');
     };
     socket.onmessage = (msg) => {
+      if (closed || gen !== feedGeneration) return;
       try {
         ingest(JSON.parse(msg.data as string) as RunEvent);
       } catch (err) {
@@ -131,7 +195,7 @@ function startLive(runId: string): () => void {
       }
     };
     socket.onclose = () => {
-      if (closed) return;
+      if (closed || gen !== feedGeneration) return;
       useHudStore.getState().setConnection('offline');
       if (retries < 5) {
         retries += 1;
@@ -155,7 +219,7 @@ function startLive(runId: string): () => void {
 export async function killRun(runId: string | null): Promise<'sent' | 'replay'> {
   useHudStore.getState().setKilled();
   if (mode === 'replay') {
-    stopReplayFeed?.();
+    stopActiveFeed?.();
     return 'replay';
   }
   try {

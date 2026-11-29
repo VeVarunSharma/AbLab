@@ -1,0 +1,28 @@
+{"type":"run.started","run_id":"hgs-demo01","ts":1764374400.0,"seq":1,"payload":{"targets":["https://hello-goodbye-store.vercel.app"],"scope":"hello-goodbye-store.vercel.app, localhost, 127.0.0.0/8, ::1"}}
+{"type":"log","run_id":"hgs-demo01","ts":1764374400.6,"seq":2,"payload":{"level":"info","message":"placeholder replay fixture — replace web/public/replay/hello-goodbye-store.jsonl with a recorded run's events.jsonl"}}
+{"type":"run.phase","run_id":"hgs-demo01","ts":1764374401.2,"seq":3,"payload":{"phase":"recon"}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374401.8,"seq":4,"payload":{"id":"host:hello-goodbye-store.vercel.app","kind":"host","label":"hello-goodbye-store.vercel.app","status":"discovered","tech":["https","vercel"],"properties":{}}}
+{"type":"agent.thought","run_id":"hgs-demo01","ts":1764374402.4,"seq":5,"payload":{"agent":"recon","text":"Mapping declared target host hello-goodbye-store.vercel.app within engagement scope."}}
+{"type":"tool.call","run_id":"hgs-demo01","ts":1764374403.0,"seq":6,"payload":{"agent":"recon","tool":"http.get","args":{"url":"https://hello-goodbye-store.vercel.app/"}}}
+{"type":"tool.result","run_id":"hgs-demo01","ts":1764374403.6,"seq":7,"payload":{"agent":"recon","tool":"http.get","ok":true,"summary":"HTTP 200 · text/html · synthetic placeholder response"}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374404.2,"seq":8,"payload":{"id":"svc:hello-goodbye-store.vercel.app:443","kind":"service","label":"443/tcp · https · web storefront","status":"mapped","tech":["https","next.js"],"properties":{"port":443}}}
+{"type":"graph.edge","run_id":"hgs-demo01","ts":1764374404.8,"seq":9,"payload":{"id":"e-hgs-host-443","source":"host:hello-goodbye-store.vercel.app","target":"svc:hello-goodbye-store.vercel.app:443","kind":"hosts","label":"443/tcp"}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374405.4,"seq":10,"payload":{"id":"host:hello-goodbye-store.vercel.app","kind":"host","label":"hello-goodbye-store.vercel.app","status":"mapped","tech":["https","vercel"],"properties":{}}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374406.0,"seq":11,"payload":{"id":"endpoint:hello-goodbye-store.vercel.app:GET:/","kind":"endpoint","label":"GET /","status":"mapped","tech":["html"],"properties":{"method":"GET","path":"/"}}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374406.6,"seq":12,"payload":{"id":"endpoint:hello-goodbye-store.vercel.app:GET:/api/products","kind":"endpoint","label":"GET /api/products","status":"mapped","tech":["json"],"properties":{"method":"GET","path":"/api/products"}}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374407.2,"seq":13,"payload":{"id":"endpoint:hello-goodbye-store.vercel.app:GET:/api/health","kind":"endpoint","label":"GET /api/health","status":"mapped","tech":["json"],"properties":{"method":"GET","path":"/api/health"}}}
+{"type":"graph.edge","run_id":"hgs-demo01","ts":1764374407.8,"seq":14,"payload":{"id":"e-hgs-rt-root","source":"svc:hello-goodbye-store.vercel.app:443","target":"endpoint:hello-goodbye-store.vercel.app:GET:/","kind":"routes","label":"GET"}}
+{"type":"graph.edge","run_id":"hgs-demo01","ts":1764374408.4,"seq":15,"payload":{"id":"e-hgs-rt-products","source":"svc:hello-goodbye-store.vercel.app:443","target":"endpoint:hello-goodbye-store.vercel.app:GET:/api/products","kind":"routes","label":"GET"}}
+{"type":"graph.edge","run_id":"hgs-demo01","ts":1764374409.0,"seq":16,"payload":{"id":"e-hgs-rt-health","source":"svc:hello-goodbye-store.vercel.app:443","target":"endpoint:hello-goodbye-store.vercel.app:GET:/api/health","kind":"routes","label":"GET"}}
+{"type":"run.phase","run_id":"hgs-demo01","ts":1764374409.6,"seq":17,"payload":{"phase":"plan"}}
+{"type":"agent.thought","run_id":"hgs-demo01","ts":1764374410.2,"seq":18,"payload":{"agent":"planner","text":"Placeholder fixture active: enumerating sample configuration checks over discovered storefront routes."}}
+{"type":"run.phase","run_id":"hgs-demo01","ts":1764374410.8,"seq":19,"payload":{"phase":"attack"}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374411.4,"seq":20,"payload":{"id":"endpoint:hello-goodbye-store.vercel.app:GET:/api/health","kind":"endpoint","label":"GET /api/health","status":"tested-clean","tech":["json"],"properties":{"method":"GET","path":"/api/health"}}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374412.0,"seq":21,"payload":{"id":"endpoint:hello-goodbye-store.vercel.app:GET:/api/products","kind":"endpoint","label":"GET /api/products","status":"tested-clean","tech":["json"],"properties":{"method":"GET","path":"/api/products"}}}
+{"type":"graph.node","run_id":"hgs-demo01","ts":1764374412.6,"seq":22,"payload":{"id":"endpoint:hello-goodbye-store.vercel.app:GET:/","kind":"endpoint","label":"GET /","status":"tested-clean","tech":["html"],"properties":{"method":"GET","path":"/"}}}
+{"type":"log","run_id":"hgs-demo01","ts":1764374413.2,"seq":23,"payload":{"level":"info","message":"Synthetic placeholder run: drop a recorded .ablab/runs/<ts>/events.jsonl here to replay live findings."}}
+{"type":"run.phase","run_id":"hgs-demo01","ts":1764374413.8,"seq":24,"payload":{"phase":"validate"}}
+{"type":"agent.thought","run_id":"hgs-demo01","ts":1764374414.4,"seq":25,"payload":{"agent":"validator","text":"Placeholder fixture complete — no live findings recorded yet."}}
+{"type":"run.phase","run_id":"hgs-demo01","ts":1764374415.0,"seq":26,"payload":{"phase":"report"}}
+{"type":"log","run_id":"hgs-demo01","ts":1764374415.6,"seq":27,"payload":{"level":"info","message":"placeholder replay finished — awaiting recorded events.jsonl"}}
+{"type":"run.completed","run_id":"hgs-demo01","ts":1764374416.2,"seq":28,"payload":{"findings":0,"confirmed":0,"report_path":".ablab/runs/hgs-demo01/report.md"}}
