@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ablab.agents import prompts, signals
 from ablab.events import EventBus, EventType
-from ablab.evidence import Finding
+from ablab.evidence import Finding, VulnClass
 from ablab.llm.clients import extract_json
 from ablab.llm.router import ModelRouter, Role
 from ablab.tools import ScopedHttpClient
@@ -24,8 +24,19 @@ class EvidenceValidator:
         if len(parts) == 2:
             method, url = parts
             try:
-                _, exchange = await self.http.request(method, url)
-                replayed_signal = signals.detect(finding.vuln_class, exchange)
+                if finding.vuln_class == VulnClass.AUTH_BYPASS:
+                    # Reproduce the bypass: unauthenticated baseline must refuse,
+                    # the stored forged credential must succeed.
+                    _, baseline = await self.http.request(method, url)
+                    _, forged = await self.http.request(
+                        method, url, headers={"Authorization": finding.evidence.payload}
+                    )
+                    replayed_signal = signals.detect(
+                        finding.vuln_class, forged, baseline_status=baseline.status
+                    )
+                else:
+                    _, exchange = await self.http.request(method, url)
+                    replayed_signal = signals.detect(finding.vuln_class, exchange)
             except Exception as exc:
                 await self.bus.publish(EventType.LOG, level="warn",
                                        message=f"validator replay failed: {exc}")

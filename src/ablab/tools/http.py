@@ -26,6 +26,8 @@ class CapturedExchange:
     response_headers: dict = field(default_factory=dict)
     response_body: str = ""
     elapsed_ms: float = 0.0
+    # Status of the same request sent without credentials (auth-bypass evidence).
+    baseline_status: int | None = None
 
     def request_text(self) -> str:
         lines = [f"{self.method} {self.url}"]

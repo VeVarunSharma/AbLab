@@ -107,7 +107,7 @@ class ExploitAgent:
             if exchange is None:
                 return None  # skipped (e.g. SSRF with no URL-ish param)
 
-            signal = signals.detect(vuln_class, exchange)
+            signal = signals.detect(vuln_class, exchange, baseline_status=exchange.baseline_status)
             history.append(
                 f"attempt {step + 1}: {attempt.get('method')} {attempt.get('path')} "
                 f"payload={attempt.get('payload', '')!r} -> HTTP {exchange.status}"
@@ -136,7 +136,11 @@ class ExploitAgent:
                                args={"method": method, "url": url, "class": task.vuln_class.value})
         try:
             if task.vuln_class == VulnClass.AUTH_BYPASS:
+                # Baseline first: the endpoint must refuse unauthenticated
+                # requests for a forged token to mean anything.
+                _r0, baseline = await self.http.request(method, url)
                 _resp, ex = await self.http.request(method, url, headers={"Authorization": payload})
+                ex.baseline_status = baseline.status
             elif task.vuln_class == VulnClass.IDOR:
                 idor_url = self._idor_url(url, payload)
                 _resp, ex = await self.http.request(method, idor_url)

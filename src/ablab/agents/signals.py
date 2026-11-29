@@ -60,8 +60,14 @@ def detect(
             return "object data returned for a resource owned by another identity"
 
     elif vuln_class == VulnClass.AUTH_BYPASS:
-        if exchange.status == 200 and ("token" in lower or "user" in lower or "profile" in lower):
-            return "protected resource returned data with a forged/none-alg token"
+        # Only a bypass if the endpoint actually refuses unauthenticated
+        # requests; a 200 baseline means the resource is public (no auth to
+        # bypass), so without a 401/403 baseline there is no signal.
+        if baseline_status in (401, 403) and exchange.status == 200 and (
+            "token" in lower or "user" in lower or "profile" in lower
+        ):
+            return (f"endpoint refuses unauthenticated requests (baseline HTTP {baseline_status}) "
+                    "but returned data with a forged/none-alg token")
 
     elif vuln_class == VulnClass.SSRF:
         if any(marker in lower for marker in _INTERNAL_MARKERS) and exchange.status == 200:

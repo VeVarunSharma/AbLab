@@ -35,7 +35,16 @@ def test_idor_403_is_negative() -> None:
 
 
 def test_auth_bypass_forged_token_200() -> None:
-    assert detect(VulnClass.AUTH_BYPASS, ex(body='{"user": "admin", "profile": {}}'))
+    assert detect(VulnClass.AUTH_BYPASS, ex(body='{"user": "admin", "profile": {}}'),
+                  baseline_status=403)
+
+
+def test_auth_bypass_public_endpoint_is_not_a_bypass() -> None:
+    # Public resource (200 without credentials): nothing was bypassed.
+    assert detect(VulnClass.AUTH_BYPASS, ex(body='{"user": "u", "profile": {}}'),
+                  baseline_status=200) is None
+    # No baseline captured: cannot claim a bypass.
+    assert detect(VulnClass.AUTH_BYPASS, ex(body='{"user": "u", "profile": {}}')) is None
 
 
 def test_ssrf_internal_markers() -> None:
