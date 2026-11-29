@@ -89,7 +89,8 @@ class EngagementWorkflow:
                               max_concurrency=self.settings.max_swarm_concurrency,
                               max_steps=3)
                 for finding in await swarm.run(tasks):
-                    self.findings.add(finding)
+                    if self.findings.add(finding) is None:
+                        continue  # duplicate of an earlier finding
                     await self.bus.publish(EventType.FINDING_CREATED,
                                            **finding.model_dump(mode="json"))
                     self.graph.set_status(finding_node_id(finding), NodeStatus.VULNERABLE)
@@ -156,7 +157,8 @@ class EngagementWorkflow:
                         cwe="CWE-200", owasp="API8:2023 Security Misconfiguration",
                         confirmed=True,
                     )
-                    self.findings.add(finding)
+                    if self.findings.add(finding) is None:
+                        continue  # duplicate of an earlier finding
                     await self.bus.publish(EventType.FINDING_CREATED,
                                            **finding.model_dump(mode="json"))
 

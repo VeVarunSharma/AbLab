@@ -10,6 +10,30 @@ from ablab.llm.router import ModelRouter, Role
 from ablab.tools import ScopedHttpClient
 
 
+async def replay_signal(finding: Finding, http: ScopedHttpClient) -> str | None:
+    """Deterministic replay: re-issue the finding's captured request and
+    return the detector signal if the vulnerability still reproduces.
+
+    Used by the EvidenceValidator during a run and by `ablab verify` when
+    re-testing after remediation.
+    """
+    first_line = finding.evidence.request.splitlines()[0] if finding.evidence.request else ""
+    parts = first_line.split(" ", 1)
+    if len(parts) != 2:
+        return None
+    method, url = parts
+    if finding.vuln_class == VulnClass.AUTH_BYPASS:
+        # Reproduce the bypass: unauthenticated baseline must refuse,
+        # the stored forged credential must succeed.
+        _, baseline = await http.request(method, url)
+        _, forged = await http.request(
+            method, url, headers={"Authorization": finding.evidence.payload}
+        )
+        return signals.detect(finding.vuln_class, forged, baseline_status=baseline.status)
+    _, exchange = await http.request(method, url)
+    return signals.detect(finding.vuln_class, exchange)
+
+
 class EvidenceValidator:
     def __init__(self, router: ModelRouter, http: ScopedHttpClient, bus: EventBus) -> None:
         self.router = router
@@ -18,28 +42,12 @@ class EvidenceValidator:
 
     async def validate(self, finding: Finding) -> Finding:
         # 1. Deterministic replay: the stored request must reproduce the signal.
-        first_line = finding.evidence.request.splitlines()[0] if finding.evidence.request else ""
-        parts = first_line.split(" ", 1)
         replayed_signal = None
-        if len(parts) == 2:
-            method, url = parts
-            try:
-                if finding.vuln_class == VulnClass.AUTH_BYPASS:
-                    # Reproduce the bypass: unauthenticated baseline must refuse,
-                    # the stored forged credential must succeed.
-                    _, baseline = await self.http.request(method, url)
-                    _, forged = await self.http.request(
-                        method, url, headers={"Authorization": finding.evidence.payload}
-                    )
-                    replayed_signal = signals.detect(
-                        finding.vuln_class, forged, baseline_status=baseline.status
-                    )
-                else:
-                    _, exchange = await self.http.request(method, url)
-                    replayed_signal = signals.detect(finding.vuln_class, exchange)
-            except Exception as exc:
-                await self.bus.publish(EventType.LOG, level="warn",
-                                       message=f"validator replay failed: {exc}")
+        try:
+            replayed_signal = await replay_signal(finding, self.http)
+        except Exception as exc:
+            await self.bus.publish(EventType.LOG, level="warn",
+                                   message=f"validator replay failed: {exc}")
         # 2. LLM sanity check on the original evidence.
         llm_confirmed = False
         try:

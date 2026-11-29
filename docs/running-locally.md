@@ -133,6 +133,23 @@ Run artifacts land in `.ablab\runs\<timestamp>\`:
 Multiple targets can be passed as separate arguments
 (`python -m ablab.cli run http://localhost:8888 http://localhost:3000 --mock-llm`).
 
+### Remediation loop: re-test a run's findings
+
+After fixing a finding, re-run its captured request deterministically — no
+LLM involved:
+
+```powershell
+python -m ablab.cli verify .ablab\runs\<timestamp>            # target derived from findings
+python -m ablab.cli verify .ablab\runs\<timestamp> --target http://localhost:8888
+```
+
+Each finding replays as **❌ STILL PRESENT** (signal reproduces),
+**✅ FIXED** (no longer reproduces), or **⚠ replay error**; a
+`remediation-check-<timestamp>.md` is written into the run directory. The
+command exits `1` while anything still reproduces, so it can gate a
+remediation pipeline. Findings are de-duplicated by class + method + path, so
+a weakness found by both recon and the swarm verifies once.
+
 ### Optional: Microsoft Agent Framework engine
 
 `--engine maf` runs the LLM-backed roles (planner, exploit agents, validator,

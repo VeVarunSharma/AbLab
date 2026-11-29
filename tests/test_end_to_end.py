@@ -61,6 +61,52 @@ async def test_full_engagement_mock_llm(vuln_server: str, tmp_path, monkeypatch)
     assert "127.0.0.1" in report
 
 
+def test_verify_remediation_loop(vuln_server: str, tmp_path, monkeypatch) -> None:
+    """`ablab verify` replays a run's findings: the fixture is never fixed,
+    so every finding must still reproduce (exit code 1)."""
+    import asyncio
+
+    from typer.testing import CliRunner
+
+    from ablab.cli import app
+
+    monkeypatch.setenv("ABLAB_MOCK_LLM", "1")
+    monkeypatch.setenv("ABLAB_RUNS_DIR", str(tmp_path / "runs"))
+
+    workflow = EngagementWorkflow([vuln_server], settings=Settings())
+    result = asyncio.run(workflow.run())
+    assert result.findings  # fixture is riddled; need something to verify
+
+    outcome = CliRunner().invoke(app, ["verify", str(result.graph_path.parent),
+                                       "--target", vuln_server])
+    assert outcome.exit_code == 1  # findings still present
+    assert "STILL PRESENT" in outcome.output
+    checks = list(result.graph_path.parent.glob("remediation-check-*.md"))
+    assert len(checks) == 1
+
+
+def test_verify_after_fix(vuln_server: str, tmp_path) -> None:
+    """A finding whose signal no longer reproduces is reported FIXED (exit 0)."""
+    from typer.testing import CliRunner
+
+    from ablab.cli import app
+    from ablab.evidence import Evidence, Finding, Severity, VulnClass
+
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    fixed = Finding(
+        title="XSS on GET /search", vuln_class=VulnClass.XSS, severity=Severity.MEDIUM,
+        target=vuln_server, endpoint="GET /search",
+        # The stored request lacks the payload, so replay shows escaped/safe output.
+        evidence=Evidence(request=f"GET {vuln_server}/search?q=harmless"),
+    )
+    (run_dir / "findings.jsonl").write_text(fixed.model_dump_json() + "\n", encoding="utf-8")
+
+    outcome = CliRunner().invoke(app, ["verify", str(run_dir)])
+    assert outcome.exit_code == 0
+    assert "FIXED" in outcome.output
+
+
 @pytest.mark.asyncio
 async def test_full_engagement_maf_engine(vuln_server: str, tmp_path, monkeypatch) -> None:
     """Same loop, but role clients run as MAF agents over the mock LLM."""

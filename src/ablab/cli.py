@@ -119,6 +119,89 @@ def scope_check(url: str = typer.Argument(..., help="URL to test against the lab
 
 
 @app.command()
+def verify(
+    run_dir: str = typer.Argument(..., help="Run directory containing findings.jsonl"),
+    target: str | None = typer.Option(None, "--target",
+                                      help="Base URL to re-test (default: derived from findings)"),
+) -> None:
+    """Remediation loop: re-test a previous run's findings.
+
+    Replays each finding's captured request (deterministic, no LLM) and
+    reports which vulnerabilities still reproduce vs no longer do. Writes
+    remediation-check-<timestamp>.md into the run directory. Exits 1 if any
+    finding still reproduces, so it can gate a remediation pipeline.
+    """
+    import time
+    from pathlib import Path
+    from urllib.parse import urlparse
+
+    from ablab.agents.validator import replay_signal
+    from ablab.evidence import FindingStore
+    from ablab.scope import ScopeGuard
+    from ablab.tools import ScopedHttpClient
+
+    findings_path = Path(run_dir) / "findings.jsonl"
+    if not findings_path.exists():
+        console.print(f"[red]no findings file at {findings_path}[/]")
+        raise typer.Exit(2)
+    findings = FindingStore.load(findings_path).all()
+    if not findings:
+        console.print("[yellow]run has no findings to verify[/]")
+        raise typer.Exit(0)
+
+    if target:
+        origins = [target]
+    else:
+        origins = sorted({
+            f"{u.scheme}://{u.netloc}"
+            for f in findings
+            if (u := urlparse(f.evidence.request.splitlines()[0].split(" ", 1)[-1])).netloc
+        })
+    if not origins:
+        console.print("[red]could not derive a target from the findings; pass --target[/]")
+        raise typer.Exit(2)
+
+    async def _verify():
+        guard = ScopeGuard.for_targets(origins)
+        results = []
+        async with ScopedHttpClient(guard) as http:
+            for finding in findings:
+                try:
+                    signal = await replay_signal(finding, http)
+                    results.append((finding, "present" if signal else "fixed", signal or ""))
+                except Exception as exc:
+                    results.append((finding, "error", str(exc)[:200]))
+        return results
+
+    results = asyncio.run(_verify())
+
+    lines = [f"# Remediation check — {run_dir}", "",
+             f"**Target(s):** {', '.join(origins)} · **Findings:** {len(results)}", "",
+             "| Finding | Class | Severity | Result |", "|---|---|---|---|"]
+    still_present = 0
+    for finding, status, detail in results:
+        if status == "present":
+            still_present += 1
+            result = f"❌ STILL PRESENT — {detail}"
+            console.print(f"  [red]❌ STILL PRESENT[/] {finding.title}")
+        elif status == "error":
+            result = f"⚠ replay error: {detail}"
+            console.print(f"  [yellow]⚠ ERROR[/] {finding.title} [dim]({detail})[/]")
+        else:
+            result = "✅ no longer reproduces"
+            console.print(f"  [green]✅ FIXED[/] {finding.title}")
+        lines.append(f"| {finding.title} | {finding.vuln_class.value} | "
+                     f"{finding.severity.value} | {result} |")
+    lines.append("")
+    out = Path(run_dir) / f"remediation-check-{time.strftime('%Y%m%d-%H%M%S')}.md"
+    out.write_text("\n".join(lines), encoding="utf-8")
+    console.print(f"\n[bold]{still_present}/{len(results)} findings still reproduce[/] "
+                  f"[dim]— written to {out}[/]")
+    if still_present:
+        raise typer.Exit(1)
+
+
+@app.command()
 def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
     """Start the FastAPI backend (REST + WebSocket event stream for the HUD)."""
     import uvicorn
