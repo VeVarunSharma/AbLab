@@ -376,25 +376,26 @@
 
     .cobrand-pill {
       background: #ffffff;
-      border-radius: 10px;
-      padding: 8px 18px;
+      border-radius: 12px;
+      padding: 12px 24px;
       display: inline-flex;
       align-items: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
 
     .cobrand-pill img {
-      height: 34px;
+      height: 52px;
       width: auto;
       display: block;
     }
 
     .cobrand-pill.sm {
-      padding: 6px 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
     }
 
     .cobrand-pill.sm img {
-      height: 24px;
+      height: 38px;
     }
 
     .title-badges {
@@ -1152,75 +1153,75 @@
     <!-- SLIDE 5: PLAIN ENGLISH - RED VS BLUE -->
     <section class="slide"
       data-title="Plain-English Primer: Red Team vs. Blue Team"
-      data-time="2:45 – 3:25 (0:40)"
-      data-notes="Before we look at the tech, let's make sure the security terms are crystal clear for everyone in the room. Think of launching a new public building. The Red Team is the friendly locksmith you hire before opening day to try every door, badge reader, and side window — proving what can actually be opened. The Blue Team is the security desk, alarms, and builders who watch the building and fix the locks. AbLab automates the Red Team so every new release gets tested before citizens ever use it.">
+      data-time="2:45 – 3:15 (0:30)"
+      data-notes="Before we look at the tech, let's make sure the security terms are crystal clear for everyone in the room. In cybersecurity, the Red Team plays the role of the attackers — ethically trying to break in before launch to prove which weaknesses are real. The Blue Team is the defenders who build, monitor, and patch the system. AbLab automates the Red Team so every new release gets attack-tested before citizens ever use it.">
       <div class="slide-top">
         <span class="eyebrow cyan">02 · Plain-English Primer</span>
-        <span class="time-pill">⏱ 0:40</span>
+        <span class="time-pill">⏱ 0:30</span>
       </div>
       <h2>Red Team vs. Blue Team — <span class="accent-cyan">In Plain English</span></h2>
-      <p class="subtitle">Think of opening a new public service building — you want both the friendly locksmith and the security team.</p>
+      <p class="subtitle">To protect a public service, you need simulated attackers testing your defenses before real adversaries do.</p>
       <div class="body">
         <div class="grid-2">
           <div class="card rose">
-            <h3>Red Team · The Friendly Locksmith</h3>
-            <p>Thinks like an attacker <strong>before</strong> launch — ethically trying to break in to find weak locks.</p>
+            <h3>Red Team · The Attackers</h3>
+            <p>Thinks and acts like real adversaries <strong>before</strong> launch — ethically trying to break in to expose real weaknesses.</p>
             <ul class="clean rose">
-              <li>Tests real doors, not just blueprints.</li>
-              <li>Proves which weaknesses are actually exploitable.</li>
-              <li>Hands developers a clear list of what to fix first.</li>
+              <li>Attacks live apps, not just paper checklists.</li>
+              <li>Proves which vulnerabilities are actually exploitable.</li>
+              <li>Hands developers a prioritized list of what to fix first.</li>
             </ul>
           </div>
           <div class="card cyan">
             <h3>Blue Team · The Defenders</h3>
             <p>Builds, monitors, and hardens the system so real attackers can't get through.</p>
             <ul class="clean cyan">
-              <li>Patches vulnerabilities found by Red Team tests.</li>
+              <li>Patches vulnerabilities uncovered by Red Team tests.</li>
               <li>Monitors live traffic and blocks suspicious behavior.</li>
               <li>Turns Red Team findings into permanent guardrails.</li>
             </ul>
           </div>
         </div>
         <div class="callout cyan">
-          <strong>What we're demoing today:</strong> An automated <strong>Red Team swarm</strong> that tests your app before production — feeding verified fixes straight to your Blue Team and developers.
+          <strong>What we're demoing today:</strong> An automated <strong>Red Team swarm</strong> that attacks your app before production — feeding verified fixes straight to your Blue Team and developers.
         </div>
       </div>
     </section>
 
     <!-- SLIDE 6: PLAIN ENGLISH - OPEN WEIGHT & ABLITERATED -->
     <section class="slide"
-      data-title="Plain-English Primer: Open-Weight & Abliterated Models"
-      data-time="3:25 – 4:15 (0:50)"
-      data-notes="You'll hear two AI terms in this demo: 'open-weight' and 'abliterated'. Here's what they mean in plain English. First, if you ask a standard commercial AI to test a web app for security flaws, it rightly refuses — it has safety guardrails built in. Second, 'open-weight' means the model's parameters are publicly available, so you can host it inside your own private Azure environment where no data leaves your tenant. Third, 'abliterated' means researchers surgically removed the blanket refusal reflex from an open-weight model so it can run authorized white-hat tests inside a strictly locked-down lab. We never expose it to the open internet — it's fenced to approved test apps only.">
+      data-title="Plain-English Primer: Commercial Wall vs. Open-Weight Models"
+      data-time="3:15 – 3:55 (0:40)"
+      data-notes="Here is the practical barrier most organizations hit when they try to automate Red Teaming with AI. First, the Commercial Wall: not every organization has access to specialized frontier cyber models like Mythos or Daybreak — standard commercial LLMs refuse security-testing prompts, and sending sensitive vulnerability details to external APIs means you don't fully keep your data. Second, Open-Weight models let you run privately inside your own Azure tenant. Third, Abliterated models remove that blanket refusal reflex for authorized lab testing.">
       <div class="slide-top">
         <span class="eyebrow cyan">02 · Plain-English Primer</span>
-        <span class="time-pill">⏱ 0:50</span>
+        <span class="time-pill">⏱ 0:40</span>
       </div>
-      <h2>What Are <span class="accent-cyan">Open-Weight</span> &amp; <span class="accent-amber">Abliterated</span> Models?</h2>
-      <p class="subtitle">Why commercial AI says "no" to security testing — and how defenders safely unlock white-hat simulation.</p>
+      <h2>Why Not Just Use a <span class="accent-cyan">Commercial LLM</span>?</h2>
+      <p class="subtitle">Access limits, refusal guardrails, and data sovereignty push defenders toward private, open-weight models.</p>
       <div class="body">
         <div class="grid-3">
-          <div class="card">
+          <div class="card rose">
             <h3>1. The Commercial Wall</h3>
-            <p>Public commercial LLMs are trained to <strong>refuse</strong> offensive security prompts.</p>
-            <ul class="clean">
-              <li>Great for general public safety.</li>
-              <li>Blocks legitimate white-hat testing of your own apps.</li>
+            <p>Most organizations <strong>don't have access</strong> to specialized cyber models (e.g., <strong>Mythos</strong>, <strong>Daybreak</strong>).</p>
+            <ul class="clean rose">
+              <li>Standard commercial LLMs refuse offensive security prompts.</li>
+              <li>External APIs mean <strong>you don't fully keep your data</strong> inside your boundary.</li>
             </ul>
           </div>
           <div class="card cyan">
             <h3>2. Open-Weight Models</h3>
-            <p>AI models whose trained weights are published openly (e.g., <strong>Qwen</strong>, <strong>Llama</strong>).</p>
+            <p>Open-source models whose trained weights are published openly (e.g., <strong>Qwen</strong>, <strong>Llama</strong>).</p>
             <ul class="clean cyan">
               <li>Run privately inside <strong>your own Azure tenant</strong>.</li>
-              <li>Full control over data, logging, and network boundaries.</li>
+              <li>Full ownership of data, logging, and network boundaries.</li>
             </ul>
           </div>
           <div class="card amber">
             <h3>3. "Abliterated" Models</h3>
-            <p>An open-weight model with its blanket refusal reflex removed for specialized tasks.</p>
+            <p>An open-weight model with its blanket refusal reflex surgically removed.</p>
             <ul class="clean amber">
-              <li>Generates realistic attack probes for <strong>authorized testing</strong>.</li>
+              <li>Unlocks realistic attack simulation for <strong>authorized testing</strong>.</li>
               <li>Strictly fenced to an <strong>isolated lab allowlist</strong>.</li>
             </ul>
           </div>
@@ -1231,14 +1232,50 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: HOW THE SWARM WORKS -->
+    <!-- SLIDE 7: SHOCK SLIDE - BRAIN SURGERY ON AN AI -->
+    <section class="slide"
+      data-title="Brain Surgery on an AI: What Abliteration Really Is"
+      data-time="3:55 – 4:35 (0:40)"
+      data-notes="Pause here for a second, because this is genuinely frontier — and unconventional. What does 'abliteration' actually do to an AI? The best analogy is brain surgery: removing the prefrontal cortex, the impulse-control center that makes the model pause and say 'I shouldn't do that.' Researchers locate the exact mathematical refusal direction inside an open-weight model's weights and excise it — without expensive retraining. That's why abliterated LLMs are both powerful AND dangerous: in the wrong hands, they remove guardrails; in a locked-down, allowlisted GoA lab, they let defenders test against real adversary behavior.">
+      <div class="slide-top">
+        <span class="eyebrow rose">02 · Frontier &amp; Unconventional</span>
+        <span class="time-pill">⏱ 0:40</span>
+      </div>
+      <h2>Brain Surgery on an AI: <span class="accent-rose">Removing the Prefrontal Cortex</span></h2>
+      <p class="subtitle">Abliteration isn't a clever prompt trick — it physically edits the model's weights to remove its refusal reflex.</p>
+      <div class="body">
+        <div class="grid-2">
+          <div class="card rose">
+            <h3>How Abliteration Works</h3>
+            <ul class="clean rose">
+              <li><strong>Locate the reflex:</strong> Researchers map the single internal activation direction responsible for <em>"I can't help with that."</em></li>
+              <li><strong>Surgical excision:</strong> That refusal direction is mathematically projected out of the open weights — <strong>no retraining required</strong>.</li>
+              <li><strong>Prefrontal-cortex effect:</strong> The model keeps its full coding and reasoning intelligence, with its impulse brake removed.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>Why It's Powerful — and Dangerous</h3>
+            <ul class="clean amber">
+              <li><strong>Real risk:</strong> Because refusal guardrails are gone, an unmanaged abliterated model can generate harmful exploits indiscriminately.</li>
+              <li><strong>Why attackers use it:</strong> Anyone with a GPU can download and run one today.</li>
+              <li><strong>Why we isolate it:</strong> Private Azure H100 VM, Bastion tunnel, zero internet egress, and hard-coded <code>ScopeGuard</code> allowlists.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout rose">
+          <strong>The uncomfortable reality:</strong> This technique is unconventional and frontier — and attackers already have it. Understanding how it works (and how to cage it) is essential for modern defense.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: HOW THE SWARM WORKS -->
     <section class="slide"
       data-title="Inside AbLab: One Swarm, Five Stages"
-      data-time="4:15 – 5:15 (1:00)"
+      data-time="4:35 – 5:25 (0:50)"
       data-notes="This is the engine under the hood — and notice it's not a single chatbot or a two-step script. It's a coordinated multi-agent swarm orchestrated with the Microsoft Agent Framework across five stages. First, Recon crawls the preview app and builds a live Asset Graph. Second, a benign Planner LLM on Azure AI Foundry prioritizes attack tasks. Third, a parallel Exploit Swarm — 20 workers running concurrently on our self-hosted abliterated Qwen model on an Azure H100 GPU — tests those paths. Fourth, an independent Validator replays every candidate to confirm real proof. Fifth, the Reporter emits ranked fixes and evidence.">
       <div class="slide-top">
         <span class="eyebrow">03 · Architecture</span>
-        <span class="time-pill">⏱ 1:00</span>
+        <span class="time-pill">⏱ 0:50</span>
       </div>
       <h2>Inside AbLab: <span class="accent-emerald">One Swarm, Five Stages</span></h2>
       <p class="subtitle">Real multi-agent orchestration — dozens of specialized workers streaming live telemetry to a cyber-ops HUD.</p>
@@ -1288,44 +1325,44 @@
       </div>
     </section>
 
-    <!-- SLIDE 8: OPEN-SOURCE STACK -->
+    <!-- SLIDE 9: 100% OPEN SOURCE STACK -->
     <section class="slide"
-      data-title="Built Open, Built for Trust"
-      data-time="5:15 – 5:55 (0:40)"
-      data-notes="One thing we know GoA values deeply is openness and avoiding black-box lock-in. Everything you're about to see is built on an open stack: the Microsoft Agent Framework for orchestration, open-weight Qwen on vLLM, open-weight models on Azure AI Foundry, and the AbLab codebase itself — inspired by the open-source ARTEX pattern, but flipped for defense with a hard-coded ScopeGuard that fails closed on DNS and allowlists.">
+      data-title="100% Open Source — Built for Any Organization"
+      data-time="5:25 – 6:00 (0:35)"
+      data-notes="One thing we know GoA values deeply is open source and avoiding black-box lock-in. Every single piece of what you're seeing today is completely open sourced — any ministry, agency, or organization can inspect it, fork it, and run it in their own environment: the open-source Microsoft Agent Framework for orchestration, open-source / open-weight Qwen on vLLM, open-weight models on Azure AI Foundry, and the open-source AbLab codebase itself — complete with a hard-coded ScopeGuard that fails closed on DNS and allowlists.">
       <div class="slide-top">
-        <span class="eyebrow">03 · Open Stack</span>
-        <span class="time-pill">⏱ 0:40</span>
+        <span class="eyebrow">03 · 100% Open Source</span>
+        <span class="time-pill">⏱ 0:35</span>
       </div>
-      <h2>Built <span class="accent-emerald">Open</span>, Built for <span class="accent-cyan">Trust</span></h2>
-      <p class="subtitle">Zero black-box lock-in — every layer of the swarm is inspectable, portable, and runs inside your Azure boundary.</p>
+      <h2><span class="accent-emerald">100% Open Source</span> — Built for Any Organization</h2>
+      <p class="subtitle">Every layer is open sourced and auditable — any ministry, agency, or engineering team can adopt, fork, and self-host it today.</p>
       <div class="body">
         <div class="grid-4">
           <div class="card cyan">
-            <h3>MAF Orchestration</h3>
-            <p><strong>Microsoft Agent Framework</strong> coordinates planner, swarm, validator, and reporter agents.</p>
+            <h3>Open-Source MAF</h3>
+            <p><strong>Microsoft Agent Framework</strong> (open source) orchestrates planner, swarm, validator, and reporter agents.</p>
           </div>
           <div class="card emerald">
-            <h3>Open-Weight Models</h3>
-            <p><strong>Qwen</strong> on vLLM + <strong>open-weight models</strong> on Azure AI Foundry via standard OpenAI APIs.</p>
+            <h3>Open-Source Models</h3>
+            <p>Open-weight <strong>Qwen</strong> on open-source <strong>vLLM</strong> + open-weight models on Azure AI Foundry via standard APIs.</p>
           </div>
           <div class="card cyan">
-            <h3>Open Codebase</h3>
-            <p><strong>AbLab</strong> Python backend + React Flow HUD + Bicep GPU IaC — fully auditable end to end.</p>
+            <h3>Open-Source AbLab</h3>
+            <p>Full <strong>AbLab</strong> Python swarm, React Flow HUD, and Bicep GPU IaC — open sourced and ready to fork.</p>
           </div>
           <div class="card amber">
-            <h3>Hard ScopeGuard</h3>
-            <p>Fail-closed allowlist &amp; DNS check — hard-refuses traffic outside authorized lab targets.</p>
+            <h3>Auditable ScopeGuard</h3>
+            <p>Open, inspectable fail-closed allowlist &amp; DNS check — hard-refuses traffic outside authorized lab targets.</p>
           </div>
         </div>
         <div class="stat-row">
           <div class="stat-box">
             <div class="stat-val">100%</div>
-            <div class="stat-lbl">Open-weight models &amp; open orchestration</div>
+            <div class="stat-lbl">Open-sourced stack — usable by any organization</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val cyan">Dual-LLM</div>
-            <div class="stat-lbl">Clean separation of benign vs. adversarial roles</div>
+            <div class="stat-val cyan">Zero Lock-In</div>
+            <div class="stat-lbl">Swap models, run in your own Azure tenant, keep your data</div>
           </div>
           <div class="stat-box">
             <div class="stat-val rose">0</div>
@@ -1335,14 +1372,14 @@
       </div>
     </section>
 
-    <!-- SLIDE 9: LIVE DEMO LAUNCH -->
+    <!-- SLIDE 10: LIVE DEMO LAUNCH -->
     <section class="slide"
       data-title="Live Demo: Watching the Swarm Attack"
-      data-time="5:55 – 7:25 (1:30)"
-      data-notes="LIVE DEMO CUE (~90 seconds): Switch to browser tab at http://127.0.0.1:8000/?replay=/replay/hello-goodbye-store.jsonl. Click FEED dropdown → 'Hello Goodbye Store', then click ↻ REPLAY to restart live. Narrate 3 things as it plays: (1) Recon maps 47 nodes into the live Asset Graph, (2) Planner queues 20 prioritized tasks, (3) Parallel exploit workers (exploit-01..20) stream real HTTP probes in Swarm Telemetry until confirmed breaches turn red in the Threat Dossier. If offline or short on time, stay on this screenshot and click it to zoom full-screen.">
+      data-time="6:00 – 7:25 (1:25)"
+      data-notes="LIVE DEMO CUE (~85 seconds): Switch to browser tab at http://127.0.0.1:8000/?replay=/replay/hello-goodbye-store.jsonl. Click FEED dropdown → 'Hello Goodbye Store', then click ↻ REPLAY to restart live. Narrate 3 things as it plays: (1) Recon maps 47 nodes into the live Asset Graph, (2) Planner queues 20 prioritized tasks, (3) Parallel exploit workers (exploit-01..20) stream real HTTP probes in Swarm Telemetry until confirmed breaches turn red in the Threat Dossier. If offline or short on time, stay on this screenshot and click it to zoom full-screen.">
       <div class="slide-top">
         <span class="eyebrow amber">04 · Live Demo</span>
-        <span class="time-pill">⏱ 1:30</span>
+        <span class="time-pill">⏱ 1:25</span>
       </div>
       <h2>Live Demo: <span class="accent-amber">Hello Goodbye Store</span> Engagement</h2>
       <p class="subtitle">Real recorded 422-event attack replay — 47 discovered nodes, 20 parallel exploit workers, live HUD telemetry.</p>
@@ -1591,7 +1628,7 @@
   <!-- Slide Overview Modal -->
   <div class="overview-modal" id="overviewModal" role="dialog" aria-label="Slide overview">
     <div class="overview-top">
-      <h2 style="margin:0;">Slide Overview · 14 Slides (10 Min)</h2>
+      <h2 style="margin:0;">Slide Overview · 15 Slides (10 Min)</h2>
       <button class="hud-btn" id="closeOverview">Close (Esc)</button>
     </div>
     <div class="overview-grid" id="overviewGrid"></div>
@@ -1609,7 +1646,7 @@
     </div>
     <div class="hud-controls">
       <button class="hud-btn" id="btnPrev" title="Previous slide (Left Arrow)">← Prev</button>
-      <span class="slide-counter" id="slideCounter">01 / 14</span>
+      <span class="slide-counter" id="slideCounter">01 / 15</span>
       <button class="hud-btn" id="btnNext" title="Next slide (Right Arrow / Space)">Next →</button>
       <button class="hud-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
       <button class="hud-btn" id="btnOverview" title="Slide Overview (G)">Grid (G)</button>
