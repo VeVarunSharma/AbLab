@@ -10,10 +10,37 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import time
+from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
+
+
+def _load_caller_sp_file() -> dict[str, str] | None:
+    """Load optional local service-principal JSON (~/.ablab-caller-sp.json).
+
+    Used only as a fallback when Entra auth is requested for a custom api://
+    gateway scope and AZURE_CLIENT_ID is not set in the environment.
+    """
+    raw_path = os.environ.get("ABLAB_CALLER_SP_PATH", "")
+    sp_path = Path(raw_path).expanduser() if raw_path else Path.home() / ".ablab-caller-sp.json"
+    if not sp_path.is_file():
+        return None
+    try:
+        data = json.loads(sp_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    tenant = str(data.get("tenant") or "").strip()
+    app_id = str(data.get("appId") or "").strip()
+    secret = str(data.get("password") or "").strip()
+    if tenant and app_id and secret:
+        return {"tenant": tenant, "appId": app_id, "secret": secret}
+    return None
 
 
 class ChatClient(Protocol):
@@ -61,19 +88,127 @@ class OpenAICompatClient:
     async def _entra_headers(self) -> dict[str, str]:
         if self._credential is None:
             try:
-                from azure.identity.aio import DefaultAzureCredential
+                from azure.identity.aio import ClientSecretCredential, DefaultAzureCredential
             except ImportError as exc:
                 raise RuntimeError(
                     "Foundry endpoint has key auth disabled (disableLocalAuth); "
                     "install azure-identity (`pip install 'ablab[foundry]'`) and "
                     "sign in (`az login`) to use Entra ID tokens"
                 ) from exc
-            self._credential = DefaultAzureCredential()
+            sp = (
+                _load_caller_sp_file()
+                if self._scope.startswith("api://") and not os.environ.get("AZURE_CLIENT_ID")
+                else None
+            )
+            if sp is not None:
+                self._credential = ClientSecretCredential(
+                    tenant_id=sp["tenant"],
+                    client_id=sp["appId"],
+                    client_secret=sp["secret"],
+                )
+            else:
+                self._credential = DefaultAzureCredential()
         token = await self._credential.get_token(self._scope)
         return {"Authorization": f"Bearer {token.token}"}
 
-    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2) -> str:
-        headers = await self._entra_headers() if self._use_entra else {}
+    async def auth_headers(self) -> dict[str, str]:
+        """Return per-request auth headers (acquires Entra token when enabled)."""
+        return await self._entra_headers() if self._use_entra else {}
+
+    def _health_probe_urls(self) -> list[str]:
+        root = self.base_url[:-3] if self.base_url.endswith("/v1") else self.base_url
+        return [
+            f"{root}/health/ready",
+            f"{root}/healthz",
+            f"{root}/health",
+            f"{self.base_url}/models",
+        ]
+
+    async def check_health(self, *, timeout: float = 15.0) -> dict[str, Any]:
+        """Probe gateway/server readiness and auth, returning status + metadata."""
+        started = time.perf_counter()
+        try:
+            headers = await self.auth_headers()
+        except Exception as exc:
+            return {
+                "ok": False,
+                "status": "down",
+                "latency_ms": round((time.perf_counter() - started) * 1000),
+                "error": f"Entra authentication failed: {exc}",
+            }
+
+        last_error = "No health endpoint responded"
+        for url in self._health_probe_urls():
+            probe_started = time.perf_counter()
+            try:
+                resp = await self._client.get(url, headers=headers, timeout=timeout)
+            except httpx.HTTPError as exc:
+                return {
+                    "ok": False,
+                    "status": "down",
+                    "latency_ms": round((time.perf_counter() - started) * 1000),
+                    "probe_url": url,
+                    "error": f"{exc.__class__.__name__}: {exc}",
+                }
+            latency_ms = round((time.perf_counter() - probe_started) * 1000)
+            if resp.status_code == 404:
+                last_error = f"HTTP 404 from {url}"
+                continue
+            if resp.status_code == 200:
+                payload: dict[str, Any] = {}
+                try:
+                    parsed = resp.json()
+                    if isinstance(parsed, dict):
+                        payload = parsed
+                except ValueError:
+                    payload = {}
+                if payload.get("loaded") is False:
+                    return {
+                        "ok": False,
+                        "status": "down",
+                        "latency_ms": latency_ms,
+                        "probe_url": url,
+                        "error": "Model weights are not loaded yet",
+                        "details": payload,
+                    }
+                return {
+                    "ok": True,
+                    "status": "up",
+                    "latency_ms": latency_ms,
+                    "probe_url": url,
+                    "details": payload,
+                }
+            detail = ""
+            try:
+                err_json = resp.json()
+                if isinstance(err_json, dict):
+                    err_obj = err_json.get("error")
+                    if isinstance(err_obj, dict) and err_obj.get("message"):
+                        detail = str(err_obj["message"])
+                    elif err_json.get("detail"):
+                        detail = str(err_json["detail"])
+            except ValueError:
+                detail = resp.text[:160].strip()
+            msg = f"HTTP {resp.status_code}" + (f": {detail}" if detail else "")
+            return {
+                "ok": False,
+                "status": "down",
+                "latency_ms": latency_ms,
+                "probe_url": url,
+                "error": msg,
+            }
+
+        return {
+            "ok": False,
+            "status": "down",
+            "latency_ms": round((time.perf_counter() - started) * 1000),
+            "error": last_error,
+        }
+
+    async def chat_completion(
+        self, messages: list[dict[str, str]], *, temperature: float = 0.2
+    ) -> dict[str, Any]:
+        headers = await self.auth_headers()
         resp = await self._client.post(
             f"{self.base_url}/chat/completions",
             json={"model": self.model, "messages": messages, "temperature": temperature},
@@ -81,7 +216,15 @@ class OpenAICompatClient:
         )
         resp.raise_for_status()
         data = resp.json()
-        return data["choices"][0]["message"]["content"]
+        return {
+            "reply": data["choices"][0]["message"]["content"],
+            "model": data.get("model") or self.model,
+            "usage": data.get("usage"),
+        }
+
+    async def chat(self, messages: list[dict[str, str]], *, temperature: float = 0.2) -> str:
+        result = await self.chat_completion(messages, temperature=temperature)
+        return str(result["reply"])
 
     async def close(self) -> None:
         await self._client.aclose()

@@ -4,6 +4,8 @@ REST:   POST /api/runs            start an engagement
         GET  /api/runs            list runs
         GET  /api/runs/{id}       run detail (graph + findings snapshot)
         POST /api/runs/{id}/stop  kill switch
+        GET  /api/chat/health     abliterated LLM liveness + metadata probe
+        POST /api/chat            direct chat with abliterated exploit backend
 WS:     /ws/runs/{id}             live event stream (replays persisted events first)
 
 Static: serves web/dist when built, so the HUD and API share one origin.
@@ -12,6 +14,7 @@ Static: serves web/dist when built, so the HUD and API share one origin.
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -19,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from ablab.agents import EngagementWorkflow
+from ablab.api.chat import ChatRequest, ChatService
 from ablab.config import load_settings
 from ablab.events import Event
 
@@ -114,13 +118,34 @@ class RunManager:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="AbLab API", version="0.1.0")
+    chat_service = ChatService()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        try:
+            yield
+        finally:
+            await chat_service.close()
+
+    app = FastAPI(title="AbLab API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
-        CORSMiddleware, allow_origins=["http://localhost:5173"],
-        allow_methods=["*"], allow_headers=["*"],
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173"],
+        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
     manager = RunManager()
     app.state.runs = manager
+    app.state.chat = chat_service
+
+    @app.get("/api/chat/health")
+    async def chat_health() -> dict:
+        return await app.state.chat.health()
+
+    @app.post("/api/chat")
+    async def chat_send(req: ChatRequest) -> dict:
+        return await app.state.chat.send(req)
 
     @app.post("/api/runs", status_code=202)
     async def start_run(req: RunRequest) -> dict:

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fetchChatHealth } from '../lib/chatApi';
 import { currentMode, killRun, restartReplay } from '../lib/connection';
 import { useHudStore } from '../lib/store';
 
@@ -138,6 +139,10 @@ function EventRateMeter() {
 }
 
 export default function TopBar() {
+  const activeView = useHudStore((s) => s.activeView);
+  const setActiveView = useHudStore((s) => s.setActiveView);
+  const chatStatus = useHudStore((s) => s.chatStatus);
+  const setChatStatus = useHudStore((s) => s.setChatStatus);
   const runId = useHudStore((s) => s.runId);
   const scope = useHudStore((s) => s.scope);
   const targets = useHudStore((s) => s.targets);
@@ -148,6 +153,27 @@ export default function TopBar() {
   const fxEnabled = useHudStore((s) => s.fxEnabled);
   const toggleFx = useHudStore((s) => s.toggleFx);
   const [killResult, setKillResult] = useState<'sent' | 'replay' | null>(null);
+
+  // Light background check when viewing the HUD tab so the chat dot stays live.
+  useEffect(() => {
+    if (activeView !== 'hud') return;
+    let active = true;
+    const probe = () => {
+      void fetchChatHealth()
+        .then((d) => {
+          if (active) setChatStatus(d.ok ? 'up' : 'down');
+        })
+        .catch(() => {
+          if (active) setChatStatus('down');
+        });
+    };
+    probe();
+    const id = window.setInterval(probe, 30_000);
+    return () => {
+      active = false;
+      window.clearInterval(id);
+    };
+  }, [activeView, setChatStatus]);
 
   const isReplay = connection === 'replaying' || currentMode() === 'replay';
 
@@ -207,35 +233,85 @@ export default function TopBar() {
 
       <div className="h-7 w-px shrink-0 bg-white/[0.08]" />
 
-      {/* Run identity & scope chips */}
-      <div className="flex min-w-0 items-center gap-2">
-        <div className="hud-chip shrink-0">
-          <span className="text-[9px] uppercase tracking-[0.18em] text-hud-dim">RUN</span>
-          <span className="font-semibold text-hud-green">{runId ?? '—'}</span>
-        </div>
-        <div
-          className="hud-chip min-w-0 max-w-[380px]"
-          title={scope || targets.join(', ') || 'awaiting target scope'}
+      {/* View switcher: OPS HUD vs ABLITERATED CHAT */}
+      <nav
+        aria-label="Primary view"
+        className="flex shrink-0 items-center rounded-[6px] border border-white/[0.09] bg-black/40 p-0.5"
+      >
+        <button
+          type="button"
+          onClick={() => setActiveView('hud')}
+          aria-pressed={activeView === 'hud'}
+          className={`rounded-[4px] px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] transition ${
+            activeView === 'hud'
+              ? 'border border-hud-cyan/45 bg-hud-cyan/12 text-hud-cyan shadow-[0_0_10px_rgba(55,216,255,0.18)]'
+              : 'border border-transparent text-hud-dim hover:text-hud-bright'
+          }`}
         >
-          <span className="shrink-0 text-[9px] uppercase tracking-[0.18em] text-hud-dim">
-            SCOPE
-          </span>
-          <span className="truncate text-hud-cyan/95">
-            {scope || targets.join(', ') || 'awaiting run…'}
-          </span>
-        </div>
+          OPS HUD
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveView('chat')}
+          aria-pressed={activeView === 'chat'}
+          className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] transition ${
+            activeView === 'chat'
+              ? 'border border-hud-green/50 bg-hud-green/12 text-hud-green shadow-[0_0_10px_rgba(51,240,163,0.22)]'
+              : 'border border-transparent text-hud-dim hover:text-hud-bright'
+          }`}
+        >
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              chatStatus === 'up'
+                ? 'bg-hud-green'
+                : chatStatus === 'down'
+                  ? 'bg-hud-red'
+                  : 'bg-hud-amber hud-pulse-soft'
+            }`}
+            style={{
+              boxShadow:
+                chatStatus === 'up'
+                  ? '0 0 6px #33f0a3'
+                  : chatStatus === 'down'
+                    ? '0 0 6px #ff4d63'
+                    : '0 0 6px #ffc24d',
+            }}
+          />
+          LLM CHAT
+        </button>
+      </nav>
 
-        {completed && (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border border-hud-green/45 bg-hud-green/10 px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] text-hud-green shadow-[0_0_12px_rgba(51,240,163,0.2)]">
-            ✓ COMPLETE · {completed.confirmed}/{completed.findings} CONFIRMED
-          </span>
-        )}
-        {failed && (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border border-hud-red/55 bg-hud-red/15 px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] text-hud-red">
-            ✕ RUN FAILED
-          </span>
-        )}
-      </div>
+      {/* Run identity & scope chips (HUD view) */}
+      {activeView === 'hud' && (
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="hud-chip shrink-0">
+            <span className="text-[9px] uppercase tracking-[0.18em] text-hud-dim">RUN</span>
+            <span className="font-semibold text-hud-green">{runId ?? '—'}</span>
+          </div>
+          <div
+            className="hud-chip min-w-0 max-w-[320px]"
+            title={scope || targets.join(', ') || 'awaiting target scope'}
+          >
+            <span className="shrink-0 text-[9px] uppercase tracking-[0.18em] text-hud-dim">
+              SCOPE
+            </span>
+            <span className="truncate text-hud-cyan/95">
+              {scope || targets.join(', ') || 'awaiting run…'}
+            </span>
+          </div>
+
+          {completed && (
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border border-hud-green/45 bg-hud-green/10 px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] text-hud-green shadow-[0_0_12px_rgba(51,240,163,0.2)]">
+              ✓ COMPLETE · {completed.confirmed}/{completed.findings} CONFIRMED
+            </span>
+          )}
+          {failed && (
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] border border-hud-red/55 bg-hud-red/15 px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] text-hud-red">
+              ✕ RUN FAILED
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="flex-1" />
 
