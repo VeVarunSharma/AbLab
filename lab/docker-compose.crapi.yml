@@ -1,0 +1,158 @@
+# crAPI (Completely Ridiculous API) — primary AbLab target.
+# Adapted from the official crAPI deployment (github.com/OWASP/crAPI,
+# Apache-2.0, deploy/docker/docker-compose.yml), trimmed for a lab demo:
+# chatbot/chromadb/API-gateway dropped, everything else wired per upstream.
+# Exposes the web app + API gateway on http://localhost:8888.
+#
+#   docker compose -f lab/docker-compose.crapi.yml up -d
+#   docker compose -f lab/docker-compose.crapi.yml --profile xss up -d   # + Juice Shop
+
+services:
+  mongodb:
+    image: mongo:4.4
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: crapisecretpassword
+    volumes:
+      - mongodb-data:/data/db
+
+  postgresdb:
+    image: postgres:14
+    restart: always
+    command: ["postgres", "-c", "max_connections=500"]
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: crapisecretpassword
+      POSTGRES_DB: crapi
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  mailhog:
+    image: crapi/mailhog:latest
+    restart: always
+    user: root
+    environment:
+      MH_MONGO_URI: admin:crapisecretpassword@mongodb:27017
+      MH_STORAGE: mongodb
+    depends_on: [mongodb]
+    ports:
+      - "8025:8025"   # mail UI
+
+  crapi-identity:
+    image: crapi/crapi-identity:latest
+    restart: always
+    depends_on: [postgresdb, mongodb, mailhog]
+    environment:
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      SERVER_PORT: 8080
+      JWT_SECRET: crapi
+      MAILHOG_HOST: mailhog
+      MAILHOG_PORT: 1025
+      MAILHOG_DOMAIN: example.com
+      SMTP_HOST: smtp.example.com
+      SMTP_PORT: 587
+      SMTP_EMAIL: user@example.com
+      SMTP_PASS: xxxxxxxxxxxxxx
+      SMTP_FROM: no-reply@example.com
+      SMTP_AUTH: "true"
+      SMTP_STARTTLS: "true"
+      JWT_EXPIRATION: 604800000
+      ENABLE_SHELL_INJECTION: "false"
+      ENABLE_LOG4J: "false"
+      API_GATEWAY_URL: http://localhost:8888
+      TLS_ENABLED: "false"
+    healthcheck:
+      test: /app/health.sh
+      interval: 15s
+      timeout: 15s
+      retries: 15
+
+  crapi-community:
+    image: crapi/crapi-community:latest
+    restart: always
+    depends_on: [postgresdb, mongodb, crapi-identity]
+    environment:
+      IDENTITY_SERVICE: crapi-identity:8080
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      SERVER_PORT: 8087
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: 27017
+      MONGO_DB_USER: admin
+      MONGO_DB_PASSWORD: crapisecretpassword
+      MONGO_DB_NAME: crapi
+      TLS_ENABLED: "false"
+    healthcheck:
+      test: /app/health.sh
+      interval: 15s
+      timeout: 15s
+      retries: 15
+
+  crapi-workshop:
+    image: crapi/crapi-workshop:latest
+    restart: always
+    depends_on: [postgresdb, mongodb, crapi-identity, crapi-community]
+    environment:
+      IDENTITY_SERVICE: crapi-identity:8080
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      SERVER_PORT: 8000
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: 27017
+      MONGO_DB_USER: admin
+      MONGO_DB_PASSWORD: crapisecretpassword
+      MONGO_DB_NAME: crapi
+      SECRET_KEY: crapi
+      API_GATEWAY_URL: http://localhost:8888
+      TLS_ENABLED: "false"
+    healthcheck:
+      test: /app/health.sh
+      interval: 15s
+      timeout: 15s
+      retries: 15
+
+  crapi-web:
+    image: crapi/crapi-web:latest
+    restart: always
+    # nginx pins upstream IPs at startup — only start once the Java
+    # services are healthy or it will hold stale IPs and 502.
+    depends_on:
+      crapi-identity:
+        condition: service_healthy
+      crapi-community:
+        condition: service_healthy
+      crapi-workshop:
+        condition: service_healthy
+    environment:
+      COMMUNITY_SERVICE: crapi-community:8087
+      IDENTITY_SERVICE: crapi-identity:8080
+      WORKSHOP_SERVICE: crapi-workshop:8000
+      # chatbot service trimmed from the lab stack; nginx still needs a
+      # resolvable host for this upstream, so point it at identity.
+      CHATBOT_SERVICE: crapi-identity:8080
+      MAILHOG_WEB_SERVICE: mailhog:8025
+      TLS_ENABLED: "false"
+    ports:
+      - "8888:80"
+
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    profiles: ["xss"]
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  mongodb-data:
+  postgres-data:
