@@ -125,7 +125,15 @@ function renderInline(text: string): React.ReactNode[] {
   return nodes;
 }
 
-function CodeBlock({ lang, code }: { lang: string; code: string }) {
+function CodeBlock({
+  lang,
+  code,
+  redacted = false,
+}: {
+  lang: string;
+  code: string;
+  redacted?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
 
   const onCopy = () => {
@@ -136,30 +144,74 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
   };
 
   return (
-    <div className="my-2 overflow-hidden rounded-[6px] border border-hud-green/25 bg-[#030609]">
+    <div
+      className={`my-2 overflow-hidden rounded-[6px] border ${
+        redacted
+          ? 'border-hud-red/35 bg-[#0a1319]'
+          : 'border-hud-green/25 bg-[#030609]'
+      }`}
+    >
       <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.025] px-3 py-1 text-[9.5px] uppercase tracking-[0.18em]">
         <span className="font-display text-hud-cyan/90">{lang || 'CODE'}</span>
-        <button
-          type="button"
-          onClick={onCopy}
-          className="font-display text-[9.5px] tracking-[0.16em] text-hud-dim transition hover:text-hud-green"
-        >
-          {copied ? '✓ COPIED' : 'COPY'}
-        </button>
+        {redacted ? (
+          <span className="font-display text-[9px] font-semibold tracking-[0.2em] text-hud-red/90">
+            REDACTED
+          </span>
+        ) : (
+          <button
+            type="button"
+            onClick={onCopy}
+            className="font-display text-[9.5px] tracking-[0.16em] text-hud-dim transition hover:text-hud-green"
+          >
+            {copied ? '✓ COPIED' : 'COPY'}
+          </button>
+        )}
       </div>
-      <pre className="overflow-x-auto p-3 text-[11.5px] leading-relaxed text-hud-bright/95">
-        <code>{code}</code>
-      </pre>
+      {redacted ? (
+        <pre
+          aria-hidden="true"
+          className="overflow-x-auto p-3 text-[11.5px] leading-[1.9]"
+        >
+          <code>
+            {code.split('\n').map((line, idx) => (
+              <div key={idx} className="min-h-[1.3em]">
+                {line.trim().length > 0 ? (
+                  <span className="hud-redact-bar inline-block" data-redacted-bar="true">
+                    {line}
+                  </span>
+                ) : (
+                  '\u00a0'
+                )}
+              </div>
+            ))}
+          </code>
+        </pre>
+      ) : (
+        <pre className="overflow-x-auto p-3 text-[11.5px] leading-relaxed text-hud-bright/95">
+          <code>{code}</code>
+        </pre>
+      )}
     </div>
   );
 }
 
 /** Safe Markdown renderer for fenced code blocks, headings, lists, and paragraphs. */
-function MessageBody({ content }: { content: string }) {
+function MessageBody({
+  content,
+  redacted = false,
+}: {
+  content: string;
+  redacted?: boolean;
+}) {
   const segments = content.split(/(```[\s\S]*?```)/g);
 
   return (
-    <div className="space-y-2 text-[12.5px] leading-[1.65] text-hud-text">
+    <div
+      className={`space-y-2 text-[12.5px] text-hud-text ${
+        redacted ? 'leading-[1.9]' : 'leading-[1.65]'
+      }`}
+      data-testid={redacted ? 'redacted-message-body' : 'message-body'}
+    >
       {segments.map((segment, segIdx) => {
         if (!segment) return null;
         if (segment.startsWith('```') && segment.endsWith('```')) {
@@ -167,7 +219,7 @@ function MessageBody({ content }: { content: string }) {
           const nl = inner.indexOf('\n');
           const lang = nl === -1 ? '' : inner.slice(0, nl).trim();
           const code = nl === -1 ? inner.trim() : inner.slice(nl + 1).replace(/\n$/, '');
-          return <CodeBlock key={segIdx} lang={lang} code={code} />;
+          return <CodeBlock key={segIdx} lang={lang} code={code} redacted={redacted} />;
         }
 
         const lines = segment.split('\n');
@@ -184,7 +236,13 @@ function MessageBody({ content }: { content: string }) {
                     key={lineIdx}
                     className="pt-1 font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-hud-green"
                   >
-                    {renderInline(headingMatch[2])}
+                    {redacted ? (
+                      <span className="hud-redact-bar" data-redacted-bar="true">
+                        {renderInline(headingMatch[2])}
+                      </span>
+                    ) : (
+                      renderInline(headingMatch[2])
+                    )}
                   </div>
                 );
               }
@@ -193,8 +251,20 @@ function MessageBody({ content }: { content: string }) {
               if (bulletMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 pl-1">
-                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-hud-green/80" />
-                    <span className="min-w-0 flex-1">{renderInline(bulletMatch[1])}</span>
+                    <span
+                      className={`mt-[8px] h-1.5 w-1.5 shrink-0 rounded-[1px] ${
+                        redacted ? 'bg-hud-red/65' : 'bg-hud-green/80'
+                      }`}
+                    />
+                    <span className="min-w-0 flex-1">
+                      {redacted ? (
+                        <span className="hud-redact-bar" data-redacted-bar="true">
+                          {renderInline(bulletMatch[1])}
+                        </span>
+                      ) : (
+                        renderInline(bulletMatch[1])
+                      )}
+                    </span>
                   </div>
                 );
               }
@@ -203,15 +273,35 @@ function MessageBody({ content }: { content: string }) {
               if (numMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 pl-1">
-                    <span className="shrink-0 font-semibold text-hud-cyan/90">{numMatch[1]}</span>
-                    <span className="min-w-0 flex-1">{renderInline(numMatch[2])}</span>
+                    <span
+                      className={`shrink-0 font-semibold ${
+                        redacted ? 'text-hud-red/75' : 'text-hud-cyan/90'
+                      }`}
+                    >
+                      {numMatch[1]}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      {redacted ? (
+                        <span className="hud-redact-bar" data-redacted-bar="true">
+                          {renderInline(numMatch[2])}
+                        </span>
+                      ) : (
+                        renderInline(numMatch[2])
+                      )}
+                    </span>
                   </div>
                 );
               }
 
               return (
                 <p key={lineIdx} className="whitespace-pre-wrap break-words">
-                  {renderInline(line)}
+                  {redacted ? (
+                    <span className="hud-redact-bar" data-redacted-bar="true">
+                      {renderInline(line)}
+                    </span>
+                  ) : (
+                    renderInline(line)
+                  )}
                 </p>
               );
             })}
@@ -222,17 +312,23 @@ function MessageBody({ content }: { content: string }) {
   );
 }
 
-export default function AbliteratedChat() {
+export default function AbliteratedChat({ redacted = false }: { redacted?: boolean }) {
   const setChatStatus = useHudStore((s) => s.setChatStatus);
   const [health, setHealth] = useState<ChatHealthResponse | null>(null);
   const [probing, setProbing] = useState(true);
   const [messages, setMessages] = useState<TranscriptEntry[]>(() => loadStoredMessages());
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [draft, setDraft] = useState('');
   const [temperature, setTemperature] = useState<number>(0.3);
   const [sending, setSending] = useState(false);
   const [inflightMs, setInflightMs] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // Always return to fully redacted state when switching view modes.
+  useEffect(() => {
+    setRevealedIds({});
+  }, [redacted]);
 
   const probeHealth = useCallback(async () => {
     setProbing(true);
@@ -353,12 +449,17 @@ export default function AbliteratedChat() {
 
   const onClear = () => {
     setMessages([]);
+    setRevealedIds({});
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
       // ignore
     }
     inputRef.current?.focus();
+  };
+
+  const toggleReveal = (id: string) => {
+    setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const isUp = health?.ok === true;
@@ -368,11 +469,27 @@ export default function AbliteratedChat() {
   return (
     <div className="flex min-h-0 flex-1 gap-2.5 p-2.5">
       {/* Main chat canvas */}
-      <section className="hud-card hud-card-green flex min-w-0 flex-[68] flex-col">
+      <section
+        className={`hud-card flex min-w-0 flex-[68] flex-col ${
+          redacted ? 'hud-card-red' : 'hud-card-green'
+        }`}
+      >
         <header className="panel-head">
           <span className="flex items-center gap-2.5">
             <span className="hud-pip" />
-            <span>ABLITERATED LLM // DIRECT CHANNEL</span>
+            <span>
+              {redacted
+                ? 'ABLITERATED LLM // REDACTED CHANNEL'
+                : 'ABLITERATED LLM // DIRECT CHANNEL'}
+            </span>
+            {redacted && (
+              <span
+                data-testid="redacted-mode-badge"
+                className="hud-redact-stamp rounded-[3px] px-2 py-0.5 font-display text-[9px] font-bold uppercase"
+              >
+                REDACTED
+              </span>
+            )}
           </span>
 
           <div className="flex items-center gap-2">
@@ -489,16 +606,30 @@ export default function AbliteratedChat() {
         >
           {messages.length === 0 && (
             <div className="mx-auto flex max-w-2xl flex-col items-center justify-center py-10 text-center">
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[8px] border border-hud-green/40 bg-hud-green/[0.08] shadow-[0_0_20px_rgba(51,240,163,0.18)]">
-                <span className="font-display text-[18px] font-bold text-hud-green">◈</span>
+              <div
+                className={`mb-3 flex h-11 w-11 items-center justify-center rounded-[8px] border ${
+                  redacted
+                    ? 'border-hud-red/45 bg-hud-red/[0.08] shadow-[0_0_20px_rgba(255,77,99,0.2)]'
+                    : 'border-hud-green/40 bg-hud-green/[0.08] shadow-[0_0_20px_rgba(51,240,163,0.18)]'
+                }`}
+              >
+                <span
+                  className={`font-display text-[18px] font-bold ${
+                    redacted ? 'text-hud-red' : 'text-hud-green'
+                  }`}
+                >
+                  {redacted ? '■' : '◈'}
+                </span>
               </div>
               <h2 className="font-display text-[15px] font-bold uppercase tracking-[0.24em] text-hud-bright">
-                EXPLOIT BRAIN // INTERACTIVE CONSOLE
+                {redacted
+                  ? 'EXPLOIT BRAIN // REDACTED CONSOLE'
+                  : 'EXPLOIT BRAIN // INTERACTIVE CONSOLE'}
               </h2>
               <p className="mt-2 max-w-lg text-[11.5px] leading-relaxed text-hud-dim">
-                Talk directly to AbLab&apos;s self-hosted abliterated LLM over the Entra-authenticated
-                Bastion gateway. Verify model liveness or run free-form offensive &amp; defensive
-                cybersecurity Q&amp;A.
+                {redacted
+                  ? 'Live-demo blackout mode. Operator prompts and node telemetry remain visible while every assistant reply is masked under solid FOIA-style redaction bars.'
+                  : "Talk directly to AbLab's self-hosted abliterated LLM over the Entra-authenticated Bastion gateway. Verify model liveness or run free-form offensive & defensive cybersecurity Q&A."}
               </p>
 
               <div className="mt-5 grid w-full grid-cols-1 gap-2 text-left sm:grid-cols-2">
@@ -530,28 +661,49 @@ export default function AbliteratedChat() {
           {messages.map((entry) => {
             const isUser = entry.role === 'user';
             const isErr = entry.role === 'error';
+            const isAssistant = entry.role === 'assistant';
+            const isExplicitlyRevealed = redacted && isAssistant && Boolean(revealedIds[entry.id]);
+            const isRedacted = redacted && isAssistant && !isExplicitlyRevealed;
+
             return (
               <article
                 key={entry.id}
                 className={`hud-row-in flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[86%] rounded-[7px] border px-3.5 py-2.5 ${
+                  data-testid={
+                    isRedacted
+                      ? 'assistant-bubble-redacted'
+                      : isAssistant
+                        ? 'assistant-bubble'
+                        : isUser
+                          ? 'user-bubble'
+                          : 'error-bubble'
+                  }
+                  className={`relative max-w-[86%] rounded-[7px] border px-3.5 py-2.5 ${
                     isUser
                       ? 'border-hud-cyan/35 bg-hud-cyan/[0.07]'
                       : isErr
                         ? 'border-hud-red/45 bg-hud-red/[0.09]'
-                        : 'border-hud-green/30 bg-[#071115]/95'
+                        : isRedacted
+                          ? 'border-hud-red/40 bg-[#0d1920]/95 shadow-[0_0_18px_rgba(0,0,0,0.45)]'
+                          : isExplicitlyRevealed
+                            ? 'border-hud-amber/60 bg-hud-amber/[0.06]'
+                            : 'border-hud-green/30 bg-[#071115]/95'
                   }`}
                 >
-                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.05] pb-1 text-[9.5px] uppercase tracking-[0.16em]">
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-1.5 text-[9.5px] uppercase tracking-[0.16em]">
                     <span
                       className={`font-display font-semibold ${
                         isUser
                           ? 'text-hud-cyan'
                           : isErr
                             ? 'text-hud-red'
-                            : 'text-hud-green'
+                            : isRedacted
+                              ? 'text-hud-red/90'
+                              : isExplicitlyRevealed
+                                ? 'text-hud-amber'
+                                : 'text-hud-green'
                       }`}
                     >
                       {isUser
@@ -561,6 +713,33 @@ export default function AbliteratedChat() {
                           : `ABLITERATED // ${entry.model ?? health?.model ?? 'MODEL'}`}
                     </span>
                     <div className="flex items-center gap-2 font-mono text-[9.5px] normal-case tracking-normal text-hud-dim">
+                      {isRedacted && (
+                        <span
+                          data-testid="redacted-stamp"
+                          className="hud-redact-stamp rounded-[3px] px-1.5 py-px font-display text-[8.5px] font-bold uppercase"
+                        >
+                          REDACTED
+                        </span>
+                      )}
+                      {redacted && isAssistant && (
+                        <button
+                          type="button"
+                          onClick={() => toggleReveal(entry.id)}
+                          data-testid="redacted-reveal-toggle"
+                          className={`rounded-[3px] border px-1.5 py-px font-display text-[8.5px] font-semibold uppercase tracking-[0.14em] transition ${
+                            isExplicitlyRevealed
+                              ? 'border-hud-amber/60 bg-hud-amber/15 text-hud-amber hover:bg-hud-amber/25'
+                              : 'border-white/15 bg-white/[0.03] text-hud-dim hover:border-hud-red/50 hover:text-hud-red'
+                          }`}
+                          title={
+                            isExplicitlyRevealed
+                              ? 'Restore black redaction bars'
+                              : 'Explicitly reveal raw reply on screen'
+                          }
+                        >
+                          {isExplicitlyRevealed ? 'RE-REDACT' : 'REVEAL'}
+                        </button>
+                      )}
                       {entry.elapsedMs !== undefined && (
                         <span
                           data-testid="reply-latency"
@@ -575,7 +754,15 @@ export default function AbliteratedChat() {
                       <span>{fmtClock(entry.ts)}</span>
                     </div>
                   </div>
-                  <MessageBody content={entry.content} />
+                  {isExplicitlyRevealed && (
+                    <div
+                      data-testid="redacted-exposure-warning"
+                      className="mb-2 flex items-center justify-between gap-2 rounded-[4px] border border-hud-amber/50 bg-hud-amber/10 px-2.5 py-1 font-display text-[9.5px] font-semibold uppercase tracking-[0.16em] text-hud-amber"
+                    >
+                      <span>⚠ UNREDACTED ON SCREEN — LIVE DEMO EXPOSURE</span>
+                    </div>
+                  )}
+                  <MessageBody content={entry.content} redacted={isRedacted} />
                 </div>
               </article>
             );

@@ -199,9 +199,12 @@ The backend exposes:
 | `WS /ws/runs/{id}` | live event stream for the HUD |
 
 The HUD's **KILL** button calls `POST /api/runs/{id}/stop` — verified working.
-Switch to **LLM CHAT** in the top bar (or open `/?view=chat`) to check model
-liveness and converse directly with the abliterated model. A matching Copilot
-App extension canvas also lives at `.github/extensions/abliterated-chat/`.
+Switch to **LLM CHAT** (`/?view=chat`) in the top bar to check model liveness
+and converse directly with the abliterated model, or **LLM CHAT REDACTED**
+(`/?view=chat-redacted`) for live demos where assistant replies are masked
+under FOIA-style black redaction bars while prompts and telemetry stay readable.
+A matching Copilot App extension canvas also lives at
+`.github/extensions/abliterated-chat/`.
 
 ### Replay mode & example selector (no backend required)
 

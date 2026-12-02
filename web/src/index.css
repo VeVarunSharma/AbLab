@@ -293,6 +293,46 @@ body {
   background: rgba(51, 240, 163, 0.38);
 }
 
+/* ---- CIA FOIA-style redaction bars ------------------------------------ */
+.hud-redact-bar {
+  background-color: #000000;
+  color: transparent !important;
+  text-shadow: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 1px 4px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 99, 0.22);
+}
+
+.hud-redact-bar * {
+  color: transparent !important;
+  background-color: #000000 !important;
+  border-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.hud-redact-bar::selection,
+.hud-redact-bar *::selection {
+  background: #000000;
+  color: transparent;
+}
+
+.hud-redact-stamp {
+  position: relative;
+  border: 1.5px solid rgba(255, 77, 99, 0.72);
+  background: rgba(255, 77, 99, 0.1);
+  color: var(--hud-red);
+  box-shadow:
+    0 0 12px rgba(255, 77, 99, 0.18),
+    inset 0 0 0 1px rgba(255, 77, 99, 0.22);
+  letter-spacing: 0.24em;
+}
+
 /* ---- Reduced motion safeguard ----------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .hud-pulse-soft,

@@ -19,6 +19,10 @@ npm run dev
 - **Live mode** (default): <http://localhost:5173/?run=default> — connects to
   `ws://localhost:5173/ws/runs/{run_id}`, proxied by Vite to the FastAPI backend
   on `localhost:8000`.
+- **LLM Chat views**: switch in the TopBar or deep-link directly to
+  <http://localhost:5173/?view=chat> (**LLM Chat**) or
+  <http://localhost:5173/?view=chat-redacted> (**LLM Chat Redacted**, which
+  masks assistant replies under CIA FOIA-style blackout bars for live demos).
 - **Replay mode** (no backend needed):
   <http://localhost:5173/?replay=/replay/sample-run.jsonl> or
   <http://localhost:5173/?replay=/replay/hello-goodbye-store.jsonl> — or switch
@@ -52,8 +56,12 @@ src/
                     /api/runs/{id}/stop in live mode and halts playback locally
                     in replay mode.
   components/
-    TopBar.tsx        Logo mark, run id, scope, mode badge, live ev/s counter,
-                      big red KILL switch.
+    TopBar.tsx        Logo mark, 3-view switcher (OPS HUD / LLM CHAT /
+                      LLM CHAT REDACTED), run id, scope, mode badge, live ev/s
+                      counter, big red KILL switch.
+    AbliteratedChat.tsx Direct chat console for the self-hosted abliterated LLM
+                      (health probe, telemetry sidebar, markdown rendering,
+                      localStorage transcript, and FOIA blackout redaction mode).
     PhaseTracker.tsx  recon → plan → attack → validate → report step tracker,
                       lit by run.phase events.
     AssetGraph.tsx    react-flow canvas. Custom node per kind
