@@ -710,6 +710,72 @@
       align-items: center;
     }
 
+    /* System Architecture Diagram Slide */
+    .arch-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(10, 18, 29, 0.92), rgba(6, 11, 17, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+    }
+
+    .arch-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 580px;
+      display: block;
+    }
+
+    .arch-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: rgba(16, 27, 41, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .arch-legend-items {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .arch-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .arch-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .arch-dot.cyan::before { background: var(--cyan); }
+    .arch-dot.rose::before { background: var(--rose); }
+    .arch-dot.amber::before { background: var(--amber); }
+    .arch-dot.emerald::before { background: var(--emerald-bright); }
+
     .spoke-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1324,7 +1390,372 @@
       </div>
     </section>
 
-    <!-- SLIDE 9: 100% OPEN SOURCE STACK -->
+    <!-- SLIDE 9: SYSTEM ARCHITECTURE DIAGRAM -->
+    <section class="slide"
+      data-title="System Architecture: Local Swarm + Azure Dual-LLM Cloud"
+      data-time="5:25 – 6:10 (0:45)"
+      data-notes="Here is the full end-to-end architecture showing how AbLab runs across your local workstation and Microsoft Azure. On the left, the React Ghostscreen HUD talks to the FastAPI service and Microsoft Agent Framework swarm, which enforces ScopeGuard so probes only ever hit allowlisted local targets like crAPI or Hello Goodbye Store. On the right, Azure hosts the dual-LLM split: benign recon, mapping, and reporting run on managed open-weight FW-Kimi-K3 in Azure AI Foundry, while the adversarial exploit role runs over a private Azure Bastion TLS tunnel to a self-hosted abliterated Qwen model on an Azure H100 Spot GPU VM.">
+      <div class="slide-top">
+        <span class="eyebrow cyan">03 · System Architecture</span>
+      </div>
+      <h2>System Architecture: <span class="accent-cyan">Local Swarm</span> + <span class="accent-emerald">Azure Dual-LLM</span></h2>
+      <p class="subtitle">Clean separation of duties — local execution fenced by ScopeGuard, benign reasoning in Azure AI Foundry, adversarial exploits on a private Azure H100 GPU VM.</p>
+      <div class="body" style="gap: 12px;">
+        <div class="arch-wrap">
+          <svg class="arch-svg" viewBox="0 0 1440 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AbLab end-to-end architecture diagram showing Local Operator HUD, FastAPI service, Microsoft Agent Framework swarm, local targets, Azure AI Foundry, Azure Bastion tunnel, and Azure H100 GPU VM">
+            <defs>
+              <linearGradient id="bgLocal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0d1826" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#08101a" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="bgAzure" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0d1e33" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#091322" stop-opacity="0.96" />
+              </linearGradient>
+              <linearGradient id="cardDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132234" />
+                <stop offset="100%" stop-color="#0d1724" />
+              </linearGradient>
+              <linearGradient id="cardRose" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#281422" />
+                <stop offset="100%" stop-color="#140d16" />
+              </linearGradient>
+              <linearGradient id="cardAmber" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#241c10" />
+                <stop offset="100%" stop-color="#14110b" />
+              </linearGradient>
+              <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399" />
+              </marker>
+              <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fb7185" />
+              </marker>
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24" />
+              </marker>
+            </defs>
+
+            <!-- ==================== BOUNDARY 1: LOCAL / ON-PREM ==================== -->
+            <rect x="12" y="12" width="846" height="536" rx="16" fill="url(#bgLocal)" stroke="rgba(52,211,153,0.42)" stroke-width="1.5" stroke-dasharray="7 5" />
+            <rect x="28" y="24" width="310" height="26" rx="6" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.4)" stroke-width="1" />
+            <!-- Laptop icon -->
+            <g transform="translate(38, 30)" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="1" width="12" height="9" rx="1.5" />
+              <path d="M0 12h16" />
+            </g>
+            <text x="62" y="41" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.08em">LOCAL / ON-PREM · WORKSTATION</text>
+
+            <!-- CARD 1: OPERATOR / HUD -->
+            <g transform="translate(28, 66)">
+              <rect width="222" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.45)" stroke-width="1.4" />
+              <rect width="222" height="4" rx="2" fill="#38bdf8" />
+              <!-- Monitor icon -->
+              <g transform="translate(14, 18)" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="2" width="18" height="13" rx="2" />
+                <path d="M6 19h8M10 15v4" />
+              </g>
+              <text x="42" y="30" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700">Operator / HUD</text>
+              <text x="14" y="52" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="11">React Ghostscreen (web/)</text>
+
+              <text x="14" y="78" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5" font-weight="600">3 Interactive Views:</text>
+
+              <rect x="14" y="88" width="194" height="32" rx="7" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.3)" stroke-width="1" />
+              <text x="24" y="108" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="600">01 · Ops HUD</text>
+              <text x="128" y="108" fill="#38bdf8" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Live Graph</text>
+
+              <rect x="14" y="128" width="194" height="32" rx="7" fill="rgba(56,189,248,0.08)" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+              <text x="24" y="148" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="600">02 · LLM Chat</text>
+              <text x="132" y="148" fill="#94a3b8" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Direct Probe</text>
+
+              <rect x="14" y="168" width="194" height="32" rx="7" fill="rgba(56,189,248,0.08)" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+              <text x="24" y="188" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="11.2" font-weight="600">03 · LLM Chat Redacted</text>
+
+              <text x="14" y="220" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">● Real-time telemetry &amp; triage</text>
+            </g>
+
+            <!-- CARD 2: ABLAB API SERVICE -->
+            <g transform="translate(298, 66)">
+              <rect width="244" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(16,185,129,0.5)" stroke-width="1.4" />
+              <rect width="244" height="4" rx="2" fill="#34d399" />
+              <!-- Server/API icon -->
+              <g transform="translate(14, 18)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="16" height="6" rx="1.5" />
+                <rect x="2" y="12" width="16" height="6" rx="1.5" />
+                <circle cx="6" cy="5" r="0.8" fill="#34d399" />
+                <circle cx="6" cy="15" r="0.8" fill="#34d399" />
+              </g>
+              <text x="42" y="30" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700">AbLab API Service</text>
+              <text x="14" y="52" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8">FastAPI · src/ablab/api/main.py</text>
+
+              <rect x="14" y="68" width="216" height="28" rx="6" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.3)" stroke-width="1" />
+              <text x="24" y="86" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="600">/api/runs</text>
+              <text x="104" y="86" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Launch &amp; control</text>
+
+              <rect x="14" y="102" width="216" height="28" rx="6" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.3)" stroke-width="1" />
+              <text x="24" y="120" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="600">/ws/runs/*</text>
+              <text x="104" y="120" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Live event stream</text>
+
+              <rect x="14" y="136" width="216" height="28" rx="6" fill="rgba(148,163,184,0.1)" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+              <text x="24" y="154" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="600">/api/chat*</text>
+              <text x="104" y="154" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Model chat proxy</text>
+
+              <!-- ScopeGuard badge -->
+              <rect x="14" y="176" width="216" height="46" rx="8" fill="rgba(245,158,11,0.13)" stroke="rgba(245,158,11,0.5)" stroke-width="1.2" />
+              <g transform="translate(24, 189)" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 1L2 4v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V4L9 1z" />
+                <path d="M6.5 9.5l2 2 3.5-4" />
+              </g>
+              <text x="48" y="196" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700">ScopeGuard Enforced</text>
+              <text x="48" y="213" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Fail-closed localhost-only targets</text>
+            </g>
+
+            <!-- CARD 3: MAF AGENT SWARM -->
+            <g transform="translate(588, 66)">
+              <rect width="252" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.5)" stroke-width="1.4" />
+              <rect width="252" height="4" rx="2" fill="#22d3ee" />
+              <!-- Swarm / nodes icon -->
+              <g transform="translate(14, 18)" fill="none" stroke="#22d3ee" stroke-width="1.6">
+                <circle cx="10" cy="4" r="2.5" />
+                <circle cx="4" cy="15" r="2.5" />
+                <circle cx="16" cy="15" r="2.5" />
+                <path d="M8.5 6L5.5 13M11.5 6l3 7M6.5 15h7" />
+              </g>
+              <text x="42" y="30" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700">MAF Agent Swarm</text>
+              <text x="14" y="52" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8">Microsoft Agent Framework</text>
+
+              <!-- 5-stage pipeline pills -->
+              <text x="14" y="75" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600">5-Stage Autonomous Pipeline:</text>
+
+              <!-- Row 1: RECON -> MAP -> ATTACK -->
+              <rect x="14" y="84" width="66" height="26" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.45)" stroke-width="1" />
+              <text x="47" y="101" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">RECON</text>
+              <text x="87" y="101" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">→</text>
+
+              <rect x="94" y="84" width="54" height="26" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.45)" stroke-width="1" />
+              <text x="121" y="101" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">MAP</text>
+              <text x="155" y="101" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">→</text>
+
+              <rect x="162" y="84" width="76" height="26" rx="5" fill="rgba(244,63,94,0.2)" stroke="rgba(244,63,94,0.65)" stroke-width="1.2" />
+              <text x="200" y="101" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">ATTACK</text>
+
+              <!-- Row 2: VERIFY -> REPORT -->
+              <rect x="34" y="118" width="84" height="26" rx="5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)" stroke-width="1" />
+              <text x="76" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">VERIFY</text>
+              <text x="129" y="135" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">→</text>
+
+              <rect x="140" y="118" width="84" height="26" rx="5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)" stroke-width="1" />
+              <text x="182" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">REPORT</text>
+
+              <!-- Role routing summary -->
+              <rect x="14" y="158" width="224" height="64" rx="8" fill="rgba(6,11,17,0.65)" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+              <circle cx="26" cy="176" r="4" fill="#38bdf8" />
+              <text x="37" y="180" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11"><tspan font-weight="700" fill="#38bdf8">Benign:</tspan> Recon · Map · Report</text>
+              <circle cx="26" cy="202" r="4" fill="#fb7185" />
+              <text x="37" y="206" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11"><tspan font-weight="700" fill="#fb7185">Exploit:</tspan> Adversarial Attack</text>
+            </g>
+
+            <!-- CARD 4 (BOTTOM-LEFT): EVIDENCE & FINDINGS RETURN -->
+            <g transform="translate(28, 372)">
+              <rect width="222" height="156" rx="12" fill="url(#cardDark)" stroke="rgba(16,185,129,0.45)" stroke-width="1.3" />
+              <!-- Check/Report icon -->
+              <g transform="translate(14, 16)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2h9l4 4v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" />
+                <path d="M6.5 11.5l2 2 4-4.5" />
+              </g>
+              <text x="40" y="28" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="14.5" font-weight="700">Verified Findings</text>
+              <text x="14" y="50" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">Evidence-Backed Loop</text>
+              <text x="14" y="76" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">▸ Replayed HTTP exploit proof</text>
+              <text x="14" y="99" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">▸ Ranked severity &amp; fixes</text>
+              <text x="14" y="122" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">▸ Streams back to HUD &amp; PRs</text>
+              <text x="14" y="144" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2">Markdown + JSONL artifacts</text>
+            </g>
+
+            <!-- CARD 5 (BOTTOM-RIGHT): TARGETS -->
+            <g transform="translate(298, 372)">
+              <rect width="542" height="156" rx="12" fill="url(#cardDark)" stroke="rgba(245,158,11,0.45)" stroke-width="1.4" />
+              <!-- Target crosshair icon -->
+              <g transform="translate(14, 15)" fill="none" stroke="#fbbf24" stroke-width="1.7">
+                <circle cx="9" cy="9" r="7" />
+                <circle cx="9" cy="9" r="3" />
+                <path d="M9 0v3M9 15v3M0 9h3M15 9h3" />
+              </g>
+              <text x="42" y="28" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="700">Allowlisted Local Targets</text>
+              <rect x="356" y="13" width="172" height="22" rx="11" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.42)" stroke-width="1" />
+              <text x="442" y="28" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700">ISOLATED LAB ONLY</text>
+
+              <!-- Target 1: crAPI -->
+              <rect x="16" y="48" width="248" height="92" rx="9" fill="rgba(16,27,41,0.95)" stroke="rgba(56,189,248,0.35)" stroke-width="1.1" />
+              <text x="30" y="70" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">crAPI Benchmark Lab</text>
+              <text x="30" y="90" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11">Docker · localhost:8888</text>
+              <text x="30" y="112" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">OWASP vulnerable API suite</text>
+              <text x="30" y="128" fill="#94a3b8" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">(BOLA, IDOR, auth bypass)</text>
+
+              <!-- Target 2: Hello Goodbye Store -->
+              <rect x="278" y="48" width="248" height="92" rx="9" fill="rgba(16,27,41,0.95)" stroke="rgba(16,185,129,0.38)" stroke-width="1.1" />
+              <text x="292" y="70" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Hello Goodbye Store</text>
+              <text x="292" y="90" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="11">Deployed Demo App</text>
+              <text x="292" y="112" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">User's own app under test</text>
+              <text x="292" y="128" fill="#94a3b8" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">(47 nodes · live HUD replay)</text>
+            </g>
+
+            <!-- ==================== BOUNDARY 2: MICROSOFT AZURE ==================== -->
+            <rect x="916" y="12" width="512" height="536" rx="16" fill="url(#bgAzure)" stroke="rgba(56,189,248,0.48)" stroke-width="1.5" stroke-dasharray="7 5" />
+            <rect x="932" y="24" width="320" height="26" rx="6" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.42)" stroke-width="1" />
+            <!-- Cloud icon -->
+            <g transform="translate(942, 30)" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 12h9.5a3 3 0 0 0 .4-5.97A4.5 4.5 0 0 0 5.6 5 3.5 3.5 0 0 0 4.5 12z" />
+            </g>
+            <text x="968" y="41" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.08em">MICROSOFT AZURE · DUAL-LLM SPLIT</text>
+
+            <!-- AZURE CARD 1: AZURE AI FOUNDRY (BENIGN ROLES) -->
+            <g transform="translate(944, 66)">
+              <rect width="466" height="176" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.6)" stroke-width="1.5" />
+              <rect width="466" height="4" rx="2" fill="#38bdf8" />
+              <!-- Foundry Spark/Cube icon -->
+              <g transform="translate(16, 18)" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 1L18 5.5v9L10 19l-8-4.5v-9L10 1z" />
+                <path d="M10 10l8-4.5M10 10v9M10 10L2 5.5" />
+              </g>
+              <text x="46" y="31" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="16" font-weight="700">Azure AI Foundry</text>
+              <rect x="330" y="14" width="120" height="23" rx="11.5" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.5)" stroke-width="1" />
+              <text x="390" y="29" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700">BENIGN ROLES</text>
+
+              <text x="16" y="56" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="12">Vetted managed open-weight model endpoint</text>
+
+              <rect x="16" y="70" width="434" height="42" rx="8" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.34)" stroke-width="1" />
+              <text x="28" y="88" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="12.5" font-weight="700">FW-Kimi-K3</text>
+              <text x="128" y="88" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="11">via Azure AI Foundry Endpoint (HTTPS)</text>
+              <text x="28" y="104" fill="#38bdf8" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Serverless managed inference · Enterprise governance &amp; telemetry</text>
+
+              <text x="16" y="136" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">SWARM ROLES SERVED:</text>
+              <rect x="16" y="144" width="84" height="22" rx="5" fill="rgba(56,189,248,0.15)" />
+              <text x="58" y="159" text-anchor="middle" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8" font-weight="600">Recon</text>
+              <rect x="108" y="144" width="90" height="22" rx="5" fill="rgba(56,189,248,0.15)" />
+              <text x="153" y="159" text-anchor="middle" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8" font-weight="600">Mapper</text>
+              <rect x="206" y="144" width="98" height="22" rx="5" fill="rgba(16,185,129,0.18)" />
+              <text x="255" y="159" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8" font-weight="600">Reporter</text>
+            </g>
+
+            <!-- DUAL-LLM SPLIT DIVIDER -->
+            <line x1="944" y1="268" x2="1410" y2="268" stroke="rgba(148,163,184,0.28)" stroke-width="1" stroke-dasharray="4 4" />
+            <rect x="1034" y="256" width="286" height="24" rx="12" fill="#0b1524" stroke="rgba(148,163,184,0.38)" stroke-width="1" />
+            <text x="1177" y="272" text-anchor="middle" fill="#cbd5e1" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700" letter-spacing="0.06em">DUAL-LLM SPLIT · MANAGED vs. SELF-HOSTED</text>
+
+            <!-- AZURE CARD 2: AZURE BASTION TUNNEL -->
+            <g transform="translate(932, 306)">
+              <rect width="136" height="220" rx="12" fill="url(#cardAmber)" stroke="rgba(245,158,11,0.58)" stroke-width="1.4" />
+              <rect width="136" height="4" rx="2" fill="#fbbf24" />
+              <!-- Lock/Tunnel icon -->
+              <g transform="translate(58, 18)" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="9" width="14" height="10" rx="2" />
+                <path d="M6 9V6a4 4 0 0 1 8 0v3" />
+              </g>
+              <text x="68" y="54" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700">Azure Bastion</text>
+              <text x="68" y="72" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8" font-weight="700">TLS TUNNEL</text>
+
+              <rect x="12" y="88" width="112" height="72" rx="8" fill="rgba(6,11,17,0.6)" stroke="rgba(245,158,11,0.35)" stroke-width="1" />
+              <text x="68" y="108" text-anchor="middle" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">localhost:8443</text>
+              <text x="68" y="128" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">↓</text>
+              <text x="68" y="148" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">VM:8443</text>
+
+              <text x="68" y="182" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Private VNet access</text>
+              <text x="68" y="200" text-anchor="middle" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8">No public GPU IP</text>
+            </g>
+
+            <!-- AZURE CARD 3: AZURE GPU VM (ADVERSARIAL EXPLOIT ROLE) -->
+            <g transform="translate(1098, 296)">
+              <rect width="314" height="232" rx="12" fill="url(#cardRose)" stroke="rgba(244,63,94,0.65)" stroke-width="1.6" />
+              <rect width="314" height="4" rx="2" fill="#fb7185" />
+              <!-- GPU Chip icon -->
+              <g transform="translate(14, 17)" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="12" height="12" rx="2" />
+                <path d="M8 1v3M12 1v3M8 16v3M12 16v3M1 8h3M1 12h3M16 8h3M16 12h3" />
+              </g>
+              <text x="42" y="30" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700">Azure GPU VM</text>
+              <rect x="198" y="14" width="102" height="22" rx="11" fill="rgba(244,63,94,0.2)" stroke="rgba(244,63,94,0.58)" stroke-width="1" />
+              <text x="249" y="29" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">EXPLOIT ROLE</text>
+
+              <text x="14" y="54" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="11.2" font-weight="700">Standard_NC40ads_H100_v5</text>
+              <text x="14" y="72" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">NVIDIA H100 NVL (96 GB) · Spot Instance</text>
+
+              <!-- Self-hosted model inner box -->
+              <rect x="14" y="86" width="286" height="84" rx="8" fill="rgba(6,11,17,0.68)" stroke="rgba(244,63,94,0.42)" stroke-width="1.1" />
+              <text x="26" y="106" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10">SELF-HOSTED ABLITERATED MODEL</text>
+              <text x="26" y="126" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700">huihui-qwen3.5-9b-abliterated</text>
+              <text x="26" y="146" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">OpenAI-compatible gateway :8443</text>
+              <text x="26" y="162" fill="#94a3b8" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.2">Uncensored open weights for authorized attack probes</text>
+
+              <text x="14" y="194" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2">SWARM ROLE SERVED:</text>
+              <rect x="14" y="201" width="136" height="21" rx="5" fill="rgba(244,63,94,0.22)" />
+              <text x="82" y="215" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">Exploit Workers</text>
+            </g>
+
+            <!-- ==================== DIRECTIONAL ARROWS & LABELS ==================== -->
+
+            <!-- 1. HUD -> API (/api/runs, /api/chat*) -->
+            <path d="M 250 144 L 295 144" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+            <text x="273" y="135" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">REST</text>
+
+            <!-- 2. API -> HUD (WS live stream) -->
+            <path d="M 298 206 L 253 206" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <text x="275" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">WS</text>
+
+            <!-- 3. API -> MAF Swarm -->
+            <path d="M 542 152 L 585 152" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+            <text x="564" y="143" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">RUN</text>
+
+            <!-- 4. MAF Swarm -> API (events) -->
+            <path d="M 588 206 L 545 206" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <text x="566" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">EVT</text>
+
+            <!-- 5. MAF Swarm -> Azure AI Foundry (Benign LLM path, cyan) -->
+            <path d="M 840 152 L 941 152" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+            <rect x="854" y="125" width="70" height="20" rx="5" fill="#08121f" stroke="rgba(56,189,248,0.5)" stroke-width="1" />
+            <text x="889" y="138" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">HTTPS</text>
+
+            <!-- 6. MAF Swarm -> Azure Bastion Tunnel (Exploit LLM path, rose/amber) -->
+            <path d="M 840 236 L 879 236 Q 887 236 887 244 L 887 408 Q 887 416 895 416 L 929 416" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arrowRose)" />
+            <rect x="849" y="314" width="76" height="32" rx="6" fill="#180d14" stroke="rgba(244,63,94,0.55)" stroke-width="1" />
+            <text x="887" y="328" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">TLS :8443</text>
+            <text x="887" y="341" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8">Exploit</text>
+
+            <!-- 7. Azure Bastion -> Azure GPU VM -->
+            <path d="M 1068 416 L 1095 416" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+
+            <!-- 8. API ScopeGuard -> Targets -->
+            <path d="M 420 302 L 420 369" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+            <rect x="336" y="325" width="168" height="22" rx="5" fill="#17130a" stroke="rgba(245,158,11,0.45)" stroke-width="1" />
+            <text x="420" y="340" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">ScopeGuard allowlist</text>
+
+            <!-- 9. MAF Swarm -> Targets (HTTP attack probes) -->
+            <path d="M 714 302 L 714 369" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)" />
+            <rect x="632" y="325" width="164" height="22" rx="5" fill="#180d14" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
+            <text x="714" y="340" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">HTTP exploit probes</text>
+
+            <!-- 10. Targets -> Verified Findings -> HUD -->
+            <path d="M 298 450 L 253 450" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path d="M 139 372 L 139 305" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <rect x="65" y="325" width="148" height="22" rx="5" fill="#091a14" stroke="rgba(52,211,153,0.45)" stroke-width="1" />
+            <text x="139" y="340" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">Findings &amp; Proof ↑</text>
+          </svg>
+        </div>
+
+        <div class="arch-legend">
+          <div class="arch-legend-items" style="gap: 16px;">
+            <span class="arch-dot cyan">Foundry (Recon · Map · Report)</span>
+            <span class="arch-dot rose">Azure H100 GPU (Exploit)</span>
+            <span class="arch-dot amber">Guardrails (ScopeGuard + Bastion TLS)</span>
+            <span class="arch-dot emerald">Telemetry &amp; Verified Proof</span>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); white-space: nowrap;">100% private · zero public GPU IP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 100% OPEN SOURCE STACK -->
     <section class="slide"
       data-title="100% Open Source — Built for Any Organization"
       data-time="5:25 – 6:00 (0:35)"
@@ -1643,7 +2074,7 @@
     </div>
     <div class="hud-controls">
       <button class="hud-btn" id="btnPrev" title="Previous slide (Left Arrow)">← Prev</button>
-      <span class="slide-counter" id="slideCounter">01 / 15</span>
+      <span class="slide-counter" id="slideCounter">01 / 16</span>
       <button class="hud-btn" id="btnNext" title="Next slide (Right Arrow / Space)">Next →</button>
       <button class="hud-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
       <button class="hud-btn" id="btnOverview" title="Slide Overview (G)">Grid (G)</button>
