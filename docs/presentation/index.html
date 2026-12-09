@@ -442,6 +442,104 @@
       line-height: 1.5;
     }
 
+    .title-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .event-banner-card {
+      background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(11, 19, 30, 0.96));
+      border: 1px solid var(--border-emerald);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+
+    .media-frame.light-bg.event-banner-frame {
+      width: clamp(148px, 23vh, 224px);
+      height: clamp(148px, 23vh, 224px);
+      padding: 6px;
+      gap: 0;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .media-frame.light-bg.event-banner-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .event-banner-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .event-banner-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+    }
+
+    .event-banner-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .event-banner-caption {
+      font-size: 0.96rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    @media (max-height: 800px) {
+      .title-slide {
+        padding: 24px 56px 20px;
+        gap: 14px;
+      }
+
+      .title-aside {
+        gap: 12px;
+      }
+
+      .event-banner-card {
+        padding: 12px 16px;
+        gap: 16px;
+      }
+
+      .media-frame.light-bg.event-banner-frame {
+        width: 152px;
+        height: 152px;
+        padding: 5px;
+      }
+
+      .title-slide .speaker-card {
+        padding: 16px 20px;
+        gap: 10px;
+      }
+
+      .title-slide .speaker-avatar {
+        width: 72px;
+        height: 72px;
+      }
+    }
+
     .speaker-card {
       background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(11, 19, 30, 0.96));
       border: 1px solid var(--border-cyan);
@@ -1112,21 +1210,34 @@
           </p>
         </div>
 
-        <aside class="speaker-card" aria-label="Presenter profile">
-          <div class="speaker-header">
-            <img class="speaker-avatar" src="assets/ve-headshot.jpg" alt="Ve Sharma headshot" />
-            <div>
-              <div class="speaker-name">Ve Sharma</div>
-              <div class="speaker-role">Senior Solution Engineer — Software<br />Microsoft</div>
+        <div class="title-aside">
+          <figure class="event-banner-card" aria-label="Government of Alberta — Alberta Velocity event banner">
+            <div class="media-frame light-bg event-banner-frame">
+              <img src="assets/alberta-velocity-banner.png" alt="Agency 2026 — Wednesday, December 9 — Alberta Velocity: Full Speed Ahead — Open Industry Day — Anchored by the Velocity White Papers (Government of Alberta)" />
             </div>
-          </div>
-          <div class="speaker-links">
-            <div><span class="lbl">GitHub</span><a href="https://github.com/VeVarunSharma" target="_blank" rel="noopener">@VeVarunSharma</a></div>
-            <div><span class="lbl">LinkedIn</span><a href="https://linkedin.com/in/VeVarunSharma" target="_blank" rel="noopener">in/VeVarunSharma</a></div>
-            <div><span class="lbl">Email</span><a href="mailto:Ve.sharma@microsoft.com">Ve.sharma@microsoft.com</a></div>
-            <div><span class="lbl">GH Email</span><a href="mailto:VeVarunSharma@GitHub.com">VeVarunSharma@GitHub.com</a></div>
-          </div>
-        </aside>
+            <figcaption class="event-banner-meta">
+              <span class="event-banner-kicker">Government of Alberta</span>
+              <span class="event-banner-title">Alberta Velocity</span>
+              <span class="event-banner-caption">Wednesday, December 9<br />Open Industry Day</span>
+            </figcaption>
+          </figure>
+
+          <aside class="speaker-card" aria-label="Presenter profile">
+            <div class="speaker-header">
+              <img class="speaker-avatar" src="assets/ve-headshot.jpg" alt="Ve Sharma headshot" />
+              <div>
+                <div class="speaker-name">Ve Sharma</div>
+                <div class="speaker-role">Senior Solution Engineer — Software<br />Microsoft</div>
+              </div>
+            </div>
+            <div class="speaker-links">
+              <div><span class="lbl">GitHub</span><a href="https://github.com/VeVarunSharma" target="_blank" rel="noopener">@VeVarunSharma</a></div>
+              <div><span class="lbl">LinkedIn</span><a href="https://linkedin.com/in/VeVarunSharma" target="_blank" rel="noopener">in/VeVarunSharma</a></div>
+              <div><span class="lbl">Email</span><a href="mailto:Ve.sharma@microsoft.com">Ve.sharma@microsoft.com</a></div>
+              <div><span class="lbl">GH Email</span><a href="mailto:VeVarunSharma@GitHub.com">VeVarunSharma@GitHub.com</a></div>
+            </div>
+          </aside>
+        </div>
       </div>
 
       <div class="title-meta">
