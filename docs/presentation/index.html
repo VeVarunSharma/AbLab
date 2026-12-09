@@ -977,6 +977,11 @@
       font-size: 1.12rem;
     }
 
+    .slide-tight .card p {
+      font-size: 0.94rem;
+      line-height: 1.36;
+    }
+
     .slide-tight ul.clean {
       gap: 6px;
     }
@@ -1389,6 +1394,11 @@
         font-size: 1.02rem;
       }
 
+      .slide-tight .card p {
+        font-size: 0.86rem;
+        line-height: 1.28;
+      }
+
       .slide-tight ul.clean {
         gap: 4px;
       }
@@ -1747,6 +1757,454 @@
       padding: 16px;
     }
 
+    /* Animated Concept Visuals (Slides 4 & 5) */
+    .diagram-wrap.viz-wrap {
+      flex: 0 1 auto;
+      padding: 12px 14px;
+    }
+
+    .diagram-wrap.viz-wrap .diagram-svg {
+      height: auto;
+      max-height: 325px;
+    }
+
+    @media (max-height: 800px) {
+      .diagram-wrap.viz-wrap {
+        padding: 8px 10px;
+      }
+
+      .diagram-wrap.viz-wrap .diagram-svg {
+        max-height: 256px;
+      }
+    }
+
+    .viz-velocity *,
+    .viz-redblue * {
+      animation-play-state: paused;
+    }
+
+    .slide.active .viz-velocity *,
+    .slide.active .viz-redblue * {
+      animation-play-state: running;
+    }
+
+    /* Slide 4: Velocity Paradox Animations */
+    .v4-dash-fast {
+      stroke-dasharray: 8 6;
+      animation: v4DashRight 1.1s linear infinite;
+    }
+
+    .v4-dash-fast-emerald {
+      stroke-dasharray: 8 6;
+      animation: v4DashRight 1.1s linear infinite;
+    }
+
+    .v4-dash-slow {
+      stroke-dasharray: 5 7;
+      animation: v4DashRight 4.8s linear infinite;
+    }
+
+    .v4-dash-return {
+      stroke-dasharray: 6 6;
+      animation: v4DashLeft 1.9s linear infinite;
+    }
+
+    .v4-pkt-fast {
+      animation: v4PktIntoQueue 2.4s linear infinite;
+    }
+    .v4-pkt-fast.d2 { animation-delay: -0.8s; }
+    .v4-pkt-fast.d3 { animation-delay: -1.6s; }
+
+    .v4-queue-stack {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: v4QueueJitter 1.8s ease-in-out infinite;
+    }
+
+    .v4-queue-badge {
+      animation: v4PulseSoft 1.8s ease-in-out infinite;
+    }
+
+    .v4-gate-alert {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v4GatePulse 2.2s ease-in-out infinite;
+    }
+
+    .v4-beacon {
+      animation: v4BeaconBlink 1.4s ease-in-out infinite;
+    }
+
+    .v4-clock-hand {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: v4ClockSlow 10s linear infinite;
+    }
+
+    .v4-pkt-crawl {
+      animation: v4PktCrawl 6.4s linear infinite;
+    }
+
+    .v4-shift-arrow {
+      animation: v4ShiftNudge 1.8s ease-in-out infinite;
+    }
+
+    .v4-scan-beam {
+      animation: v4ScanSweep 2.2s ease-in-out infinite;
+    }
+
+    .v4-live-dot {
+      animation: v4BeaconBlink 1.8s ease-in-out infinite;
+    }
+
+    .v4-pkt-flow {
+      animation: v4FlowAcross 4.2s linear infinite;
+    }
+    .v4-pkt-flow.d2 { animation-delay: -1.4s; }
+    .v4-pkt-flow.d3 { animation-delay: -2.8s; }
+
+    .v4-pkt-flow .pkt-pre {
+      animation: v4FadeToVerified 4.2s linear infinite;
+    }
+    .v4-pkt-flow.d2 .pkt-pre { animation-delay: -1.4s; }
+    .v4-pkt-flow.d3 .pkt-pre { animation-delay: -2.8s; }
+
+    .v4-pkt-flow .pkt-post {
+      animation: v4FadeFromPre 4.2s linear infinite;
+    }
+    .v4-pkt-flow.d2 .pkt-post { animation-delay: -1.4s; }
+    .v4-pkt-flow.d3 .pkt-post { animation-delay: -2.8s; }
+
+    .v4-fix-pkt {
+      animation: v4FixLoop 4.8s ease-in-out infinite;
+    }
+
+    .v4-fix-pkt .fix-rose {
+      animation: v4FixToGreenOut 4.8s linear infinite;
+    }
+
+    .v4-fix-pkt .fix-green {
+      animation: v4FixToGreenIn 4.8s linear infinite;
+    }
+
+    @keyframes v4DashRight {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes v4DashLeft {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 24; }
+    }
+
+    @keyframes v4PktIntoQueue {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      10%  { transform: translate(10px, 0px); opacity: 1; }
+      78%  { transform: translate(94px, 0px); opacity: 1; }
+      92%  { transform: translate(104px, 0px); opacity: 0.65; }
+      100% { transform: translate(106px, 0px); opacity: 0; }
+    }
+
+    @keyframes v4QueueJitter {
+      0%, 100% { transform: translateX(0px) scaleX(1); }
+      50%      { transform: translateX(2.5px) scaleX(0.97); }
+    }
+
+    @keyframes v4PulseSoft {
+      0%, 100% { opacity: 0.78; }
+      50%      { opacity: 1; }
+    }
+
+    @keyframes v4GatePulse {
+      0%, 100% { stroke-opacity: 0.45; }
+      50%      { stroke-opacity: 0.95; }
+    }
+
+    @keyframes v4BeaconBlink {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+
+    @keyframes v4ClockSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes v4PktCrawl {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      10%  { transform: translate(4px, 0px); opacity: 0.9; }
+      88%  { transform: translate(42px, 0px); opacity: 0.9; }
+      100% { transform: translate(48px, 0px); opacity: 0; }
+    }
+
+    @keyframes v4ShiftNudge {
+      0%, 100% { transform: translateX(0px); }
+      50%      { transform: translateX(4px); }
+    }
+
+    @keyframes v4ScanSweep {
+      0%, 100% { transform: translateX(0px); opacity: 0.45; }
+      50%      { transform: translateX(102px); opacity: 0.95; }
+    }
+
+    @keyframes v4FlowAcross {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      7%   { transform: translate(22px, 0px); opacity: 1; }
+      92%  { transform: translate(336px, 0px); opacity: 1; }
+      100% { transform: translate(356px, 0px); opacity: 0; }
+    }
+
+    @keyframes v4FadeToVerified {
+      0%, 38%  { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes v4FadeFromPre {
+      0%, 38%  { opacity: 0; }
+      50%, 100% { opacity: 1; }
+    }
+
+    @keyframes v4FixLoop {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      12%  { transform: translate(-8px, 12px); opacity: 1; }
+      34%  { transform: translate(-64px, 23px); opacity: 1; }
+      58%  { transform: translate(-158px, 23px); opacity: 1; }
+      80%  { transform: translate(-220px, 12px); opacity: 1; }
+      92%  { transform: translate(-234px, -6px); opacity: 0.9; }
+      100% { transform: translate(-234px, -12px); opacity: 0; }
+    }
+
+    @keyframes v4FixToGreenOut {
+      0%, 52%  { opacity: 1; }
+      72%, 100% { opacity: 0; }
+    }
+
+    @keyframes v4FixToGreenIn {
+      0%, 52%  { opacity: 0; }
+      72%, 100% { opacity: 1; }
+    }
+
+    /* Slide 5: Red vs Blue Cyber Sparring Animations */
+    .v5-orbit-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5OrbitRotate 26s linear infinite;
+    }
+
+    .v5-flow-rose {
+      stroke-dasharray: 7 7;
+      animation: v4DashRight 1.5s linear infinite;
+    }
+
+    .v5-flow-rose-fast {
+      stroke-dasharray: 8 6;
+      animation: v4DashRight 1.05s linear infinite;
+    }
+
+    .v5-flow-handoff {
+      stroke-dasharray: 7 6;
+      animation: v4DashRight 1.4s linear infinite;
+    }
+
+    .v5-flow-patch {
+      stroke-dasharray: 7 6;
+      animation: v4DashLeft 1.4s linear infinite;
+    }
+
+    .v5-agent-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5RingPulse 2.4s ease-out infinite;
+    }
+    .v5-agent-pulse.d2 { animation-delay: -0.8s; }
+    .v5-agent-pulse.d3 { animation-delay: -1.6s; }
+
+    .v5-probe-top {
+      animation: v5ProbeTop 4.6s ease-in-out infinite;
+    }
+
+    .v5-probe-bot {
+      animation: v5ProbeBot 4.6s ease-in-out infinite;
+      animation-delay: -2.1s;
+    }
+
+    .v5-deflect-top {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5DeflectRipple 4.6s ease-out infinite;
+    }
+
+    .v5-deflect-bot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5DeflectRipple 4.6s ease-out infinite;
+      animation-delay: -2.1s;
+    }
+
+    .v5-probe-breach {
+      animation: v5ProbeBreach 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-seam-alert {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5SeamFlash 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-proven-badge {
+      animation: v5ProvenBadge 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-handoff-pkt {
+      animation: v5HandoffMove 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-blue-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5BlueRespond 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-patch-pkt {
+      animation: v5PatchMove 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-harden-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: v5HardenPulse 6.4s ease-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    .v5-hardened-badge {
+      animation: v5HardenedBadge 6.4s ease-in-out infinite;
+      animation-delay: -1.2s;
+    }
+
+    @keyframes v5OrbitRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes v5RingPulse {
+      0%   { transform: scale(0.8); opacity: 0.85; }
+      75%  { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    @keyframes v5ProbeTop {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      8%   { transform: translate(18px, 1px); opacity: 1; }
+      52%  { transform: translate(296px, 22px); opacity: 1; }
+      62%  { transform: translate(272px, 8px); opacity: 0.7; }
+      72%, 100% { transform: translate(252px, -4px); opacity: 0; }
+    }
+
+    @keyframes v5ProbeBot {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      8%   { transform: translate(18px, -1px); opacity: 1; }
+      52%  { transform: translate(296px, -22px); opacity: 1; }
+      62%  { transform: translate(272px, -8px); opacity: 0.7; }
+      72%, 100% { transform: translate(252px, 4px); opacity: 0; }
+    }
+
+    @keyframes v5DeflectRipple {
+      0%, 48%  { transform: scale(0.5); opacity: 0; }
+      54%      { transform: scale(1.0); opacity: 0.95; }
+      72%      { transform: scale(1.8); opacity: 0; }
+      100%     { transform: scale(1.8); opacity: 0; }
+    }
+
+    @keyframes v5ProbeBreach {
+      0%       { transform: translate(0px, 0px); opacity: 0; }
+      5%       { transform: translate(18px, 0px); opacity: 1; }
+      24%      { transform: translate(312px, 0px); opacity: 1; }
+      30%      { transform: translate(322px, 0px); opacity: 0.9; }
+      36%, 100% { transform: translate(326px, 0px); opacity: 0; }
+    }
+
+    @keyframes v5SeamFlash {
+      0%, 20%  { transform: scale(0.8); opacity: 0.35; fill: #fb7185; }
+      28%      { transform: scale(1.35); opacity: 1; fill: #fb7185; }
+      44%      { transform: scale(1.05); opacity: 0.85; fill: #fbbf24; }
+      82%      { transform: scale(0.95); opacity: 0.4; fill: #34d399; }
+      90%      { transform: scale(1.25); opacity: 1; fill: #34d399; }
+      100%     { transform: scale(0.8); opacity: 0.35; fill: #fb7185; }
+    }
+
+    @keyframes v5ProvenBadge {
+      0%, 20%   { opacity: 0.25; }
+      27%, 48%  { opacity: 1; }
+      58%, 100% { opacity: 0.25; }
+    }
+
+    @keyframes v5HandoffMove {
+      0%, 28%   { transform: translate(0px, 0px); opacity: 0; }
+      34%       { transform: translate(22px, -9px); opacity: 1; }
+      46%       { transform: translate(136px, -19px); opacity: 1; }
+      58%       { transform: translate(262px, -5px); opacity: 1; }
+      63%, 100% { transform: translate(272px, -4px); opacity: 0; }
+    }
+
+    @keyframes v5BlueRespond {
+      0%, 54%  { transform: scale(1); stroke-opacity: 0.5; }
+      64%      { transform: scale(1.16); stroke-opacity: 1; }
+      78%, 100% { transform: scale(1); stroke-opacity: 0.5; }
+    }
+
+    @keyframes v5PatchMove {
+      0%, 56%   { transform: translate(0px, 0px); opacity: 0; }
+      62%       { transform: translate(-22px, 9px); opacity: 1; }
+      74%       { transform: translate(-136px, 19px); opacity: 1; }
+      85%       { transform: translate(-262px, -4px); opacity: 1; }
+      90%, 100% { transform: translate(-272px, -4px); opacity: 0; }
+    }
+
+    @keyframes v5HardenPulse {
+      0%, 80%  { transform: scale(0.88); opacity: 0; }
+      87%      { transform: scale(1.04); opacity: 0.95; }
+      98%      { transform: scale(1.18); opacity: 0; }
+      100%     { transform: scale(1.18); opacity: 0; }
+    }
+
+    @keyframes v5HardenedBadge {
+      0%, 80%   { opacity: 0.28; }
+      86%, 97%  { opacity: 1; }
+      100%      { opacity: 0.28; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .viz-velocity *,
+      .viz-redblue * {
+        animation: none !important;
+      }
+      .v4-pkt-fast { transform: translate(62px, 0px); opacity: 1; }
+      .v4-pkt-fast.d2 { transform: translate(26px, 0px); opacity: 1; }
+      .v4-pkt-fast.d3 { transform: translate(96px, 0px); opacity: 1; }
+      .v4-pkt-crawl { transform: translate(22px, 0px); opacity: 1; }
+      .v4-scan-beam { transform: translateX(52px); opacity: 0.7; }
+      .v4-pkt-flow { transform: translate(46px, 0px); opacity: 1; }
+      .v4-pkt-flow.d2 { transform: translate(236px, 0px); opacity: 1; }
+      .v4-pkt-flow.d2 .pkt-pre { opacity: 0; }
+      .v4-pkt-flow.d2 .pkt-post { opacity: 1; }
+      .v4-pkt-flow.d3 { transform: translate(310px, 0px); opacity: 1; }
+      .v4-pkt-flow.d3 .pkt-pre { opacity: 0; }
+      .v4-pkt-flow.d3 .pkt-post { opacity: 1; }
+      .v4-fix-pkt { transform: translate(-112px, 23px); opacity: 1; }
+      .v5-probe-top { transform: translate(160px, 12px); opacity: 1; }
+      .v5-probe-breach { transform: translate(195px, 0px); opacity: 1; }
+      .v5-probe-bot { transform: translate(140px, -11px); opacity: 1; }
+      .v5-proven-badge, .v5-hardened-badge { opacity: 1; }
+      .v5-handoff-pkt { transform: translate(148px, -21px); opacity: 1; }
+      .v5-patch-pkt { transform: translate(-148px, 20px); opacity: 1; }
+    }
+
     /* Print Styles */
     @media print {
       @page {
@@ -1773,6 +2231,10 @@
         break-after: page;
         height: 7.2in;
         padding: 24px 32px;
+      }
+      .viz-velocity *,
+      .viz-redblue * {
+        animation: none !important;
       }
     }
   </style>
@@ -1920,16 +2382,242 @@
     </section>
 
     <!-- SLIDE 4: THE VELOCITY PARADOX -->
-    <section class="slide"
+    <section class="slide slide-tight"
       data-title="The Velocity Paradox: Fast Code Needs Fast Security"
       data-time="2:00 – 2:45 (0:45)"
-      data-notes="At the exact same time, our own teams are shipping faster than ever with AI coding agents. That creates a Velocity Paradox: if code is written in hours, but security review takes weeks, teams either stall waiting for a sign-off or ship unverified risk. Flip the model: put an automated red-team swarm inside the delivery pipeline. Now security isn't a brake — it's what lets teams move fast and actually trust applications built and deployed by agents.">
+      data-notes="At the exact same time, our own teams are shipping faster than ever with AI coding agents. Look at the top visual: on the left, code flows out in hours and piles straight up against a manual pentest wall that takes weeks — teams either stall waiting for sign-off or ship unverified risk. Now look at the right: put an automated red-team swarm inside the delivery pipeline, and verified releases flow straight through in minutes while any proven flaw loops back as a ranked fix PR. Security isn't a brake — it's what lets teams move fast and actually trust applications built and deployed by agents.">
       <div class="slide-top">
         <span class="eyebrow">01 · The Opportunity</span>
       </div>
       <h2>Security Isn't a Brake — It's What <span class="accent-emerald">Unlocks Velocity</span></h2>
-      <p class="subtitle">AI coding agents accelerate delivery. Automated security ensures teams can trust what those agents build.</p>
+      <p class="subtitle" style="margin-bottom: 12px;">AI coding agents accelerate delivery. Automated security ensures teams can trust what those agents build.</p>
       <div class="body">
+        <div class="diagram-wrap viz-wrap">
+          <svg class="diagram-svg viz-velocity" viewBox="0 0 1320 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated comparison showing the Velocity Paradox: on the left, fast AI-written releases pile up in front of a 2 to 4 week manual pentest gate; on the right, AbLab's autonomous red-team gate verifies releases in minutes with an automated catch-and-fix PR feedback loop and zero backlog">
+            <defs>
+              <linearGradient id="v4CardDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132234" />
+                <stop offset="100%" stop-color="#0b1420" />
+              </linearGradient>
+              <linearGradient id="v4RosePanel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#271422" />
+                <stop offset="100%" stop-color="#140c15" />
+              </linearGradient>
+              <linearGradient id="v4EmeraldPanel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f2826" />
+                <stop offset="100%" stop-color="#0a171c" />
+              </linearGradient>
+              <linearGradient id="v4ScanGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0" />
+                <stop offset="50%" stop-color="#34d399" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+              </linearGradient>
+              <marker id="v4ArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
+              </marker>
+              <marker id="v4ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fb7185" />
+              </marker>
+              <marker id="v4ArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399" />
+              </marker>
+              <marker id="v4ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24" />
+              </marker>
+            </defs>
+
+            <!-- LEFT PANEL: TODAY · MANUAL SECURITY GATE -->
+            <g>
+              <rect x="12" y="8" width="602" height="234" rx="13" fill="url(#v4CardDark)" stroke="rgba(244,63,94,0.48)" stroke-width="1.4" />
+              <rect x="12" y="8" width="602" height="4" rx="2" fill="#fb7185" />
+
+              <text x="28" y="30" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">TODAY · MANUAL SECURITY GATE</text>
+              <rect x="444" y="15" width="154" height="21" rx="10.5" fill="rgba(244,63,94,0.16)" stroke="rgba(244,63,94,0.48)" stroke-width="1" />
+              <text x="521" y="29" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">HOURS IN · WEEKS OUT</text>
+
+              <!-- AI Coding Agents box -->
+              <rect x="28" y="78" width="114" height="90" rx="10" fill="rgba(16,27,41,0.95)" stroke="rgba(56,189,248,0.48)" stroke-width="1.2" />
+              <text x="85" y="103" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="14" font-weight="700">&lt;/&gt;</text>
+              <text x="85" y="124" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">AI Coding</text>
+              <text x="85" y="139" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Agents</text>
+              <rect x="45" y="147" width="80" height="15" rx="7.5" fill="rgba(56,189,248,0.16)" />
+              <text x="85" y="158" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8" font-weight="700">PRs / HOURS</text>
+
+              <!-- Fast code track into backlog -->
+              <line x1="142" y1="123" x2="276" y2="123" stroke="rgba(56,189,248,0.22)" stroke-width="4" stroke-linecap="round" />
+              <line class="v4-dash-fast" x1="142" y1="123" x2="274" y2="123" stroke="#38bdf8" stroke-width="2" marker-end="url(#v4ArrowCyan)" />
+              <text x="208" y="99" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">FAST RELEASES →</text>
+
+              <!-- Animated fast PR capsules streaming into queue -->
+              <g class="v4-pkt-fast">
+                <rect x="148" y="114" width="24" height="18" rx="5" fill="#0d2538" stroke="#38bdf8" stroke-width="1.4" />
+                <text x="160" y="126.5" text-anchor="middle" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="8.5" font-weight="700">PR</text>
+              </g>
+              <g class="v4-pkt-fast d2">
+                <rect x="148" y="114" width="24" height="18" rx="5" fill="#0d2538" stroke="#22d3ee" stroke-width="1.4" />
+                <text x="160" y="126.5" text-anchor="middle" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="8.5" font-weight="700">PR</text>
+              </g>
+              <g class="v4-pkt-fast d3">
+                <rect x="148" y="114" width="24" height="18" rx="5" fill="#1f1c12" stroke="#fbbf24" stroke-width="1.4" />
+                <text x="160" y="126.5" text-anchor="middle" fill="#fef3c7" font-family="'Cascadia Code','Consolas',monospace" font-size="8.5" font-weight="700">PR</text>
+              </g>
+
+              <!-- Congested Backlog Stack piling against the Manual Gate -->
+              <g class="v4-queue-badge">
+                <rect x="275" y="67" width="66" height="17" rx="8.5" fill="rgba(245,158,11,0.18)" stroke="rgba(245,158,11,0.5)" stroke-width="1" />
+                <text x="308" y="78.5" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="8.2" font-weight="700">BACKLOG</text>
+              </g>
+              <g class="v4-queue-stack">
+                <rect x="280" y="96" width="24" height="16" rx="4" fill="rgba(245,158,11,0.22)" stroke="#fbbf24" stroke-width="1.2" />
+                <text x="292" y="107" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="7.8" font-weight="700">PR</text>
+                <rect x="308" y="92" width="24" height="16" rx="4" fill="rgba(244,63,94,0.22)" stroke="#fb7185" stroke-width="1.2" />
+                <text x="320" y="103" text-anchor="middle" fill="#fecdd3" font-family="'Cascadia Code','Consolas',monospace" font-size="7.8" font-weight="700">PR</text>
+                <rect x="283" y="116" width="24" height="16" rx="4" fill="rgba(244,63,94,0.25)" stroke="#fb7185" stroke-width="1.3" />
+                <text x="295" y="127" text-anchor="middle" fill="#fecdd3" font-family="'Cascadia Code','Consolas',monospace" font-size="7.8" font-weight="700">PR</text>
+                <rect x="310" y="115" width="24" height="16" rx="4" fill="rgba(244,63,94,0.34)" stroke="#fb7185" stroke-width="1.4" />
+                <text x="322" y="126" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="7.8" font-weight="700">PR</text>
+                <rect x="286" y="137" width="24" height="16" rx="4" fill="rgba(245,158,11,0.2)" stroke="#fbbf24" stroke-width="1.2" />
+                <text x="298" y="148" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="7.8" font-weight="700">PR</text>
+                <rect x="311" y="139" width="24" height="16" rx="4" fill="rgba(244,63,94,0.28)" stroke="#fb7185" stroke-width="1.3" />
+                <text x="323" y="150" text-anchor="middle" fill="#fecdd3" font-family="'Cascadia Code','Consolas',monospace" font-size="7.8" font-weight="700">PR</text>
+              </g>
+
+              <!-- Manual Review Bottleneck Wall -->
+              <rect class="v4-gate-alert" x="342" y="62" width="124" height="122" rx="11" fill="url(#v4RosePanel)" stroke="#fb7185" stroke-width="1.8" />
+              <rect x="342" y="62" width="5" height="122" rx="2.5" fill="#fb7185" />
+              <!-- Slow ticking clock icon -->
+              <circle cx="406" cy="89" r="13" fill="rgba(6,11,17,0.75)" stroke="#fb7185" stroke-width="1.5" />
+              <line x1="406" y1="89" x2="412" y2="89" stroke="#fda4af" stroke-width="1.5" stroke-linecap="round" />
+              <line class="v4-clock-hand" x1="406" y1="89" x2="406" y2="80" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" />
+              <circle cx="406" cy="89" r="1.8" fill="#ffffff" />
+              <text x="406" y="121" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">Manual Review</text>
+              <text x="406" y="137" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Pentest &amp; Triage</text>
+              <rect x="357" y="150" width="98" height="21" rx="10.5" fill="rgba(244,63,94,0.22)" stroke="rgba(244,63,94,0.55)" stroke-width="1" />
+              <circle class="v4-beacon" cx="370" cy="160.5" r="3.5" fill="#fb7185" />
+              <text x="411" y="164" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">2–4 WEEKS</text>
+
+              <!-- Choked slow output track -->
+              <line x1="466" y1="123" x2="526" y2="123" stroke="rgba(244,63,94,0.2)" stroke-width="3" stroke-linecap="round" />
+              <line class="v4-dash-slow" x1="466" y1="123" x2="524" y2="123" stroke="#fb7185" stroke-width="1.6" marker-end="url(#v4ArrowRose)" />
+              <circle class="v4-pkt-crawl" cx="472" cy="123" r="5" fill="#fbbf24" stroke="#ffffff" stroke-width="1" />
+
+              <!-- Citizens (Delayed) -->
+              <rect x="528" y="84" width="72" height="78" rx="10" fill="rgba(16,27,41,0.9)" stroke="rgba(244,63,94,0.38)" stroke-width="1.2" />
+              <text x="564" y="117" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">Citizens</text>
+              <text x="564" y="136" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">DELAYED</text>
+
+              <!-- Left footer strip -->
+              <rect x="28" y="200" width="570" height="28" rx="7" fill="rgba(244,63,94,0.11)" stroke="rgba(244,63,94,0.35)" stroke-width="1" />
+              <text x="40" y="218" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">✕ STALLED:</text>
+              <text x="114" y="218" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Releases stack up waiting for manual sign-off — or ship unverified risk.</text>
+            </g>
+
+            <!-- CENTER TRANSITION BADGE -->
+            <g>
+              <rect x="622" y="92" width="76" height="64" rx="11" fill="rgba(16,185,129,0.12)" stroke="rgba(52,211,153,0.52)" stroke-width="1.3" />
+              <text x="660" y="114" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em">SHIFT</text>
+              <text x="660" y="128" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em">LEFT</text>
+              <g class="v4-shift-arrow">
+                <path d="M 644 142 L 672 142 M 666 137 L 673 142 L 666 147" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- RIGHT PANEL: WITH ABLAB · AUTONOMOUS RED-TEAM GATE -->
+            <g>
+              <rect x="706" y="8" width="602" height="234" rx="13" fill="url(#v4CardDark)" stroke="rgba(16,185,129,0.5)" stroke-width="1.4" />
+              <rect x="706" y="8" width="602" height="4" rx="2" fill="#34d399" />
+
+              <text x="722" y="30" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">WITH ABLAB · AUTONOMOUS RED-TEAM GATE</text>
+              <rect x="1136" y="15" width="156" height="21" rx="10.5" fill="rgba(16,185,129,0.16)" stroke="rgba(52,211,153,0.5)" stroke-width="1" />
+              <circle class="v4-live-dot" cx="1149" cy="25.5" r="3.5" fill="#34d399" />
+              <text x="1220" y="29" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">0 BACKLOG · MINUTES</text>
+
+              <!-- AI Coding Agents box -->
+              <rect x="722" y="68" width="114" height="82" rx="10" fill="rgba(16,27,41,0.95)" stroke="rgba(56,189,248,0.48)" stroke-width="1.2" />
+              <text x="779" y="92" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="14" font-weight="700">&lt;/&gt;</text>
+              <text x="779" y="112" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">AI Coding</text>
+              <text x="779" y="127" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Agents</text>
+              <text x="779" y="142" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="8.6" font-weight="700">EVERY PR</text>
+
+              <!-- Main high-speed continuous track -->
+              <line x1="836" y1="109" x2="948" y2="109" stroke="rgba(56,189,248,0.22)" stroke-width="4" stroke-linecap="round" />
+              <line class="v4-dash-fast" x1="836" y1="109" x2="945" y2="109" stroke="#38bdf8" stroke-width="2" marker-end="url(#v4ArrowCyan)" />
+              <text x="892" y="88" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9" font-weight="700">PREVIEW APP</text>
+
+              <line x1="1080" y1="109" x2="1210" y2="109" stroke="rgba(16,185,129,0.22)" stroke-width="4" stroke-linecap="round" />
+              <line class="v4-dash-fast-emerald" x1="1080" y1="109" x2="1207" y2="109" stroke="#34d399" stroke-width="2" marker-end="url(#v4ArrowEmerald)" />
+              <text x="1145" y="88" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">VERIFIED ✓</text>
+
+              <!-- Continuous flow packets (rendered behind the scanner gate so PR enters left & emerges right as ✓) -->
+              <g class="v4-pkt-flow">
+                <g class="pkt-pre">
+                  <rect x="842" y="100" width="26" height="18" rx="5" fill="#0d2538" stroke="#38bdf8" stroke-width="1.4" />
+                  <text x="855" y="112.5" text-anchor="middle" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="8.5" font-weight="700">PR</text>
+                </g>
+                <g class="pkt-post">
+                  <rect x="842" y="100" width="26" height="18" rx="5" fill="#0d2e27" stroke="#34d399" stroke-width="1.5" />
+                  <text x="855" y="112.5" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">✓</text>
+                </g>
+              </g>
+              <g class="v4-pkt-flow d2">
+                <g class="pkt-pre">
+                  <rect x="842" y="100" width="26" height="18" rx="5" fill="#0d2538" stroke="#38bdf8" stroke-width="1.4" />
+                  <text x="855" y="112.5" text-anchor="middle" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="8.5" font-weight="700">PR</text>
+                </g>
+                <g class="pkt-post">
+                  <rect x="842" y="100" width="26" height="18" rx="5" fill="#0d2e27" stroke="#34d399" stroke-width="1.5" />
+                  <text x="855" y="112.5" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">✓</text>
+                </g>
+              </g>
+              <g class="v4-pkt-flow d3">
+                <g class="pkt-pre">
+                  <rect x="842" y="100" width="26" height="18" rx="5" fill="#0d2538" stroke="#38bdf8" stroke-width="1.4" />
+                  <text x="855" y="112.5" text-anchor="middle" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="8.5" font-weight="700">PR</text>
+                </g>
+                <g class="pkt-post">
+                  <rect x="842" y="100" width="26" height="18" rx="5" fill="#0d2e27" stroke="#34d399" stroke-width="1.5" />
+                  <text x="855" y="112.5" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">✓</text>
+                </g>
+              </g>
+
+              <!-- Autonomous Red-Team Swarm Scanner Gate -->
+              <rect x="948" y="54" width="132" height="106" rx="11" fill="url(#v4EmeraldPanel)" stroke="rgba(52,211,153,0.68)" stroke-width="1.6" />
+              <!-- Entry/exit gate ports -->
+              <rect x="945" y="101" width="6" height="16" rx="2" fill="#38bdf8" />
+              <rect x="1077" y="101" width="6" height="16" rx="2" fill="#34d399" />
+              <!-- Laser scanner sweep inside gate -->
+              <rect class="v4-scan-beam" x="954" y="57" width="18" height="100" rx="4" fill="url(#v4ScanGrad)" />
+              <text x="1014" y="79" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700" letter-spacing="0.06em">CI/CD SWARM</text>
+              <text x="1014" y="99" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">Auto Red-Team</text>
+              <text x="1014" y="115" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.2">Live Exploit Replay</text>
+              <rect x="968" y="128" width="92" height="20" rx="10" fill="rgba(16,185,129,0.22)" stroke="rgba(52,211,153,0.6)" stroke-width="1" />
+              <text x="1014" y="141.5" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">MINUTES ✓</text>
+
+              <!-- Catch -> Ranked Auto-Fix PR return loop -->
+              <path d="M 1014 160 C 1014 185, 960 185, 896 185 C 832 185, 779 185, 779 154" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="3" />
+              <path class="v4-dash-return" d="M 1014 160 C 1014 185, 960 185, 896 185 C 832 185, 779 185, 779 154" fill="none" stroke="#fbbf24" stroke-width="1.7" marker-end="url(#v4ArrowAmber)" />
+              <rect x="822" y="175" width="148" height="18" rx="9" fill="#0b1521" stroke="rgba(251,191,36,0.45)" stroke-width="1" />
+              <text x="896" y="187.5" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="8.4" font-weight="700">FLAW CAUGHT → FIX PR ↺</text>
+
+              <!-- Animated Fix Loop Dot (rose flaw -> emerald patched) -->
+              <g class="v4-fix-pkt">
+                <circle class="fix-rose" cx="1014" cy="162" r="5.5" fill="#fb7185" stroke="#ffffff" stroke-width="1.2" />
+                <circle class="fix-green" cx="1014" cy="162" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="1.2" />
+              </g>
+
+              <!-- Citizens (Ship Daily) -->
+              <rect x="1212" y="68" width="80" height="82" rx="10" fill="rgba(16,185,129,0.12)" stroke="rgba(52,211,153,0.58)" stroke-width="1.3" />
+              <text x="1252" y="96" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="14" font-weight="700">✓</text>
+              <text x="1252" y="116" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">Citizens</text>
+              <text x="1252" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8" font-weight="700">TRUSTED</text>
+
+              <!-- Right footer strip -->
+              <rect x="722" y="200" width="570" height="28" rx="7" fill="rgba(16,185,129,0.11)" stroke="rgba(52,211,153,0.4)" stroke-width="1" />
+              <text x="734" y="218" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">✓ UNLOCKED:</text>
+              <text x="815" y="218" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Every preview is attack-tested automatically — proven fixes land in PRs at AI speed.</text>
+            </g>
+          </svg>
+        </div>
         <div class="grid-2">
           <div class="card rose">
             <h3>Traditional Bottleneck</h3>
@@ -1955,16 +2643,220 @@
     </section>
 
     <!-- SLIDE 5: PLAIN ENGLISH - RED VS BLUE -->
-    <section class="slide"
+    <section class="slide slide-tight"
       data-title="Plain-English Primer: Red Team vs. Blue Team"
       data-time="2:45 – 3:15 (0:30)"
-      data-notes="Before we look at the tech, let's make sure the security terms are crystal clear for everyone in the room. In cybersecurity, the Red Team plays the role of the attackers — ethically trying to break in before launch to prove which weaknesses are real. The Blue Team is the defenders who build, monitor, and patch the system. AbLab automates the Red Team so every new release gets attack-tested before citizens ever use it.">
+      data-notes="Before we look at the tech, let's make sure the security terms are crystal clear for everyone in the room. Watch the sparring loop at the top: on the left, the Red Team plays the role of the attackers — ethically probing the pre-launch citizen app to separate real, exploitable gaps from defenses that already hold. When a real weakness is proven, that evidence flows straight across to the Blue Team on the right — the defenders and developers — who patch the flaw and lock in permanent guardrails before citizens ever use the service. AbLab automates that Red Team side.">
       <div class="slide-top">
         <span class="eyebrow cyan">02 · Plain-English Primer</span>
       </div>
       <h2>Red Team vs. Blue Team — <span class="accent-cyan">In Plain English</span></h2>
-      <p class="subtitle">To protect a public service, you need simulated attackers testing your defenses before real adversaries do.</p>
+      <p class="subtitle" style="margin-bottom: 12px;">To protect a public service, you need simulated attackers testing your defenses before real adversaries do.</p>
       <div class="body">
+        <div class="diagram-wrap viz-wrap">
+          <svg class="diagram-svg viz-redblue" viewBox="0 0 1320 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated cyber sparring diagram explaining Red Team versus Blue Team: on the left, three AI Red Team agents probe a pre-launch Citizen App protected by a cyan defense shield; deflected probes are blocked while a proven weakness sends verified exploit proof to the Blue Team on the right, who send back a patch and permanent guardrail to harden the app before launch">
+            <defs>
+              <linearGradient id="v5ArenaBg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1d111c" />
+                <stop offset="48%" stop-color="#0d1724" />
+                <stop offset="100%" stop-color="#0d1f2f" />
+              </linearGradient>
+              <linearGradient id="v5RoseNode" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2b1424" />
+                <stop offset="100%" stop-color="#150d17" />
+              </linearGradient>
+              <linearGradient id="v5BlueNode" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10273c" />
+                <stop offset="100%" stop-color="#0a1624" />
+              </linearGradient>
+              <linearGradient id="v5AppCore" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#15283d" />
+                <stop offset="100%" stop-color="#0b1522" />
+              </linearGradient>
+              <marker id="v5ArrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fb7185" />
+              </marker>
+              <marker id="v5ArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24" />
+              </marker>
+              <marker id="v5ArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399" />
+              </marker>
+            </defs>
+
+            <!-- Outer Arena Frame -->
+            <rect x="12" y="8" width="1296" height="234" rx="13" fill="url(#v5ArenaBg)" stroke="rgba(148,163,184,0.28)" stroke-width="1.3" />
+            <rect x="12" y="8" width="432" height="4" rx="2" fill="#fb7185" />
+            <rect x="444" y="8" width="432" height="4" rx="2" fill="#64748b" />
+            <rect x="876" y="8" width="432" height="4" rx="2" fill="#38bdf8" />
+
+            <!-- Top Arena Headers -->
+            <text x="28" y="30" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">RED TEAM · AI ATTACK SWARM</text>
+            <rect x="540" y="15" width="240" height="21" rx="10.5" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.38)" stroke-width="1" />
+            <text x="660" y="29" text-anchor="middle" fill="#bae6fd" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700" letter-spacing="0.06em">PRE-LAUNCH SPARRING ARENA</text>
+            <text x="1292" y="30" text-anchor="end" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">BLUE TEAM · DEFENDERS &amp; DEVS</text>
+
+            <!-- LEFT ZONE: 3 RED TEAM AGENTS -->
+            <g>
+              <!-- Agent 1: Recon -->
+              <rect x="28" y="48" width="224" height="48" rx="10" fill="url(#v5RoseNode)" stroke="rgba(244,63,94,0.48)" stroke-width="1.2" />
+              <circle class="v5-agent-pulse" cx="52" cy="72" r="9" fill="none" stroke="#fb7185" stroke-width="1.5" />
+              <circle cx="52" cy="72" r="5" fill="#fb7185" />
+              <text x="72" y="69" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">Recon Agent</text>
+              <text x="72" y="85" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Maps routes &amp; entry points</text>
+
+              <!-- Agent 2: Exploit -->
+              <rect x="28" y="106" width="224" height="48" rx="10" fill="url(#v5RoseNode)" stroke="#fb7185" stroke-width="1.5" />
+              <circle class="v5-agent-pulse d2" cx="52" cy="130" r="9" fill="none" stroke="#fb7185" stroke-width="1.5" />
+              <circle cx="52" cy="130" r="5.5" fill="#fb7185" />
+              <text x="72" y="127" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">Exploit Agent</text>
+              <text x="72" y="143" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Probes auth, IDOR &amp; SQLi live</text>
+
+              <!-- Agent 3: Replay -->
+              <rect x="28" y="164" width="224" height="48" rx="10" fill="url(#v5RoseNode)" stroke="rgba(244,63,94,0.48)" stroke-width="1.2" />
+              <circle class="v5-agent-pulse d3" cx="52" cy="188" r="9" fill="none" stroke="#fb7185" stroke-width="1.5" />
+              <circle cx="52" cy="188" r="5" fill="#fb7185" />
+              <text x="72" y="185" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700">Replay Agent</text>
+              <text x="72" y="201" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Proves real exploitability</text>
+            </g>
+
+            <!-- ATTACK LANES (RED SWARM -> PRE-LAUNCH APP) -->
+            <g>
+              <!-- Top attack vector (deflected) -->
+              <path d="M 252 72 Q 414 72 572 94" fill="none" stroke="rgba(244,63,94,0.22)" stroke-width="2.5" />
+              <path class="v5-flow-rose" d="M 252 72 Q 414 72 572 94" fill="none" stroke="#fb7185" stroke-width="1.6" marker-end="url(#v5ArrowRose)" />
+              <text x="518" y="75" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="8.6" font-weight="700">BLOCKED</text>
+
+              <!-- Middle attack vector (finds seam -> proves exploit) -->
+              <path d="M 252 130 L 574 130" fill="none" stroke="rgba(244,63,94,0.26)" stroke-width="3" />
+              <path class="v5-flow-rose-fast" d="M 252 130 L 570 130" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#v5ArrowRose)" />
+
+              <!-- Bottom attack vector (deflected) -->
+              <path d="M 252 188 Q 414 188 572 166" fill="none" stroke="rgba(244,63,94,0.22)" stroke-width="2.5" />
+              <path class="v5-flow-rose" d="M 252 188 Q 414 188 572 166" fill="none" stroke="#fb7185" stroke-width="1.6" marker-end="url(#v5ArrowRose)" />
+              <text x="518" y="194" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="8.6" font-weight="700">BLOCKED</text>
+
+              <!-- Animated Red Probes -->
+              <circle class="v5-probe-top" cx="258" cy="72" r="5" fill="#fb7185" stroke="#ffffff" stroke-width="1.2" />
+              <g class="v5-probe-breach">
+                <circle cx="258" cy="130" r="6" fill="#fb7185" stroke="#ffffff" stroke-width="1.4" />
+              </g>
+              <circle class="v5-probe-bot" cx="258" cy="188" r="5" fill="#fb7185" stroke="#ffffff" stroke-width="1.2" />
+
+              <!-- Floating Exploit Proven Badge -->
+              <g class="v5-proven-badge">
+                <rect x="358" y="99" width="122" height="21" rx="10.5" fill="rgba(244,63,94,0.22)" stroke="#fb7185" stroke-width="1.1" />
+                <text x="419" y="113" text-anchor="middle" fill="#fecdd3" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">EXPLOIT PROVEN!</text>
+              </g>
+            </g>
+
+            <!-- CENTER ZONE: PRE-LAUNCH CITIZEN APP + BLUE DEFENSE SHIELD -->
+            <g>
+              <!-- Outer slowly rotating HUD perimeter -->
+              <circle class="v5-orbit-spin" cx="660" cy="130" r="85" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.4" stroke-dasharray="6 8" />
+
+              <!-- Expanding Hardening Shield Ring (lights up when Blue Team patch arrives) -->
+              <circle class="v5-harden-ring" cx="660" cy="130" r="78" fill="none" stroke="#34d399" stroke-width="3" />
+
+              <!-- Left Defense Shield Arc (upper + lower, leaving small testable seam at y=130) -->
+              <path d="M 596 72 A 84 84 0 0 0 578 119" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M 578 141 A 84 84 0 0 0 596 188" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" />
+              <!-- Right Defense Shield Arc (solid) -->
+              <path d="M 724 72 A 84 84 0 0 1 724 188" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" />
+
+              <!-- Shield deflection ripples -->
+              <circle class="v5-deflect-top" cx="578" cy="94" r="9" fill="none" stroke="#38bdf8" stroke-width="2" />
+              <circle class="v5-deflect-bot" cx="578" cy="166" r="9" fill="none" stroke="#38bdf8" stroke-width="2" />
+
+              <!-- Seam alert node (flashes rose on breach -> emerald when sealed) -->
+              <circle class="v5-seam-alert" cx="577" cy="130" r="6" fill="#fb7185" stroke="#ffffff" stroke-width="1.2" />
+
+              <!-- Center App Core Card -->
+              <rect x="596" y="84" width="128" height="92" rx="12" fill="url(#v5AppCore)" stroke="rgba(56,189,248,0.58)" stroke-width="1.4" />
+              <!-- Window chrome dots -->
+              <circle cx="610" cy="96" r="2.6" fill="#fb7185" />
+              <circle cx="619" cy="96" r="2.6" fill="#fbbf24" />
+              <circle cx="628" cy="96" r="2.6" fill="#34d399" />
+              <line x1="596" y1="105" x2="724" y2="105" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+              <text x="660" y="124" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Citizen App</text>
+              <text x="660" y="140" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">PREVIEW BUILD</text>
+              <!-- Layer micro-pills -->
+              <rect x="606" y="149" width="32" height="17" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)" stroke-width="0.9" />
+              <text x="622" y="160.5" text-anchor="middle" fill="#bae6fd" font-family="'Cascadia Code','Consolas',monospace" font-size="8.4" font-weight="700">WEB</text>
+              <rect x="644" y="149" width="32" height="17" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)" stroke-width="0.9" />
+              <text x="660" y="160.5" text-anchor="middle" fill="#bae6fd" font-family="'Cascadia Code','Consolas',monospace" font-size="8.4" font-weight="700">API</text>
+              <rect x="682" y="149" width="32" height="17" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)" stroke-width="0.9" />
+              <text x="698" y="160.5" text-anchor="middle" fill="#bae6fd" font-family="'Cascadia Code','Consolas',monospace" font-size="8.4" font-weight="700">DB</text>
+
+              <!-- Hardened badge under app -->
+              <g class="v5-hardened-badge">
+                <rect x="597" y="191" width="126" height="20" rx="10" fill="rgba(16,185,129,0.2)" stroke="#34d399" stroke-width="1.1" />
+                <text x="660" y="204.5" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8" font-weight="700">HARDENED ✓</text>
+              </g>
+            </g>
+
+            <!-- HANDOFF & HARDENING LANES (CENTER APP <-> BLUE TEAM) -->
+            <g>
+              <!-- Upper lane: Verified Exploit Proof -> Blue Team -->
+              <path d="M 744 96 Q 895 70 1044 92" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="2.6" />
+              <path class="v5-flow-handoff" d="M 744 96 Q 895 70 1042 92" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#v5ArrowAmber)" />
+              <rect x="802" y="51" width="186" height="20" rx="10" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.42)" stroke-width="1" />
+              <text x="895" y="64.5" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8" font-weight="700">1. VERIFIED EXPLOIT PROOF →</text>
+
+              <!-- Animated Handoff Packet -->
+              <g class="v5-handoff-pkt">
+                <rect x="750" y="88" width="28" height="16" rx="5" fill="#2b1e0a" stroke="#fbbf24" stroke-width="1.4" />
+                <text x="764" y="99" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="8" font-weight="700">PoC</text>
+              </g>
+
+              <!-- Lower lane: Patch & Guardrail <- Blue Team -->
+              <path d="M 1044 168 Q 895 194 744 164" fill="none" stroke="rgba(52,211,153,0.22)" stroke-width="2.6" />
+              <path class="v5-flow-patch" d="M 1044 168 Q 895 194 747 164" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#v5ArrowEmerald)" />
+              <rect x="794" y="191" width="202" height="20" rx="10" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.45)" stroke-width="1" />
+              <text x="895" y="204.5" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8" font-weight="700">← 2. PATCH &amp; GUARDRAIL</text>
+
+              <!-- Animated Patch Packet -->
+              <g class="v5-patch-pkt">
+                <rect x="1012" y="160" width="30" height="16" rx="5" fill="#0c2c26" stroke="#34d399" stroke-width="1.4" />
+                <text x="1027" y="171" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="8" font-weight="700">FIX</text>
+              </g>
+            </g>
+
+            <!-- RIGHT ZONE: BLUE TEAM DEFENDER CONSOLE -->
+            <g>
+              <rect x="1048" y="48" width="244" height="164" rx="12" fill="url(#v5BlueNode)" stroke="rgba(56,189,248,0.58)" stroke-width="1.5" />
+              <!-- Pulsing Cyan Shield Emblem -->
+              <g class="v5-blue-pulse">
+                <path d="M 1170 60 L 1188 67 L 1188 80 C 1188 91 1180 98 1170 102 C 1160 98 1152 91 1152 80 L 1152 67 Z" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M 1163 80 L 1168 85 L 1178 74" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="1170" y="121" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Blue Team &amp; Devs</text>
+
+              <!-- 3 Defender Capability Pills -->
+              <rect x="1066" y="131" width="208" height="21" rx="6" fill="rgba(16,185,129,0.13)" stroke="rgba(52,211,153,0.38)" stroke-width="1" />
+              <circle cx="1079" cy="141.5" r="3" fill="#34d399" />
+              <text x="1090" y="145" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="600">Patch proven vulnerabilities</text>
+
+              <rect x="1066" y="157" width="208" height="21" rx="6" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.36)" stroke-width="1" />
+              <circle cx="1079" cy="167.5" r="3" fill="#38bdf8" />
+              <text x="1090" y="171" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="600">Monitor &amp; block live threats</text>
+
+              <rect x="1066" y="183" width="208" height="21" rx="6" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.36)" stroke-width="1" />
+              <circle cx="1079" cy="193.5" r="3" fill="#22d3ee" />
+              <text x="1090" y="197" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5" font-weight="600">Lock in permanent guardrails</text>
+            </g>
+
+            <!-- Bottom HUD Key -->
+            <g font-family="'Cascadia Code','Consolas',monospace" font-size="9.2">
+              <circle cx="332" cy="229" r="3.5" fill="#fb7185" />
+              <text x="342" y="232.5" fill="#cbd5e1">Red swarm probes live preview</text>
+              <circle cx="566" cy="229" r="3.5" fill="#fbbf24" />
+              <text x="576" y="232.5" fill="#cbd5e1">Proves real flaws before launch</text>
+              <circle cx="812" cy="229" r="3.5" fill="#34d399" />
+              <text x="822" y="232.5" fill="#cbd5e1">Blue team seals gaps permanently</text>
+            </g>
+          </svg>
+        </div>
         <div class="grid-2">
           <div class="card rose">
             <h3>Red Team · The Attackers</h3>
