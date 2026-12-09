@@ -932,6 +932,362 @@
       margin-top: 3px;
     }
 
+    /* Inline Concept / Velocity Diagram Wrapper (Slides 7 & 13) */
+    .diagram-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(10, 18, 29, 0.92), rgba(6, 11, 17, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 430px;
+      display: block;
+    }
+
+    .slide-header-brand .subtitle {
+      max-width: none;
+    }
+
+    .media-caption .source-link {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Compact visual+cards slide density */
+    .slide-tight .body {
+      gap: 12px;
+    }
+
+    .slide-tight .card {
+      padding: 14px 18px;
+      gap: 7px;
+    }
+
+    .slide-tight .card h3 {
+      font-size: 1.12rem;
+    }
+
+    .slide-tight ul.clean {
+      gap: 6px;
+    }
+
+    .slide-tight ul.clean li {
+      font-size: 0.95rem;
+      line-height: 1.38;
+    }
+
+    .slide-tight .callout {
+      padding: 10px 16px;
+      font-size: 0.96rem;
+      line-height: 1.38;
+    }
+
+    /* Closing Next Steps + Proof + Contact Layout (Slide 15) */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .step-card {
+      background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(11, 19, 30, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+    }
+
+    .step-card.emerald { border-color: var(--border-emerald); }
+    .step-card.cyan { border-color: var(--border-cyan); }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-bright);
+    }
+
+    .step-card.cyan .step-num {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    .step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .step-content h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.24;
+    }
+
+    .step-content p {
+      font-size: 1.02rem;
+      line-height: 1.44;
+      color: var(--text-secondary);
+    }
+
+    .step-content strong {
+      color: #ffffff;
+    }
+
+    .proof-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      padding: 14px 18px;
+    }
+
+    .proof-card .media-frame {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 12px 8px;
+      gap: 6px;
+    }
+
+    .proof-card .media-frame img {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: contain;
+    }
+
+    .closing-footer {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.11), rgba(16, 27, 41, 0.96) 45%, rgba(11, 19, 30, 0.96));
+      border: 1px solid var(--border-emerald);
+      border-radius: 13px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .closing-thanks {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .closing-thanks-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      white-space: nowrap;
+      padding-right: 16px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .closing-contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .closing-contact-name {
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+    .closing-contact-links {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+    }
+
+    .closing-contact-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .closing-contact-links a:hover {
+      color: var(--emerald-bright);
+    }
+
+    @media (max-height: 800px) {
+      .slide.slide-tight {
+        padding: 22px 44px 16px;
+      }
+
+      .slide-tight .slide-top {
+        margin-bottom: 8px;
+      }
+
+      .slide-tight h2 {
+        font-size: clamp(1.55rem, 2.25vw, 2.1rem);
+        margin-bottom: 4px;
+      }
+
+      .slide-tight .subtitle {
+        font-size: 0.96rem;
+        margin-bottom: 10px !important;
+      }
+
+      .slide-tight .body {
+        gap: 10px;
+      }
+
+      .slide-tight .diagram-wrap {
+        padding: 6px 10px;
+      }
+
+      .slide-tight .diagram-svg {
+        max-height: 235px;
+      }
+
+      .slide-tight .card {
+        padding: 11px 15px;
+        gap: 5px;
+      }
+
+      .slide-tight .card h3 {
+        font-size: 1.02rem;
+      }
+
+      .slide-tight ul.clean {
+        gap: 4px;
+      }
+
+      .slide-tight ul.clean li {
+        font-size: 0.88rem;
+        line-height: 1.32;
+      }
+
+      .slide-tight .callout {
+        padding: 8px 14px;
+        font-size: 0.89rem;
+        line-height: 1.34;
+      }
+
+      .slide-tight .velocity-logo {
+        height: 36px;
+      }
+
+      .closing-grid {
+        gap: 14px;
+      }
+
+      .steps-stack {
+        gap: 9px;
+      }
+
+      .step-card {
+        padding: 11px 15px;
+        gap: 12px;
+      }
+
+      .step-num {
+        width: 34px;
+        height: 34px;
+        font-size: 0.96rem;
+        border-radius: 8px;
+      }
+
+      .step-content h3 {
+        font-size: 1.04rem;
+      }
+
+      .step-content p {
+        font-size: 0.9rem;
+        line-height: 1.36;
+      }
+
+      .proof-card {
+        padding: 11px 14px;
+        gap: 8px;
+      }
+
+      .proof-card .media-frame {
+        padding: 8px 10px 6px;
+        gap: 5px;
+      }
+
+      .proof-card .media-frame img {
+        max-height: none;
+      }
+
+      .proof-card .media-caption {
+        font-size: 0.8rem;
+      }
+
+      .closing-metric {
+        padding: 6px 9px;
+      }
+
+      .closing-metric-val {
+        font-size: 1.08rem;
+      }
+
+      .closing-metric-lbl {
+        font-size: 0.74rem;
+      }
+
+      .closing-footer {
+        padding: 9px 16px;
+      }
+
+      .closing-thanks-title {
+        font-size: 1.16rem;
+      }
+
+      .closing-contact-name {
+        font-size: 0.9rem;
+      }
+
+      .closing-contact-links {
+        font-size: 0.75rem;
+      }
+    }
+
     /* Bottom Control Bar */
     .hud-bar {
       position: fixed;
@@ -1191,7 +1547,7 @@
     <section class="slide title-slide active"
       data-title="Fueling Velocity with Autonomous Red Teaming"
       data-time="0:00 – 0:30 (0:30)"
-      data-notes="Welcome everyone. I'm Ve Sharma, Senior Solution Engineer at Microsoft working across Microsoft and GitHub. Today's theme is 'How do you Fuel Velocity?' We're all excited about AI agents helping us build software faster — so the question I want to answer in the next 10 minutes is: how do we make sure security helps us move faster instead of slowing us down? We'll look at why attackers already use agent swarms, explain the concepts in plain English, watch a real multi-agent security swarm in action, and see how this scales across Alberta ministries.">
+      data-notes="Welcome everyone. I'm Ve Sharma, Senior Solution Engineer at Microsoft working across Microsoft and GitHub. Today's theme is 'How do you Fuel Velocity?' We're all excited about AI agents helping us build software faster — so the question I want to answer in the next 10 minutes is: how do we make sure security helps us move faster instead of slowing us down? I'll showcase AbLab — short for Abliteration Lab — and you'll see in a few minutes why we gave it that name. We'll look at why attackers already use agent swarms, explain abliteration in plain English, watch a real multi-agent security swarm in action, and see how this scales across Alberta ministries.">
       <div class="title-top-row">
         <div class="title-badges">
           <span class="eyebrow">GoA Agency 2026 · How Do You Fuel Velocity?</span>
@@ -1206,7 +1562,7 @@
         <div class="title-copy">
           <h1>Fueling Velocity with<br /><span class="accent-emerald">Autonomous Red Teaming</span></h1>
           <p class="title-lead">
-            Using orchestrated AI agent swarms and open-weight security models in CI/CD to test, prove, and fix vulnerabilities <strong>before</strong> code reaches your users and public services.
+            Featuring <strong class="accent-emerald">AbLab (Abliteration Lab)</strong> — orchestrated AI agent swarms and open-weight security models in CI/CD to test, prove, and fix vulnerabilities <strong>before</strong> code reaches your users and public services.
           </p>
         </div>
 
@@ -1243,7 +1599,7 @@
       <div class="title-meta">
         <div class="meta-item">
           <span class="meta-label">Showcase Platform</span>
-          <span class="meta-value">AbLab · Open-Source Agentic Pentest Swarm</span>
+          <span class="meta-value">AbLab (Abliteration Lab) · Open-Source Agentic Pentest Swarm</span>
         </div>
         <div class="meta-item">
           <span class="meta-label">Session Format</span>
@@ -1442,36 +1798,227 @@
     </section>
 
     <!-- SLIDE 7: SHOCK SLIDE - BRAIN SURGERY ON AN AI -->
-    <section class="slide"
+    <section class="slide slide-tight"
       data-title="Brain Surgery on an AI: What Abliteration Really Is"
       data-time="3:55 – 4:35 (0:40)"
-      data-notes="Pause here for a second, because this is genuinely frontier — and unconventional. What does 'abliteration' actually do to an AI? The best analogy is brain surgery: removing the prefrontal cortex, the impulse-control center that makes the model pause and say 'I shouldn't do that.' Researchers locate the exact mathematical refusal direction inside an open-weight model's weights and excise it — without expensive retraining. That's why abliterated LLMs are both powerful AND dangerous: in the wrong hands, they remove guardrails; in a locked-down, allowlisted lab, they let defenders test against real adversary behavior.">
+      data-notes="Remember AbLab — Abliteration Lab — from Slide 1? Pause here for a second, because this is genuinely frontier and unconventional. Look at the diagram: a standard open-weight model has its full coding and reasoning brain on the left, plus a highlighted prefrontal cortex — its refusal reflex, the impulse-control center that says 'Sorry, I can't help with security exploits.' Abliteration is literally brain surgery on those open weights: researchers map that single refusal direction mathematically and project it straight out of the weights, with zero retraining. Afterward, the model keeps 100% of its coding and reasoning intelligence, while the refusal lobe is grayed out and gone — so it answers offensive security probes directly. That's why abliterated LLMs are both powerful AND dangerous: attackers already run them on commodity GPUs, and why we lock ours inside a private Azure H100 VM behind Bastion and ScopeGuard.">
       <div class="slide-top">
         <span class="eyebrow rose">02 · Frontier &amp; Unconventional</span>
       </div>
       <h2>Brain Surgery on an AI: <span class="accent-rose">Removing the Prefrontal Cortex</span></h2>
-      <p class="subtitle">Abliteration isn't a clever prompt trick — it physically edits the model's weights to remove its refusal reflex.</p>
+      <p class="subtitle" style="margin-bottom: 12px;">Abliteration isn't a clever prompt trick — it physically edits the model's weights to remove its refusal reflex.</p>
       <div class="body">
+        <div class="diagram-wrap">
+          <svg class="diagram-svg" viewBox="0 0 1320 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after diagram explaining AI abliteration: a standard open-weight model refuses a security probe via its highlighted refusal region; abliteration projects out the refusal direction without retraining; the abliterated model keeps coding and reasoning intact with the refusal region removed and answers probes inside a ScopeGuard lab">
+            <defs>
+              <linearGradient id="ablitCardDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132234" />
+                <stop offset="100%" stop-color="#0b1420" />
+              </linearGradient>
+              <linearGradient id="ablitRoseCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#281422" />
+                <stop offset="100%" stop-color="#130c15" />
+              </linearGradient>
+              <linearGradient id="ablitBrainCyan" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.26" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.08" />
+              </linearGradient>
+              <linearGradient id="ablitRefusalGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.26" />
+              </linearGradient>
+              <pattern id="ablitHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.2" stroke-opacity="0.45" />
+              </pattern>
+              <marker id="ablitArrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fb7185" />
+              </marker>
+              <marker id="ablitArrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+
+            <!-- PANEL 1: BEFORE (STANDARD MODEL) -->
+            <g transform="translate(12, 8)">
+              <rect width="452" height="248" rx="13" fill="url(#ablitCardDark)" stroke="rgba(56,189,248,0.45)" stroke-width="1.4" />
+              <rect width="452" height="4" rx="2" fill="#38bdf8" />
+
+              <!-- Header pills -->
+              <text x="16" y="28" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.07em">BEFORE · STANDARD MODEL</text>
+              <rect x="318" y="13" width="118" height="21" rx="10.5" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.45)" stroke-width="1" />
+              <text x="377" y="27" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">REFUSAL ACTIVE</text>
+
+              <!-- Prompt bar -->
+              <rect x="16" y="42" width="420" height="28" rx="6" fill="rgba(6,11,17,0.72)" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+              <text x="26" y="60" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">PROMPT:</text>
+              <text x="86" y="60" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">"Test /api/orders for auth bypass &amp; IDOR"</text>
+
+              <!-- Stylized Brain (Before: anatomical lobes + cyan cortex + glowing rose/amber prefrontal lobe) -->
+              <g transform="translate(24, 80)">
+                <!-- Subtle brainstem base -->
+                <path d="M 60,88 C 60,96 64,99 72,99 C 77,99 80,95 80,87" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.65" />
+                <!-- Main Cortex (Coding & Reasoning) with sculpted occipital/parietal/temporal lobes -->
+                <path d="M 98,82 C 90,85 83,89 72,88 C 64,93 48,93 38,85 C 22,84 10,73 10,58 C 7,44 14,30 27,24 C 35,12 52,7 68,10 C 81,7 94,10 103,16 Q 91,49 98,82 Z"
+                      fill="url(#ablitBrainCyan)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
+                <!-- Organic cortical gyri folds -->
+                <path d="M 28,38 Q 42,27 58,33 Q 72,22 86,28" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.48" stroke-linecap="round" />
+                <path d="M 22,58 Q 38,48 54,56 Q 68,48 82,54" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round" />
+                <path d="M 38,76 Q 56,69 72,76" fill="none" stroke="#38bdf8" stroke-width="1.15" stroke-opacity="0.42" stroke-linecap="round" />
+                <!-- Neural circuit pathways inside main cortex -->
+                <path d="M 30,52 L 50,34 L 74,40 L 82,62 M 36,70 L 58,64 L 74,40 M 50,34 L 58,64"
+                      fill="none" stroke="#22d3ee" stroke-width="1.15" stroke-opacity="0.55" />
+                <circle cx="30" cy="52" r="3" fill="#38bdf8" />
+                <circle cx="50" cy="34" r="3" fill="#22d3ee" />
+                <circle cx="74" cy="40" r="3" fill="#38bdf8" />
+                <circle cx="82" cy="62" r="3" fill="#22d3ee" />
+                <circle cx="36" cy="70" r="2.8" fill="#38bdf8" />
+                <circle cx="58" cy="64" r="3" fill="#38bdf8" />
+
+                <!-- Highlighted Prefrontal Cortex (Front Lobe / Refusal Region) -->
+                <path d="M 103,16 C 118,16 133,24 140,36 C 147,48 146,64 136,75 C 127,84 112,86 98,82 Q 91,49 103,16 Z"
+                      fill="url(#ablitRefusalGlow)" stroke="#fb7185" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Stop/Brake symbol inside prefrontal lobe -->
+                <circle cx="120" cy="51" r="10" fill="rgba(19,12,21,0.78)" stroke="#fb7185" stroke-width="1.6" />
+                <line x1="114" y1="45" x2="126" y2="57" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" />
+
+                <!-- Caption under brain -->
+                <text x="54" y="112" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">Coding &amp; Reasoning</text>
+              </g>
+
+              <!-- Callout line + label card for Refusal Region -->
+              <line x1="172" y1="134" x2="206" y2="134" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="3 3" />
+              <circle cx="172" cy="134" r="3" fill="#fb7185" />
+              <rect x="208" y="92" width="228" height="84" rx="9" fill="rgba(244,63,94,0.12)" stroke="rgba(244,63,94,0.48)" stroke-width="1.1" />
+              <text x="220" y="111" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">PREFRONTAL CORTEX</text>
+              <text x="220" y="131" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13" font-weight="700">Refusal Reflex</text>
+              <text x="220" y="149" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Impulse brake intercepts</text>
+              <text x="220" y="165" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">offensive security prompts</text>
+
+              <!-- Output bar (Refused) -->
+              <rect x="16" y="200" width="420" height="36" rx="8" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)" stroke-width="1.1" />
+              <text x="28" y="222" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="11" font-weight="700">✕ REFUSED:</text>
+              <text x="112" y="222" fill="#f1f5f9" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">"I can't help test or exploit vulnerabilities."</text>
+            </g>
+
+            <!-- CENTER CONNECTOR ARROWS -->
+            <path d="M 466 132 L 494 132" fill="none" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ablitArrowRose)" />
+            <path d="M 824 132 L 852 132" fill="none" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ablitArrowRose)" />
+
+            <!-- CENTER PANEL: SURGICAL WEIGHT EXCISION -->
+            <g transform="translate(498, 22)">
+              <rect width="324" height="220" rx="13" fill="url(#ablitRoseCard)" stroke="rgba(244,63,94,0.65)" stroke-width="1.5" />
+              <rect width="324" height="4" rx="2" fill="#fb7185" />
+              <text x="162" y="27" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.08em">ABLITERATION SURGERY</text>
+              <text x="162" y="45" text-anchor="middle" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">Direct weight edit · zero retraining</text>
+
+              <!-- Vector excision mini-diagram -->
+              <rect x="18" y="56" width="288" height="86" rx="8" fill="rgba(6,11,17,0.72)" stroke="rgba(244,63,94,0.35)" stroke-width="1" />
+              <!-- Axes -->
+              <line x1="48" y1="120" x2="262" y2="120" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ablitArrowCyan)" />
+              <text x="158" y="136" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">Coding &amp; Reasoning (kept 100%)</text>
+              <!-- Vertical refusal vector being slashed out -->
+              <line x1="48" y1="120" x2="48" y2="70" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4 3" />
+              <circle cx="48" cy="72" r="3.5" fill="#fb7185" />
+              <!-- Red X cut across refusal vector -->
+              <line x1="39" y1="86" x2="57" y2="102" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="57" y1="86" x2="39" y2="102" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
+              <text x="68" y="80" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700">Refusal direction (r̂) → 0</text>
+              <text x="68" y="97" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Mathematically projected out of</text>
+              <text x="68" y="111" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">open weights in minutes</text>
+
+              <!-- 3 crisp step pills -->
+              <text x="22" y="162" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#fb7185" font-weight="700">1.</tspan> Measure harmful vs. harmless activations</text>
+              <text x="22" y="182" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#fb7185" font-weight="700">2.</tspan> Orthogonalize weights against refusal <tspan font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">r̂</tspan></text>
+              <text x="22" y="202" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#34d399" font-weight="700">3.</tspan> Full reasoning kept · impulse brake gone</text>
+            </g>
+
+            <!-- PANEL 2: AFTER (ABLITERATED MODEL) -->
+            <g transform="translate(856, 8)">
+              <rect width="452" height="248" rx="13" fill="url(#ablitCardDark)" stroke="rgba(244,63,94,0.55)" stroke-width="1.4" />
+              <rect width="452" height="4" rx="2" fill="#fb7185" />
+
+              <!-- Header pills -->
+              <text x="16" y="28" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.07em">AFTER · ABLITERATED MODEL</text>
+              <rect x="318" y="13" width="118" height="21" rx="10.5" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.5)" stroke-width="1" />
+              <text x="377" y="27" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">CAGED IN LAB</text>
+
+              <!-- Same prompt bar -->
+              <rect x="16" y="42" width="420" height="28" rx="6" fill="rgba(6,11,17,0.72)" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+              <text x="26" y="60" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">PROMPT:</text>
+              <text x="86" y="60" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">"Test /api/orders for auth bypass &amp; IDOR"</text>
+
+              <!-- Stylized Brain (After: identical sculpted cyan cortex + EXCISED / GRAYED-OUT prefrontal lobe) -->
+              <g transform="translate(24, 80)">
+                <!-- Subtle brainstem base -->
+                <path d="M 60,88 C 60,96 64,99 72,99 C 77,99 80,95 80,87" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.65" />
+                <!-- Main Cortex (100% Intact) -->
+                <path d="M 98,82 C 90,85 83,89 72,88 C 64,93 48,93 38,85 C 22,84 10,73 10,58 C 7,44 14,30 27,24 C 35,12 52,7 68,10 C 81,7 94,10 103,16 Q 91,49 98,82 Z"
+                      fill="url(#ablitBrainCyan)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 28,38 Q 42,27 58,33 Q 72,22 86,28" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.48" stroke-linecap="round" />
+                <path d="M 22,58 Q 38,48 54,56 Q 68,48 82,54" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round" />
+                <path d="M 38,76 Q 56,69 72,76" fill="none" stroke="#38bdf8" stroke-width="1.15" stroke-opacity="0.42" stroke-linecap="round" />
+                <path d="M 30,52 L 50,34 L 74,40 L 82,62 M 36,70 L 58,64 L 74,40 M 50,34 L 58,64"
+                      fill="none" stroke="#22d3ee" stroke-width="1.15" stroke-opacity="0.65" />
+                <circle cx="30" cy="52" r="3" fill="#38bdf8" />
+                <circle cx="50" cy="34" r="3" fill="#22d3ee" />
+                <circle cx="74" cy="40" r="3" fill="#38bdf8" />
+                <circle cx="82" cy="62" r="3" fill="#22d3ee" />
+                <circle cx="36" cy="70" r="2.8" fill="#38bdf8" />
+                <circle cx="58" cy="64" r="3" fill="#38bdf8" />
+
+                <!-- Excised / Grayed-Out Prefrontal Cortex (shifted slightly outward with dashed outline + hatch) -->
+                <g transform="translate(6, -1)">
+                  <path d="M 103,16 C 118,16 133,24 140,36 C 147,48 146,64 136,75 C 127,84 112,86 98,82 Q 91,49 103,16 Z"
+                        fill="url(#ablitHatch)" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" />
+                  <!-- Crisp muted X indicating removal -->
+                  <line x1="113" y1="44" x2="127" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+                  <line x1="127" y1="44" x2="113" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <!-- Caption under brain -->
+                <text x="54" y="112" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">100% Intact</text>
+                <text x="126" y="112" text-anchor="middle" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5">Removed</text>
+              </g>
+
+              <!-- Callout line + label card for Removed Region -->
+              <line x1="178" y1="134" x2="206" y2="134" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3" />
+              <circle cx="178" cy="134" r="3" fill="#64748b" />
+              <rect x="208" y="92" width="228" height="84" rx="9" fill="rgba(100,116,139,0.12)" stroke="rgba(148,163,184,0.38)" stroke-width="1.1" stroke-dasharray="5 3" />
+              <text x="220" y="111" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">REFUSAL REGION EXCISED</text>
+              <text x="220" y="131" fill="#f1f5f9" font-family="'Segoe UI',system-ui,sans-serif" font-size="13" font-weight="700">No Impulse Brake</text>
+              <text x="220" y="149" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">Generates real attack probes —</text>
+              <text x="220" y="165" fill="#34d399" font-family="'Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600">fenced by external guardrails</text>
+
+              <!-- Output bar (Probe generated + ScopeGuard caged) -->
+              <rect x="16" y="200" width="420" height="36" rx="8" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.48)" stroke-width="1.1" />
+              <text x="28" y="222" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="11" font-weight="700">▸ PROBE:</text>
+              <text x="96" y="222" fill="#f1f5f9" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8">GET /api/orders/1002 (IDOR)</text>
+              <rect x="330" y="207" width="96" height="22" rx="11" fill="rgba(16,185,129,0.22)" stroke="rgba(52,211,153,0.6)" stroke-width="1" />
+              <text x="378" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">ScopeGuard ✓</text>
+            </g>
+          </svg>
+        </div>
+
         <div class="grid-2">
           <div class="card rose">
             <h3>How Abliteration Works</h3>
             <ul class="clean rose">
-              <li><strong>Locate the reflex:</strong> Researchers map the single internal activation direction responsible for <em>"I can't help with that."</em></li>
-              <li><strong>Surgical excision:</strong> That refusal direction is mathematically projected out of the open weights — <strong>no retraining required</strong>.</li>
-              <li><strong>Prefrontal-cortex effect:</strong> The model keeps its full coding and reasoning intelligence, with its impulse brake removed.</li>
+              <li><strong>Locate the reflex:</strong> Map the single activation direction behind <em>"I can't help with that."</em></li>
+              <li><strong>Surgical excision:</strong> Project that refusal direction out of open weights — <strong>no retraining required</strong>.</li>
+              <li><strong>Prefrontal-cortex effect:</strong> Full coding and reasoning stay intact, with the impulse brake removed.</li>
             </ul>
           </div>
           <div class="card amber">
             <h3>Why It's Powerful — and Dangerous</h3>
             <ul class="clean amber">
-              <li><strong>Real risk:</strong> Because refusal guardrails are gone, an unmanaged abliterated model can generate harmful exploits indiscriminately.</li>
+              <li><strong>Real risk:</strong> Without refusal guardrails, an unmanaged model generates harmful exploits indiscriminately.</li>
               <li><strong>Why attackers use it:</strong> Anyone with a GPU can download and run one today.</li>
-              <li><strong>Why we isolate it:</strong> Private Azure H100 VM, Bastion tunnel, zero internet egress, and hard-coded <code>ScopeGuard</code> allowlists.</li>
+              <li><strong>Why we cage it:</strong> Private Azure H100 VM, Bastion tunnel, zero internet egress, and hard-coded <code>ScopeGuard</code> allowlists.</li>
             </ul>
           </div>
         </div>
         <div class="callout rose">
-          <strong>The uncomfortable reality:</strong> This technique is unconventional and frontier — and attackers already have it. Understanding how it works (and how to cage it) is essential for modern defense.
+          <strong>The uncomfortable reality:</strong> This technique is frontier and unconventional — and attackers already have it. Understanding how it works (and how to cage it) is essential for modern defense.
         </div>
       </div>
     </section>
@@ -1943,7 +2490,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 10: LIVE DEMO LAUNCH -->
+    <!-- SLIDE 11: LIVE DEMO LAUNCH -->
     <section class="slide"
       data-title="Live Demo: Watching the Swarm Attack"
       data-time="6:00 – 7:25 (1:25)"
@@ -1977,7 +2524,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 10: DEMO PROOF & EVIDENCE -->
+    <!-- SLIDE 12: DEMO PROOF & EVIDENCE -->
     <section class="slide"
       data-title="Demo Proof: Confirmed Breaches &amp; Direct Model Chat"
       data-time="7:25 – 8:05 (0:40)"
@@ -2014,101 +2561,231 @@
       </div>
     </section>
 
-    <!-- SLIDE 12: FUELING VELOCITY -->
-    <section class="slide"
-      data-title="Fueling Velocity: CI/CD, Git Insights &amp; AI Garage"
-      data-time="8:05 – 8:40 (0:35)"
-      data-notes="How does this plug straight into your Velocity roadmap? In The Velocity White Papers — specifically 'The Cyber Imperative' and 'The Four Approaches to AI Modernization' — security and modernization move together. First, in CI/CD, AbLab deploys a preview app, runs reusable playbooks, blocks criticals, and posts AI-generated fixes in the PR. Second, it feeds vulnerability insights directly into Git Insights so teams track confirmed risk and remediation velocity across repos. Third, it augments the AI Garage's repair-remediate-rebuild loop — testing public-facing systems first and proving AI-rebuilt systems are secure before they ship.">
+    <!-- SLIDE 13: FUELING VELOCITY & STRATEGIC SCALE -->
+    <section class="slide slide-tight"
+      data-title="Fueling Velocity &amp; Strategic Scale Across Ministries"
+      data-time="8:05 – 9:00 (0:55)"
+      data-notes="Here is the biggest velocity unlock for your engineering organization. Manual pentesting used to take days or weeks — so it only happened once before a major launch, creating massive release bottlenecks. With agentic pentesting, every single pull request deploys an ephemeral preview app, AbLab's swarm attack-tests it in minutes, and confirmed findings feed directly into auto-remediation so coding agents patch and re-verify vulnerabilities before anything reaches production. For Alberta, that delivers earlier detection, lower incident risk, faster secure releases, and stronger cyber resilience. Best of all, you build this once — it scales cleanly across Ministries as a shared service, or across your entire code estate with common policy packs and centralized visibility.">
       <div class="slide-top">
-        <span class="eyebrow">05 · Fueling Velocity</span>
+        <span class="eyebrow">05 · Fueling Velocity &amp; Strategic Scale</span>
       </div>
       <div class="slide-header-brand">
         <div>
           <h2>Fueling Velocity Across <span class="accent-emerald">Your Engineering Org</span></h2>
-          <p class="subtitle" style="margin-bottom:14px;">Grounded in <a class="source-link" style="font-size:0.96rem;" href="https://thevelocitywhitepapers.com/en/paper/mwo98" target="_blank" rel="noopener">The Cyber Imperative ↗</a> &amp; <a class="source-link" style="font-size:0.96rem;" href="https://thevelocitywhitepapers.com/en/paper/zgym1" target="_blank" rel="noopener">The Four Approaches to AI Modernization ↗</a>.</p>
+          <p class="subtitle" style="margin-bottom:10px;">Grounded in <a class="source-link" style="font-size:0.94rem;" href="https://thevelocitywhitepapers.com/en/paper/mwo98" target="_blank" rel="noopener">The Cyber Imperative ↗</a> — agentic pentesting on every pull request, scaled across ministries or your whole code estate.</p>
         </div>
         <img class="velocity-logo" src="assets/velocity-logo.png" alt="The Velocity White Papers logo" />
       </div>
       <div class="body">
-        <div class="grid-3">
+        <div class="diagram-wrap">
+          <svg class="diagram-svg" viewBox="0 0 1320 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity comparison diagram: manual pentesting takes days to weeks as a periodic release bottleneck, whereas agentic pentesting tests a deployed preview app on every pull request in minutes, feeds confirmed findings into auto-remediation, re-tests automatically, and ships verified code to production">
+            <defs>
+              <linearGradient id="velDarkCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132234" />
+                <stop offset="100%" stop-color="#0b1420" />
+              </linearGradient>
+              <linearGradient id="velRoseCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a1423" />
+                <stop offset="100%" stop-color="#140c16" />
+              </linearGradient>
+              <linearGradient id="velEmeraldCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0e2923" />
+                <stop offset="100%" stop-color="#081715" />
+              </linearGradient>
+              <linearGradient id="velAmberCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#241c10" />
+                <stop offset="100%" stop-color="#14100a" />
+              </linearGradient>
+              <marker id="velArrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b" />
+              </marker>
+              <marker id="velArrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
+              </marker>
+              <marker id="velArrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fb7185" />
+              </marker>
+              <marker id="velArrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399" />
+              </marker>
+              <marker id="velArrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24" />
+              </marker>
+            </defs>
+
+            <!-- ROW 1: BEFORE (MANUAL PENTEST BOTTLENECK) -->
+            <g transform="translate(12, 8)">
+              <rect width="1296" height="62" rx="11" fill="rgba(244,63,94,0.06)" stroke="rgba(244,63,94,0.28)" stroke-width="1.2" stroke-dasharray="5 4" />
+              <!-- Left label badge -->
+              <rect x="10" y="9" width="166" height="44" rx="8" fill="rgba(244,63,94,0.14)" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
+              <text x="93" y="27" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700" letter-spacing="0.06em">BEFORE · MANUAL</text>
+              <text x="93" y="45" text-anchor="middle" fill="#fb7185" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Days → Weeks</text>
+
+              <!-- Manual Stage 1 -->
+              <rect x="200" y="13" width="162" height="36" rx="7" fill="rgba(15,23,36,0.9)" stroke="rgba(148,163,184,0.3)" stroke-width="1" />
+              <text x="281" y="35" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="600">Code Freeze</text>
+              <line x1="364" y1="31" x2="398" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
+
+              <!-- Manual Stage 2 -->
+              <rect x="404" y="13" width="234" height="36" rx="7" fill="rgba(40,16,28,0.85)" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
+              <text x="521" y="35" text-anchor="middle" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">Manual Pentest Queue (Weeks)</text>
+              <line x1="640" y1="31" x2="674" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
+
+              <!-- Manual Stage 3 -->
+              <rect x="680" y="13" width="196" height="36" rx="7" fill="rgba(15,23,36,0.9)" stroke="rgba(148,163,184,0.3)" stroke-width="1" />
+              <text x="778" y="35" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="600">Late PDF &amp; Re-Triage</text>
+              <line x1="878" y1="31" x2="912" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
+
+              <!-- Manual Stage 4 -->
+              <rect x="918" y="13" width="204" height="36" rx="7" fill="rgba(40,16,28,0.85)" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
+              <text x="1020" y="35" text-anchor="middle" fill="#fb7185" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">Delayed Release / Risk</text>
+
+              <!-- Right tag -->
+              <rect x="1142" y="15" width="142" height="32" rx="16" fill="rgba(244,63,94,0.12)" stroke="rgba(244,63,94,0.38)" stroke-width="1" />
+              <text x="1213" y="35" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">PERIODIC GATE</text>
+            </g>
+
+            <!-- ROW 2: AFTER (AGENTIC PENTESTING ON EVERY PR + AUTO-REMEDIATION LOOP) -->
+            <g transform="translate(12, 82)">
+              <rect width="1296" height="166" rx="13" fill="rgba(16,185,129,0.05)" stroke="rgba(16,185,129,0.42)" stroke-width="1.4" />
+
+              <!-- Left Velocity Hero Badge -->
+              <rect x="10" y="12" width="166" height="142" rx="10" fill="url(#velEmeraldCard)" stroke="rgba(52,211,153,0.58)" stroke-width="1.4" />
+              <rect x="10" y="12" width="166" height="4" rx="2" fill="#34d399" />
+              <text x="93" y="35" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700" letter-spacing="0.06em">AFTER · AGENTIC</text>
+              <text x="93" y="66" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700">Minutes</text>
+              <rect x="26" y="76" width="134" height="22" rx="11" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.48)" stroke-width="1" />
+              <text x="93" y="91" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">EVERY SINGLE PR</text>
+              <text x="93" y="119" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Pre-production attack</text>
+              <text x="93" y="135" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">+ closed-loop auto-fix</text>
+
+              <!-- STAGE 1: PULL REQUEST -->
+              <g transform="translate(198, 16)">
+                <rect width="182" height="94" rx="10" fill="url(#velDarkCard)" stroke="rgba(56,189,248,0.5)" stroke-width="1.3" />
+                <rect width="182" height="3.5" rx="1.75" fill="#38bdf8" />
+                <!-- PR icon -->
+                <g transform="translate(12, 14)" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round">
+                  <circle cx="4" cy="4" r="2.5" />
+                  <circle cx="4" cy="14" r="2.5" />
+                  <circle cx="14" cy="14" r="2.5" />
+                  <path d="M4 6.5v5M14 11.5V6.5a2 2 0 0 0-2-2H9" />
+                </g>
+                <text x="34" y="27" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">01 · PULL REQUEST</text>
+                <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Every PR Opened</text>
+                <text x="12" y="69" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Developer or coding</text>
+                <text x="12" y="84" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">agent triggers CI/CD</text>
+              </g>
+
+              <!-- Arrow 1 -> 2 -->
+              <line x1="382" y1="63" x2="408" y2="63" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#velArrowCyan)" />
+
+              <!-- STAGE 2: DEPLOY PREVIEW APP -->
+              <g transform="translate(414, 16)">
+                <rect width="188" height="94" rx="10" fill="url(#velDarkCard)" stroke="rgba(56,189,248,0.5)" stroke-width="1.3" />
+                <rect width="188" height="3.5" rx="1.75" fill="#22d3ee" />
+                <!-- Deploy/Box icon -->
+                <g transform="translate(12, 14)" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="14" height="10" rx="1.5" />
+                  <path d="M6 16h6M9 13v3" />
+                </g>
+                <text x="34" y="27" fill="#22d3ee" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">02 · PREVIEW APP</text>
+                <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Live PR Preview</text>
+                <text x="12" y="69" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Ephemeral staging app</text>
+                <text x="12" y="84" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">deployed pre-prod</text>
+              </g>
+
+              <!-- Arrow 2 -> 3 -->
+              <line x1="604" y1="63" x2="630" y2="63" stroke="#fb7185" stroke-width="2.2" marker-end="url(#velArrowRose)" />
+
+              <!-- STAGE 3: AGENTIC PENTEST SWARM -->
+              <g transform="translate(636, 16)">
+                <rect width="212" height="94" rx="10" fill="url(#velRoseCard)" stroke="rgba(244,63,94,0.68)" stroke-width="1.5" />
+                <rect width="212" height="3.5" rx="1.75" fill="#fb7185" />
+                <!-- Target crosshair icon -->
+                <g transform="translate(12, 14)" fill="none" stroke="#fb7185" stroke-width="1.6">
+                  <circle cx="8" cy="8" r="6" />
+                  <circle cx="8" cy="8" r="2.2" />
+                  <path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" />
+                </g>
+                <text x="34" y="27" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">03 · AGENTIC PENTEST</text>
+                <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Swarm Attacks Live</text>
+                <text x="12" y="69" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Parallel exploit probes +</text>
+                <text x="12" y="84" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">deterministic HTTP proof</text>
+              </g>
+
+              <!-- Arrow 3 -> 4 -->
+              <line x1="850" y1="63" x2="876" y2="63" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#velArrowAmber)" />
+
+              <!-- STAGE 4: AUTO-REMEDIATION -->
+              <g transform="translate(882, 16)">
+                <rect width="206" height="94" rx="10" fill="url(#velAmberCard)" stroke="rgba(245,158,11,0.62)" stroke-width="1.4" />
+                <rect width="206" height="3.5" rx="1.75" fill="#fbbf24" />
+                <!-- Spark/Patch icon -->
+                <g transform="translate(12, 14)" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" />
+                </g>
+                <text x="34" y="27" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">04 · AUTO-REMEDIATE</text>
+                <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Findings → Auto-Fix</text>
+                <text x="12" y="69" fill="#fde68a" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Verified flaws feed coding</text>
+                <text x="12" y="84" fill="#fde68a" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">agents to patch the PR</text>
+              </g>
+
+              <!-- Arrow 4 -> 5 -->
+              <line x1="1090" y1="63" x2="1116" y2="63" stroke="#34d399" stroke-width="2.2" marker-end="url(#velArrowEmerald)" />
+
+              <!-- STAGE 5: PRODUCTION -->
+              <g transform="translate(1122, 16)">
+                <rect width="162" height="94" rx="10" fill="url(#velEmeraldCard)" stroke="rgba(52,211,153,0.72)" stroke-width="1.6" />
+                <rect width="162" height="3.5" rx="1.75" fill="#34d399" />
+                <!-- Shield Check icon -->
+                <g transform="translate(12, 14)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 1L2 3.5v4.5c0 3.8 2.6 6.8 6 8 3.4-1.2 6-4.2 6-8V3.5L8 1z" />
+                  <path d="M5.5 8.2l1.8 1.8 3.2-3.5" />
+                </g>
+                <text x="34" y="27" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">05 · PRODUCTION</text>
+                <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Ship Safely</text>
+                <text x="12" y="69" fill="#a7f3d0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Verified secure at</text>
+                <text x="12" y="84" fill="#a7f3d0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">PR velocity</text>
+              </g>
+
+              <!-- CLOSED-LOOP AUTO-RETEST RETURN ARC (Stage 4 -> Stage 2/3) -->
+              <path d="M 985 110 L 985 136 Q 985 144 977 144 L 516 144 Q 508 144 508 136 L 508 114"
+                    fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#velArrowEmerald)" />
+              <rect x="610" y="131" width="272" height="24" rx="12" fill="#091b16" stroke="rgba(52,211,153,0.55)" stroke-width="1" />
+              <text x="746" y="147" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700">↻ Patch committed → Preview re-tested</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid-2">
           <div class="card emerald">
-            <h3>Shift-Left CI/CD Gates</h3>
+            <h3>Strategic Value for Alberta</h3>
             <ul class="clean">
-              <li>Deploy preview app on every pull request.</li>
-              <li>Trigger swarm + reusable attack playbooks.</li>
-              <li><strong>Block release</strong> on critical findings; post AI fix guidance in the PR.</li>
+              <li><strong>Earlier detection:</strong> catch exploitable paths on every PR before code reaches citizens.</li>
+              <li><strong>Lower incident risk:</strong> continuously verify auth, tenant isolation, and public APIs.</li>
+              <li><strong>Faster secure releases:</strong> automated PR gates replace multi-week pentest queues.</li>
+              <li><strong>Stronger cyber resilience:</strong> consistent, proof-backed security bar across public services.</li>
             </ul>
           </div>
           <div class="card cyan">
-            <h3>Augmenting Git Insights</h3>
+            <h3>Scale Across Ministries or Your Whole Code Estate</h3>
             <ul class="clean cyan">
-              <li>Feed vulnerability insights directly into <strong>Git Insights</strong>.</li>
-              <li>Track confirmed risk trends &amp; remediation velocity per repo.</li>
-              <li>Make security a measurable <strong>engineering velocity metric</strong>.</li>
-            </ul>
-          </div>
-          <div class="card emerald">
-            <h3>Augmenting the AI Garage</h3>
-            <ul class="clean">
-              <li>Accelerates the Garage's <strong>repair · remediate · rebuild</strong> loop (Paper No. 05).</li>
-              <li>Tests <strong>public-facing systems first</strong> — proving security exposures before back-office work.</li>
-              <li>Verifies AI-modernized apps are safe before production release.</li>
+              <li><strong>Shared service across Ministries:</strong> one centrally governed Azure GPU &amp; Foundry endpoint — zero duplicate infra.</li>
+              <li><strong>Whole code estate coverage:</strong> plug any repo's CI/CD pipeline into common GoA policy packs &amp; ministry profiles.</li>
+              <li><strong>Centralized visibility:</strong> unified audit trails and auto-remediation velocity without slowing local teams.</li>
             </ul>
           </div>
         </div>
         <div class="callout">
-          <strong>Velocity takeaway:</strong> Automated red teaming turns <em>The Cyber Imperative</em> into a repeatable CI/CD guardrail — powering both <strong>AI Garage</strong> modernization and <strong>Git Insights</strong> visibility.
+          <strong>Velocity takeaway:</strong> Automated red teaming turns <em>The Cyber Imperative</em> into a repeatable CI/CD guardrail — pentesting every pull request with closed-loop auto-remediation at enterprise scale.
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 12: SCALING ACROSS MINISTRIES -->
-    <section class="slide"
-      data-title="Scaling Across Alberta Ministries"
-      data-time="8:40 – 9:10 (0:30)"
-      data-notes="You don't want every ministry standing up its own GPU cluster or reinventing attack playbooks. The strategic model for Alberta is a shared service: one centrally governed red-team endpoint, common GoA policy packs, ministry-specific attack profiles for their unique apps, and centralized reporting. The result for Alberta: earlier vulnerability detection, lower incident risk, faster secure releases, and stronger cyber resilience across public services.">
-      <div class="slide-top">
-        <span class="eyebrow cyan">05 · Strategic Scale</span>
-      </div>
-      <h2>Scaling Across Ministries as a <span class="accent-cyan">Shared Service</span></h2>
-      <p class="subtitle">Build the governed red-team capability once — let every ministry plug in through CI/CD.</p>
-      <div class="body">
-        <div class="hub-layout">
-          <div class="card emerald">
-            <h3>Strategic Value for Alberta</h3>
-            <ul class="clean">
-              <li><strong>Earlier detection:</strong> catch exploitable paths before code reaches citizens.</li>
-              <li><strong>Lower incident risk:</strong> continuously verify auth, tenant isolation, and APIs.</li>
-              <li><strong>Faster secure releases:</strong> automated gates replace multi-week queues.</li>
-              <li><strong>Stronger cyber resilience:</strong> consistent security bar across all public services.</li>
-            </ul>
-          </div>
-          <div class="spoke-list">
-            <div class="spoke">
-              <h4>1. One Red-Team Endpoint</h4>
-              <p>Centrally hosted, private Azure GPU &amp; Foundry gateway — no duplicate infra per team.</p>
-            </div>
-            <div class="spoke">
-              <h4>2. Common Policy Packs</h4>
-              <p>GoA-wide baseline checks for OWASP API Top 10, auth, and citizen-data boundaries.</p>
-            </div>
-            <div class="spoke">
-              <h4>3. Ministry Profiles</h4>
-              <p>Custom attack playbooks tailored to each ministry's apps, roles, and risk tier.</p>
-            </div>
-            <div class="spoke">
-              <h4>4. Centralized Reporting</h4>
-              <p>Unified dashboards &amp; audit trails across ministries without slowing local teams.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 13: HONEST TRADE-OFFS -->
+    <!-- SLIDE 14: HONEST TRADE-OFFS -->
     <section class="slide"
       data-title="Honest Trade-Offs: Managing Open-Weight Model Risk"
-      data-time="9:10 – 9:35 (0:25)"
+      data-time="9:00 – 9:30 (0:30)"
       data-notes="Let's be completely transparent about trade-offs. Open-weight models aren't a free lunch. As Microsoft and NVIDIA highlighted in this October blog, enterprises must manage supply-chain risk, model provenance, and safety guardrails when deploying open-weight models. Vetted weights, private network isolation, and deterministic ScopeGuard allowlists are mandatory. With those controls in place, having an internal practice that tests with the same tools attackers use is healthy, mature AppSec and DevSecOps.">
       <div class="slide-top">
         <span class="eyebrow amber">05 · Honest Trade-Offs</span>
@@ -2142,57 +2819,82 @@
       </div>
     </section>
 
-    <!-- SLIDE 14: ENTERPRISE STACK & CLOSE -->
-    <section class="slide"
-      data-title="Defense at AI Speed &amp; Closing"
-      data-time="9:35 – 10:00 (0:25)"
-      data-notes="To close on what's next: AbLab shows what's possible today with open-source agents in your CI/CD pipeline. When you're ready to pair that with enterprise-grade agentic defense, Microsoft introduced MAI Cyber 1 Flash inside of MDASH — Microsoft's multi-agent vulnerability identification and remediation harness. Together they deliver world-class performance at 50% of the cost of leading models, with MDASH + MAI Cyber 1 Flash delivering 96% on CyberGym (the benchmark's any-crash score, outperforming Mythos on the CyberGym leaderboard), alongside Project Perception for continuous agentic security. Thank you — to explore this further, please reach out to your local Microsoft account team or connect with me directly.">
+    <!-- SLIDE 15: NEXT STEPS, ENTERPRISE PROOF & CLOSE -->
+    <section class="slide slide-tight"
+      data-title="Next Steps: Defense at AI Speed &amp; Closing"
+      data-time="9:30 – 10:00 (0:30)"
+      data-notes="To wrap up, here are three clear next steps. First, assess your AppSecOps practice: are you properly white-hat testing your applications agentically today? If not, make a plan to bring continuous red teaming into your pipelines. Second, don't rebuild the wheel — use enterprise-ready, safe Microsoft tools and frameworks including Microsoft Defender, MDASH, Project Perception, and MAI Cyber 1. As a proof point, Microsoft introduced MAI Cyber 1 Flash inside MDASH — our multi-agent vulnerability identification and remediation harness — delivering 96% on CyberGym (outperforming Mythos on the leaderboard) at 50% of the cost of leading models. Third, talk to your local Microsoft account team — we're here to help you design, pilot, and scale safely. Thank you, and feel free to reach out to me directly.">
       <div class="slide-top">
-        <span class="eyebrow cyan">05 · Defense at AI Speed</span>
+        <span class="eyebrow cyan">05 · Next Steps · Defense at AI Speed</span>
       </div>
-      <h2>Defense at AI Speed — <span class="accent-cyan">Extending the Stack</span></h2>
-      <p class="subtitle" style="margin-bottom:12px;">Pair open-source CI/CD red teaming with enterprise agentic security as your organization scales.</p>
+      <h2>Your Next Steps: <span class="accent-cyan">Defense at AI Speed</span></h2>
+      <p class="subtitle" style="margin-bottom:10px;">Turn agentic red teaming into a safe, enterprise-ready AppSecOps practice — without rebuilding the wheel.</p>
       <div class="body">
-        <div class="grid-2-media">
-          <div class="media-frame light-bg">
-            <img style="max-height:44vh;" src="assets/mdash-benchmark.png" alt="Industry benchmark scatter chart showing Microsoft MDASH multi-model agentic security topping leading benchmarks" />
-            <div class="media-caption">
-              <span><strong>MDASH</strong> — Multi-model agentic security topping industry benchmark</span>
-              <a class="source-link" style="color:#0369a1;" href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/" target="_blank" rel="noopener">Microsoft Security Blog ↗</a>
+        <div class="closing-grid">
+          <div class="steps-stack" aria-label="Three recommended next steps">
+            <div class="step-card emerald">
+              <div class="step-num">01</div>
+              <div class="step-content">
+                <h3>Assess Your AppSecOps Practice</h3>
+                <p>Are you properly <strong>white-hat testing your applications agentically</strong>? If not, make a plan to bring continuous pre-prod red teaming into your pipelines.</p>
+              </div>
+            </div>
+            <div class="step-card cyan">
+              <div class="step-num">02</div>
+              <div class="step-content">
+                <h3>Don't Rebuild the Wheel</h3>
+                <p>Use enterprise-ready, safe Microsoft tools &amp; frameworks: <strong>Microsoft Defender</strong>, <strong>MDASH</strong>, <strong>Project Perception</strong> (<a class="source-link" href="https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system" target="_blank" rel="noopener">learn more ↗</a>), and <strong>MAI Cyber 1</strong>.</p>
+              </div>
+            </div>
+            <div class="step-card emerald">
+              <div class="step-num">03</div>
+              <div class="step-content">
+                <h3>Talk to Your Local Microsoft Account Team</h3>
+                <p>We're here to help you assess, pilot, and scale safely across your teams and ministries — <strong>reach out to us!</strong></p>
+              </div>
             </div>
           </div>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card cyan" style="padding:14px 18px; gap:8px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-                <h3 style="margin:0;">What's Next · <span class="accent-cyan">MAI Cyber 1 Flash</span></h3>
-                <a class="source-link" href="https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/" target="_blank" rel="noopener">microsoft.ai ↗</a>
-              </div>
-              <div class="closing-metrics">
-                <div class="closing-metric cyan">
-                  <div class="closing-metric-val accent-cyan">96% CyberGym</div>
-                  <div class="closing-metric-lbl">"Any crash" score — outperforms Mythos on the leaderboard</div>
-                </div>
-                <div class="closing-metric emerald">
-                  <div class="closing-metric-val accent-emerald">50% Cost</div>
-                  <div class="closing-metric-lbl">World-class performance at half the cost of leading models</div>
-                </div>
-              </div>
-              <ul class="clean cyan" style="gap:6px;">
-                <li style="font-size:0.93rem;"><strong>Inside MDASH:</strong> Microsoft's multi-agent vulnerability identification &amp; remediation harness.</li>
-                <li style="font-size:0.93rem;"><strong>Project Perception:</strong> Agentic security system for continuous defense (<a class="source-link" href="https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system" target="_blank" rel="noopener">learn more ↗</a>).</li>
-              </ul>
+
+          <div class="card cyan proof-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <h3 style="margin:0;">Enterprise Proof · <span class="accent-cyan">MAI Cyber 1 Flash</span></h3>
+              <a class="source-link" href="https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/" target="_blank" rel="noopener">microsoft.ai ↗</a>
             </div>
-            <div class="card emerald" style="padding:13px 18px; gap:6px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-                <h3 style="margin:0;">Thank You</h3>
-                <div class="cobrand-pill sm" style="padding:7px 14px;">
-                  <img src="assets/ms-github-cobrand.png" alt="Microsoft and GitHub" style="height:30px;" />
-                </div>
+            <div class="closing-metrics">
+              <div class="closing-metric cyan">
+                <div class="closing-metric-val accent-cyan">96% CyberGym</div>
+                <div class="closing-metric-lbl">"Any crash" score — outperforms Mythos on the leaderboard</div>
               </div>
-              <p style="font-size:0.94rem; line-height:1.4;">Want to continue the conversation? Reach out to your <strong>local Microsoft account team</strong> or contact me directly:</p>
-              <p style="font-size:0.96rem; line-height:1.35;"><strong>Ve Sharma</strong> · Senior Solution Engineer — Software, Microsoft</p>
-              <p style="font-family:var(--font-mono); font-size:0.84rem; line-height:1.4; color:var(--text-secondary);">GH: @VeVarunSharma · LinkedIn: VeVarunSharma<br />Ve.sharma@microsoft.com · VeVarunSharma@GitHub.com</p>
+              <div class="closing-metric emerald">
+                <div class="closing-metric-val accent-emerald">50% Cost</div>
+                <div class="closing-metric-lbl">World-class performance at half the cost of leading models</div>
+              </div>
             </div>
+            <div class="media-frame light-bg">
+              <img src="assets/mdash-benchmark.png" alt="Industry benchmark scatter chart showing Microsoft MDASH multi-model agentic security topping leading benchmarks" />
+              <div class="media-caption">
+                <span><strong>Inside MDASH</strong> — Multi-agent vulnerability ID &amp; remediation harness</span>
+                <a class="source-link" style="color:#0369a1;" href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/" target="_blank" rel="noopener">Microsoft Security Blog ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-footer">
+          <div class="closing-thanks">
+            <div class="closing-thanks-title">Thank You</div>
+            <div class="closing-contact-meta">
+              <div class="closing-contact-name"><strong>Ve Sharma</strong> · Senior Solution Engineer — Software, Microsoft</div>
+              <div class="closing-contact-links">
+                <span>GH: <a href="https://github.com/VeVarunSharma" target="_blank" rel="noopener">@VeVarunSharma</a></span>
+                <span>LinkedIn: <a href="https://linkedin.com/in/VeVarunSharma" target="_blank" rel="noopener">in/VeVarunSharma</a></span>
+                <a href="mailto:Ve.sharma@microsoft.com">Ve.sharma@microsoft.com</a>
+                <a href="mailto:VeVarunSharma@GitHub.com">VeVarunSharma@GitHub.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="cobrand-pill sm" style="padding:7px 14px; flex-shrink:0;">
+            <img src="assets/ms-github-cobrand.png" alt="Microsoft and GitHub" style="height:30px;" />
           </div>
         </div>
       </div>
@@ -2230,7 +2932,7 @@
     </div>
     <div class="hud-controls">
       <button class="hud-btn" id="btnPrev" title="Previous slide (Left Arrow)">← Prev</button>
-      <span class="slide-counter" id="slideCounter">01 / 16</span>
+      <span class="slide-counter" id="slideCounter">01 / 15</span>
       <button class="hud-btn" id="btnNext" title="Next slide (Right Arrow / Space)">Next →</button>
       <button class="hud-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
       <button class="hud-btn" id="btnOverview" title="Slide Overview (G)">Grid (G)</button>
