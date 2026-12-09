@@ -954,6 +954,30 @@
       display: block;
     }
 
+    .diagram-svg.s6-viz {
+      height: auto;
+      max-height: 440px;
+    }
+
+    .diagram-wrap.s6-wrap {
+      flex: 0 1 auto;
+      padding: 14px 16px;
+    }
+
+    .slide-tight .card.tldr-card {
+      padding: 12px 16px;
+      gap: 4px;
+    }
+
+    .slide-tight .card.tldr-card h3 {
+      font-size: 1.08rem;
+    }
+
+    .slide-tight .card.tldr-card p {
+      font-size: 0.94rem;
+      line-height: 1.32;
+    }
+
     .slide-header-brand .subtitle {
       max-width: none;
     }
@@ -1000,8 +1024,8 @@
     /* Closing Next Steps + Tools Showcase + Contact Layout (Slide 15) */
     .closing-grid {
       display: grid;
-      grid-template-columns: 0.92fr 1.28fr;
-      gap: 18px;
+      grid-template-columns: 1.08fr 1.04fr;
+      gap: 20px;
       align-items: stretch;
       flex: 1;
       min-height: 0;
@@ -1010,70 +1034,82 @@
     .steps-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       justify-content: space-between;
       min-height: 0;
     }
 
     .step-card {
-      background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(11, 19, 30, 0.96));
-      border: 1px solid var(--border-subtle);
-      border-radius: 13px;
-      padding: 16px 18px;
+      background: linear-gradient(135deg, rgba(22, 38, 58, 0.98), rgba(12, 22, 36, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-left: 4px solid var(--emerald-bright);
+      border-radius: 14px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex: 1;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    .step-card.emerald { border-color: var(--border-emerald); }
-    .step-card.cyan { border-color: var(--border-cyan); }
+    .step-card.emerald {
+      border-color: rgba(52, 211, 153, 0.45);
+      border-left: 4px solid var(--emerald-bright);
+    }
+
+    .step-card.cyan {
+      border-color: rgba(56, 189, 248, 0.48);
+      border-left: 4px solid var(--cyan);
+    }
 
     .step-num {
       font-family: var(--font-mono);
-      font-size: 1.1rem;
-      font-weight: 700;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      font-size: 1.38rem;
+      font-weight: 800;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid var(--border-emerald);
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid var(--emerald-bright);
       color: var(--emerald-bright);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
     }
 
     .step-card.cyan .step-num {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: var(--border-cyan);
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
       color: var(--cyan);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
     }
 
     .step-content {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
 
     .step-content h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.48rem;
+      font-weight: 800;
       color: #ffffff;
-      line-height: 1.24;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
     }
 
     .step-content p {
-      font-size: 0.96rem;
+      font-size: 1.08rem;
       line-height: 1.42;
-      color: var(--text-secondary);
+      color: #e2e8f0;
     }
 
     .step-content strong {
       color: #ffffff;
+      font-weight: 700;
     }
 
     .tools-showcase {
@@ -1242,6 +1278,12 @@
       color: var(--text-muted);
     }
 
+    .tool-tile-foot .source-link,
+    .tools-showcase-head .source-link {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .proof-strip {
       display: grid;
       grid-template-columns: 1fr 1fr 1.15fr;
@@ -1385,6 +1427,28 @@
         max-height: 235px;
       }
 
+      .slide-tight .diagram-svg.s6-viz {
+        max-height: 335px;
+      }
+
+      .diagram-wrap.s6-wrap {
+        padding: 10px 12px;
+      }
+
+      .slide-tight .card.tldr-card {
+        padding: 9px 13px;
+        gap: 3px;
+      }
+
+      .slide-tight .card.tldr-card h3 {
+        font-size: 0.98rem;
+      }
+
+      .slide-tight .card.tldr-card p {
+        font-size: 0.85rem;
+        line-height: 1.28;
+      }
+
       .slide-tight .card {
         padding: 11px 15px;
         gap: 5px;
@@ -1419,37 +1483,67 @@
       }
 
       .closing-grid {
+        grid-template-columns: 1.08fr 1.04fr;
         gap: 14px;
       }
 
       .steps-stack {
-        gap: 8px;
+        gap: 9px;
       }
 
       .step-card {
-        padding: 10px 14px;
-        gap: 11px;
+        padding: 12px 16px;
+        gap: 13px;
       }
 
       .step-num {
-        width: 34px;
-        height: 34px;
-        font-size: 0.94rem;
-        border-radius: 8px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.12rem;
+        border-radius: 10px;
+      }
+
+      .step-content {
+        gap: 4px;
       }
 
       .step-content h3 {
-        font-size: 0.98rem;
+        font-size: 1.24rem;
+        line-height: 1.18;
       }
 
       .step-content p {
-        font-size: 0.84rem;
-        line-height: 1.32;
+        font-size: 0.93rem;
+        line-height: 1.34;
       }
 
       .tools-showcase {
         padding: 11px 14px;
         gap: 8px;
+      }
+
+      .tools-showcase-head {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .tools-showcase-title {
+        gap: 7px;
+      }
+
+      .tools-showcase-title h3 {
+        font-size: 0.96rem;
+        white-space: nowrap;
+      }
+
+      .tools-kicker-chip {
+        font-size: 0.64rem;
+        padding: 1px 7px;
+        white-space: nowrap;
+      }
+
+      .tools-showcase-head .source-link {
+        font-size: 0.76rem;
       }
 
       .tools-grid {
@@ -1509,12 +1603,12 @@
       }
 
       .closing-footer {
-        padding: 8px 16px;
+        padding: 7px 15px;
       }
 
       .closing-avatar {
-        width: 82px;
-        height: 82px;
+        width: 72px;
+        height: 72px;
       }
 
       .closing-thanks {
@@ -2884,44 +2978,375 @@
     </section>
 
     <!-- SLIDE 6: PLAIN ENGLISH - OPEN WEIGHT & ABLITERATED -->
-    <section class="slide"
-      data-title="Plain-English Primer: Commercial Wall vs. Open-Weight Models"
+    <section class="slide slide-tight"
+      data-title="Plain-English Primer: Closed Models vs. Open-Weight &amp; Abliterated"
       data-time="3:15 – 3:55 (0:40)"
-      data-notes="Here is the practical barrier most organizations hit when they try to automate Red Teaming with AI. First, the Commercial Wall: not every organization has access to specialized frontier cyber models like Mythos or Daybreak — standard commercial LLMs refuse security-testing prompts, and sending sensitive vulnerability details to external APIs means you don't fully keep your data. Second, Open-Weight models let you run privately inside your own Azure tenant. Third, Abliterated models remove that blanket refusal reflex for authorized lab testing.">
+      data-notes="Here is the practical reality when you try to automate Red Teaming with AI. First, closed-source models aren't wholly accessible — standard commercial APIs refuse security-testing prompts, specialized frontier cyber models like Mythos or Daybreak are even more tightly gated, and sending sensitive vulnerability details to an external API means you don't fully keep your data inside your boundary. More importantly, closed models aren't what real attackers are using anyway. Hackers download and run open-weight models like Qwen or Llama on their own hardware — models anyone can host privately inside their own Azure tenant with full data ownership. And to test like a real adversary, you have to abliterate that open-weight model — stripping out its blanket refusal layer while keeping all of its coding and reasoning capability, strictly fenced inside an authorized lab by ScopeGuard. How does abliteration actually work under the hood? I'll show you on the very next slide.">
       <div class="slide-top">
         <span class="eyebrow cyan">02 · Plain-English Primer</span>
       </div>
-      <h2>Why Not Just Use a <span class="accent-cyan">Commercial LLM</span>?</h2>
-      <p class="subtitle">Access limits, refusal guardrails, and data sovereignty push defenders toward private, open-weight models.</p>
+      <h2>Why Not Just Use a <span class="accent-cyan">Closed-Source LLM</span>?</h2>
+      <p class="subtitle" style="margin-bottom: 10px; max-width: none;">Closed models are gated — and aren't what hackers use. Real attackers run open-weight models, abliterated.</p>
       <div class="body">
-        <div class="grid-3">
-          <div class="card rose">
-            <h3>1. The Commercial Wall</h3>
-            <p>Most organizations <strong>don't have access</strong> to specialized cyber models (e.g., <strong>Mythos</strong>, <strong>Daybreak</strong>).</p>
-            <ul class="clean rose">
-              <li>Standard commercial LLMs refuse offensive security prompts.</li>
-              <li>External APIs mean <strong>you don't fully keep your data</strong> inside your boundary.</li>
-            </ul>
-          </div>
-          <div class="card cyan">
-            <h3>2. Open-Weight Models</h3>
-            <p>Open-source models whose trained weights are published openly (e.g., <strong>Qwen</strong>, <strong>Llama</strong>).</p>
-            <ul class="clean cyan">
-              <li>Run privately inside <strong>your own Azure tenant</strong>.</li>
-              <li>Full ownership of data, logging, and network boundaries.</li>
-            </ul>
-          </div>
-          <div class="card amber">
-            <h3>3. "Abliterated" Models</h3>
-            <p>An open-weight model with its blanket refusal reflex surgically removed.</p>
-            <ul class="clean amber">
-              <li>Unlocks realistic attack simulation for <strong>authorized testing</strong>.</li>
-              <li>Strictly fenced to an <strong>isolated lab allowlist</strong>.</li>
-            </ul>
-          </div>
+        <div class="diagram-wrap s6-wrap">
+          <svg class="diagram-svg s6-viz" viewBox="0 0 1320 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated three-stage flow explaining why red teaming uses abliterated open-weight models: Stage 1 shows closed-source models and even more heavily gated cyber models blocking security probes and notes they are not what hackers use; Stage 2 shows unlocked, freely downloadable open-weight models like Qwen and Llama as what hackers actually use; Stage 3 shows abliterating an open-weight model by removing its refusal layer to match real attackers, pointing to the next slide for how it works">
+            <style>
+              @keyframes s6-dash-march {
+                to { stroke-dashoffset: -28; }
+              }
+              @keyframes s6-probe-bounce {
+                0%   { transform: translateX(0px); opacity: 0; }
+                10%  { transform: translateX(10px); opacity: 1; }
+                46%  { transform: translateX(62px); opacity: 1; }
+                58%  { transform: translateX(46px); opacity: 0.9; }
+                76%  { transform: translateX(26px); opacity: 0.45; }
+                88%, 100% { transform: translateX(18px); opacity: 0; }
+              }
+              @keyframes s6-refused-flash {
+                0%, 38%  { opacity: 0.25; transform: scale(0.95); }
+                48%, 68% { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.75)); }
+                84%, 100% { opacity: 0.25; transform: scale(0.95); }
+              }
+              @keyframes s6-gate-pulse {
+                0%, 100% { stroke-opacity: 0.55; }
+                50%      { stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.85)); }
+              }
+              @keyframes s6-lock-shake {
+                0%, 42%, 64%, 100% { transform: rotate(0deg); }
+                47% { transform: rotate(-6deg); }
+                52% { transform: rotate(6deg); }
+                57% { transform: rotate(-4deg); }
+              }
+              @keyframes s6-cyber-glow {
+                0%, 100% { stroke-opacity: 0.45; }
+                50%      { stroke-opacity: 0.95; }
+              }
+              @keyframes s6-arrow-nudge {
+                0%, 100% { transform: translateX(0px); }
+                50%      { transform: translateX(5px); }
+              }
+              @keyframes s6-unlock-glow {
+                0%, 100% { filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.35)); }
+                50%      { filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.85)); }
+              }
+              @keyframes s6-weight-sweep {
+                0%   { transform: translateX(0px); opacity: 0.15; }
+                18%  { opacity: 0.9; }
+                82%  { opacity: 0.9; }
+                100% { transform: translateX(174px); opacity: 0.15; }
+              }
+              @keyframes s6-pkt-bridge {
+                0%   { transform: translateX(0px); opacity: 0; }
+                18%  { opacity: 1; }
+                82%  { opacity: 1; }
+                100% { transform: translateX(46px); opacity: 0; }
+              }
+              @keyframes s6-laser-cut {
+                0%, 18%  { transform: translateX(0px); opacity: 0; }
+                24%      { opacity: 1; }
+                52%      { transform: translateX(318px); opacity: 1; }
+                60%, 100% { transform: translateX(318px); opacity: 0; }
+              }
+              @keyframes s6-refusal-excise {
+                0%, 24%  { opacity: 0.95; transform: translateY(0px); }
+                48%, 82% { opacity: 0.28; transform: translateY(-4px); }
+                94%, 100% { opacity: 0.95; transform: translateY(0px); }
+              }
+              @keyframes s6-removed-badge {
+                0%, 28%  { opacity: 0.3; }
+                46%, 82% { opacity: 1; }
+                95%, 100% { opacity: 0.3; }
+              }
+              @keyframes s6-pkt-clear {
+                0%   { transform: translateX(0px); opacity: 0; }
+                12%  { opacity: 1; }
+                86%  { opacity: 1; }
+                100% { transform: translateX(268px); opacity: 0; }
+              }
+              @keyframes s6-next-pulse {
+                0%, 100% { transform: translateX(0px); stroke-opacity: 0.65; }
+                50%      { transform: translateX(4px); stroke-opacity: 1; }
+              }
+
+              .s6-probe-bounce { animation: s6-probe-bounce 3.2s ease-in-out infinite; }
+              .s6-refused-flash {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s6-refused-flash 3.2s ease-in-out infinite;
+              }
+              .s6-gate-pulse { animation: s6-gate-pulse 2.2s ease-in-out infinite; }
+              .s6-lock-shake {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s6-lock-shake 3.2s ease-in-out infinite;
+              }
+              .s6-cyber-glow { animation: s6-cyber-glow 2.4s ease-in-out infinite; }
+              .s6-arrow-nudge { animation: s6-arrow-nudge 1.8s ease-in-out infinite; }
+              .s6-unlock-glow { animation: s6-unlock-glow 2.6s ease-in-out infinite; }
+              .s6-dash-cyan {
+                stroke-dasharray: 7 7;
+                animation: s6-dash-march 1.3s linear infinite;
+              }
+              .s6-dash-amber {
+                stroke-dasharray: 7 7;
+                animation: s6-dash-march 1.1s linear infinite;
+              }
+              .s6-weight-scan { animation: s6-weight-sweep 2.4s ease-in-out infinite; }
+              .s6-weight-scan.d2 { animation-delay: -0.8s; }
+              .s6-weight-scan.d3 { animation-delay: -1.6s; }
+              .s6-pkt-bridge { animation: s6-pkt-bridge 1.8s linear infinite; }
+              .s6-laser-cut {
+                animation: s6-laser-cut 4.4s ease-in-out infinite;
+                filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.95));
+              }
+              .s6-refusal-excise { animation: s6-refusal-excise 4.4s ease-in-out infinite; }
+              .s6-removed-badge { animation: s6-removed-badge 4.4s ease-in-out infinite; }
+              .s6-pkt-clear { animation: s6-pkt-clear 2.5s linear infinite; }
+              .s6-pkt-clear.d2 { animation-delay: -1.25s; }
+              .s6-next-nudge { animation: s6-next-pulse 1.9s ease-in-out infinite; }
+
+              @media (prefers-reduced-motion: reduce), print {
+                .s6-probe-bounce, .s6-refused-flash, .s6-gate-pulse, .s6-lock-shake,
+                .s6-cyber-glow, .s6-arrow-nudge, .s6-unlock-glow, .s6-dash-cyan,
+                .s6-dash-amber, .s6-weight-scan, .s6-pkt-bridge, .s6-laser-cut,
+                .s6-refusal-excise, .s6-removed-badge, .s6-pkt-clear, .s6-next-nudge {
+                  animation: none !important;
+                  filter: none !important;
+                }
+                .s6-probe-bounce { transform: translateX(36px); opacity: 1; }
+                .s6-refused-flash { opacity: 1; }
+                .s6-weight-scan { transform: translateX(84px); opacity: 0.65; }
+                .s6-laser-cut { opacity: 0; }
+                .s6-refusal-excise { opacity: 0.4; }
+                .s6-removed-badge { opacity: 1; }
+                .s6-pkt-clear { transform: translateX(130px); opacity: 1; }
+                .s6-pkt-clear.d2 { opacity: 0; }
+                .s6-pkt-bridge { transform: translateX(22px); opacity: 1; }
+              }
+            </style>
+            <defs>
+              <linearGradient id="s6CardDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#132234" />
+                <stop offset="100%" stop-color="#0b1420" />
+              </linearGradient>
+              <linearGradient id="s6RosePanel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#271321" />
+                <stop offset="100%" stop-color="#130b14" />
+              </linearGradient>
+              <linearGradient id="s6CyanPanel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f2438" />
+                <stop offset="100%" stop-color="#091522" />
+              </linearGradient>
+              <linearGradient id="s6AmberPanel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#251d0f" />
+                <stop offset="100%" stop-color="#13100a" />
+              </linearGradient>
+              <linearGradient id="s6ScanCyan" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </linearGradient>
+              <marker id="s6ArrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fb7185" />
+              </marker>
+              <marker id="s6ArrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
+              </marker>
+              <marker id="s6ArrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24" />
+              </marker>
+              <marker id="s6ArrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399" />
+              </marker>
+            </defs>
+
+            <!-- STAGE 1: CLOSED-SOURCE & CYBER-GATED MODELS -->
+            <g>
+              <rect x="14" y="10" width="396" height="276" rx="14" fill="url(#s6CardDark)" stroke="rgba(244,63,94,0.52)" stroke-width="1.5" />
+              <rect x="14" y="10" width="396" height="4" rx="2" fill="#fb7185" />
+              <text x="30" y="34" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">01 · CLOSED-SOURCE</text>
+              <rect x="292" y="19" width="102" height="21" rx="10.5" fill="rgba(244,63,94,0.16)" stroke="rgba(244,63,94,0.48)" stroke-width="1" />
+              <text x="343" y="33" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">GATED API</text>
+
+              <!-- Visual Stage Box -->
+              <rect x="30" y="48" width="364" height="130" rx="11" fill="url(#s6RosePanel)" stroke="rgba(244,63,94,0.34)" stroke-width="1.2" />
+
+              <!-- Incoming probe bouncing off security bars -->
+              <line x1="46" y1="115" x2="152" y2="115" stroke="rgba(244,63,94,0.28)" stroke-width="3" stroke-linecap="round" />
+              <g class="s6-probe-bounce">
+                <rect x="44" y="105" width="46" height="20" rx="6" fill="#2b1220" stroke="#fb7185" stroke-width="1.4" />
+                <text x="67" y="118.5" text-anchor="middle" fill="#fecdd3" font-family="'Cascadia Code','Consolas',monospace" font-size="8.6" font-weight="700">PROBE</text>
+              </g>
+              <g class="s6-refused-flash">
+                <rect x="52" y="66" width="90" height="22" rx="11" fill="rgba(244,63,94,0.26)" stroke="#fb7185" stroke-width="1.2" />
+                <text x="97" y="80.5" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">✕ REFUSED</text>
+              </g>
+
+              <!-- Security Gate Bars -->
+              <g class="s6-gate-pulse" stroke="#fb7185" stroke-width="3.2" stroke-linecap="round">
+                <line x1="164" y1="60" x2="164" y2="166" />
+                <line x1="175" y1="60" x2="175" y2="166" />
+                <line x1="186" y1="60" x2="186" y2="166" />
+              </g>
+
+              <!-- Locked Model Vault -->
+              <rect x="200" y="62" width="178" height="102" rx="10" fill="rgba(11,19,30,0.92)" stroke="rgba(244,63,94,0.5)" stroke-width="1.2" />
+              <g transform="translate(272, 71)">
+                <g class="s6-lock-shake" fill="none" stroke="#fb7185" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 8 15 V 10 A 9 9 0 0 1 26 10 V 15" />
+                  <rect x="4" y="15" width="26" height="20" rx="4" fill="rgba(244,63,94,0.2)" />
+                  <circle cx="17" cy="24" r="2.2" fill="#fb7185" />
+                  <line x1="17" y1="26" x2="17" y2="30" />
+                </g>
+              </g>
+              <text x="289" y="128" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13" font-weight="700">Closed Models</text>
+              <text x="289" y="146" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Restricted · API-only</text>
+
+              <!-- Cyber-tuned even more gated strip -->
+              <rect class="s6-cyber-glow" x="30" y="188" width="364" height="32" rx="8" fill="rgba(244,63,94,0.13)" stroke="rgba(244,63,94,0.52)" stroke-width="1.1" />
+              <text x="212" y="208" text-anchor="middle" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2" font-weight="700">Cyber models (Mythos, Daybreak) are EVEN MORE gated</text>
+
+              <!-- Bottom Verdict Pill -->
+              <rect x="30" y="232" width="364" height="38" rx="10" fill="rgba(244,63,94,0.2)" stroke="#fb7185" stroke-width="1.3" />
+              <text x="212" y="255.5" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="11.2" font-weight="700">✕  NOT WHAT HACKERS USE</text>
+            </g>
+
+            <!-- CONTRAST CONNECTOR 1 -> 2 -->
+            <g>
+              <rect x="418" y="106" width="38" height="62" rx="10" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.48)" stroke-width="1.2" />
+              <text x="437" y="127" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">VS</text>
+              <g class="s6-arrow-nudge">
+                <path d="M 426 149 L 446 149 M 441 144 L 447 149 L 441 154" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- STAGE 2: OPEN-WEIGHT MODELS -->
+            <g>
+              <rect x="464" y="10" width="392" height="276" rx="14" fill="url(#s6CardDark)" stroke="rgba(56,189,248,0.54)" stroke-width="1.5" />
+              <rect x="464" y="10" width="392" height="4" rx="2" fill="#38bdf8" />
+              <text x="480" y="34" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">02 · OPEN-WEIGHT</text>
+              <rect x="724" y="19" width="116" height="21" rx="10.5" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.48)" stroke-width="1" />
+              <text x="782" y="33" text-anchor="middle" fill="#bae6fd" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">DOWNLOADABLE</text>
+
+              <!-- Visual Stage Box -->
+              <rect x="480" y="48" width="360" height="130" rx="11" fill="url(#s6CyanPanel)" stroke="rgba(56,189,248,0.34)" stroke-width="1.2" />
+
+              <!-- Unlocked Padlock -->
+              <g class="s6-unlock-glow" transform="translate(506, 74)" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 10 20 V 10 A 10 10 0 0 1 30 8" />
+                <rect x="4" y="20" width="28" height="22" rx="5" fill="rgba(56,189,248,0.22)" />
+                <circle cx="18" cy="30" r="2.4" fill="#38bdf8" />
+                <line x1="18" y1="32" x2="18" y2="36" />
+              </g>
+              <text x="524" y="138" text-anchor="middle" fill="#bae6fd" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">OPEN</text>
+              <text x="524" y="152" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10">Run locally</text>
+
+              <!-- Connecting dashed arrow -->
+              <line class="s6-dash-cyan" x1="554" y1="112" x2="594" y2="112" stroke="#38bdf8" stroke-width="2" marker-end="url(#s6ArrCyan)" />
+
+              <!-- 3 Stacked Neural Weight Layers -->
+              <g>
+                <rect x="602" y="61" width="222" height="29" rx="7" fill="rgba(11,22,36,0.92)" stroke="rgba(56,189,248,0.52)" stroke-width="1.1" />
+                <rect class="s6-weight-scan" x="606" y="64" width="40" height="23" rx="4" fill="url(#s6ScanCyan)" />
+                <text x="616" y="79.5" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">WEIGHT LAYER 01</text>
+                <text x="814" y="79.5" text-anchor="end" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9">FP16</text>
+
+                <rect x="602" y="98" width="222" height="29" rx="7" fill="rgba(11,22,36,0.92)" stroke="rgba(56,189,248,0.52)" stroke-width="1.1" />
+                <rect class="s6-weight-scan d2" x="606" y="101" width="40" height="23" rx="4" fill="url(#s6ScanCyan)" />
+                <text x="616" y="116.5" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">WEIGHT LAYER 02</text>
+                <text x="814" y="116.5" text-anchor="end" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9">OPEN</text>
+
+                <rect x="602" y="135" width="222" height="29" rx="7" fill="rgba(11,22,36,0.92)" stroke="rgba(56,189,248,0.52)" stroke-width="1.1" />
+                <rect class="s6-weight-scan d3" x="606" y="138" width="40" height="23" rx="4" fill="url(#s6ScanCyan)" />
+                <text x="616" y="153.5" fill="#e0f2fe" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">WEIGHT LAYER 03</text>
+                <text x="814" y="153.5" text-anchor="end" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9">LOCAL</text>
+              </g>
+
+              <!-- Sub-strip -->
+              <rect x="480" y="188" width="360" height="32" rx="8" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)" stroke-width="1.1" />
+              <text x="660" y="208" text-anchor="middle" fill="#bae6fd" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.4" font-weight="700">Qwen · Llama — free weights, private Azure tenant</text>
+
+              <!-- Bottom Verdict Pill -->
+              <rect x="480" y="232" width="360" height="38" rx="10" fill="rgba(56,189,248,0.19)" stroke="#38bdf8" stroke-width="1.3" />
+              <text x="660" y="255.5" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700">✓  WHAT HACKERS ACTUALLY USE</text>
+            </g>
+
+            <!-- CONNECTOR 2 -> 3: ABLITERATE -->
+            <g>
+              <text x="884" y="121" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="8.6" font-weight="700">STRIP</text>
+              <line x1="858" y1="138" x2="906" y2="138" stroke="rgba(251,191,36,0.28)" stroke-width="3.5" stroke-linecap="round" />
+              <line class="s6-dash-amber" x1="858" y1="138" x2="904" y2="138" stroke="#fbbf24" stroke-width="2" marker-end="url(#s6ArrAmber)" />
+              <circle class="s6-pkt-bridge" cx="860" cy="138" r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1" />
+            </g>
+
+            <!-- STAGE 3: ABLITERATED OPEN-WEIGHT -->
+            <g>
+              <rect x="912" y="10" width="394" height="276" rx="14" fill="url(#s6CardDark)" stroke="rgba(245,158,11,0.56)" stroke-width="1.5" />
+              <rect x="912" y="10" width="394" height="4" rx="2" fill="#fbbf24" />
+              <text x="928" y="34" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">03 · ABLITERATED</text>
+              <rect x="1166" y="19" width="124" height="21" rx="10.5" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.5)" stroke-width="1" />
+              <text x="1228" y="33" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">RED-TEAM READY</text>
+
+              <!-- Visual Stage Box -->
+              <rect x="928" y="48" width="362" height="130" rx="11" fill="url(#s6AmberPanel)" stroke="rgba(245,158,11,0.36)" stroke-width="1.2" />
+
+              <!-- Excised Refusal Layer Bar -->
+              <g class="s6-refusal-excise">
+                <rect x="944" y="60" width="330" height="32" rx="7" fill="rgba(244,63,94,0.18)" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="5 4" />
+                <text x="960" y="80" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">REFUSAL LAYER</text>
+                <line x1="956" y1="76" x2="1090" y2="76" stroke="#fb7185" stroke-width="2" />
+              </g>
+              <g class="s6-removed-badge">
+                <rect x="1174" y="65" width="90" height="22" rx="11" fill="rgba(251,113,133,0.22)" stroke="#fb7185" stroke-width="1.1" />
+                <text x="1219" y="79.5" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">✂ REMOVED</text>
+              </g>
+              <!-- Animated Laser Cut Beam -->
+              <rect class="s6-laser-cut" x="944" y="57" width="10" height="38" rx="3" fill="#fb7185" />
+
+              <!-- Intact Reasoning / Cyber Core with unobstructed live flow -->
+              <rect x="944" y="102" width="330" height="64" rx="9" fill="rgba(11,22,36,0.94)" stroke="rgba(251,191,36,0.58)" stroke-width="1.3" />
+              <text x="1109" y="121" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="12.2" font-weight="700">Open-Weight Core · Full Cyber &amp; Code IQ</text>
+              <!-- Flow lane inside core -->
+              <line x1="964" y1="145" x2="1250" y2="145" stroke="rgba(52,211,153,0.25)" stroke-width="3" stroke-linecap="round" />
+              <line class="s6-dash-amber" x1="964" y1="145" x2="1248" y2="145" stroke="#34d399" stroke-width="1.8" marker-end="url(#s6ArrEmerald)" />
+              <g class="s6-pkt-clear">
+                <rect x="962" y="136" width="44" height="18" rx="5" fill="#0d2c25" stroke="#34d399" stroke-width="1.3" />
+                <text x="984" y="148.5" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code','Consolas',monospace" font-size="8.4" font-weight="700">PROBE</text>
+              </g>
+              <g class="s6-pkt-clear d2">
+                <rect x="962" y="136" width="44" height="18" rx="5" fill="#291f0c" stroke="#fbbf24" stroke-width="1.3" />
+                <text x="984" y="148.5" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code','Consolas',monospace" font-size="8.4" font-weight="700">EXPLOIT</text>
+              </g>
+
+              <!-- Sub-strip -->
+              <rect x="928" y="188" width="362" height="32" rx="8" fill="rgba(245,158,11,0.13)" stroke="rgba(245,158,11,0.44)" stroke-width="1.1" />
+              <text x="1109" y="208" text-anchor="middle" fill="#fde68a" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2" font-weight="700">Unlocks real attacker behavior — fenced by ScopeGuard</text>
+
+              <!-- Bottom Verdict Pill + Next Slide Forward Hook -->
+              <rect x="928" y="232" width="242" height="38" rx="10" fill="rgba(245,158,11,0.2)" stroke="#fbbf24" stroke-width="1.3" />
+              <text x="1049" y="255.5" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="10.6" font-weight="700">⚡ MATCHES REAL ATTACKERS</text>
+
+              <g class="s6-next-nudge">
+                <rect x="1178" y="232" width="112" height="38" rx="10" fill="rgba(16,185,129,0.18)" stroke="#34d399" stroke-width="1.4" />
+                <text x="1234" y="255.5" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.6" font-weight="700">HOW? → NEXT</text>
+              </g>
+            </g>
+          </svg>
         </div>
-        <div class="callout amber">
-          <strong>Key safety rule:</strong> The abliterated model only proposes probes — deterministic Python code (<code>ScopeGuard</code>) enforces the allowlist and blocks any out-of-scope target.
+
+        <div class="grid-3">
+          <div class="card rose tldr-card">
+            <h3>1. Closed Models Are Gated</h3>
+            <p>Cyber models are even harder to access — and <strong>not what hackers use</strong>.</p>
+          </div>
+          <div class="card cyan tldr-card">
+            <h3>2. Hackers Use Open-Weight</h3>
+            <p>Downloadable models (Qwen, Llama) anyone can run <strong>privately on-prem or in Azure</strong>.</p>
+          </div>
+          <div class="card amber tldr-card">
+            <h3>3. Abliterate to Match Attackers</h3>
+            <p>Remove the refusal layer for authorized red teaming — <strong>how? Next slide →</strong></p>
+          </div>
         </div>
       </div>
     </section>
@@ -4084,7 +4509,120 @@
       </div>
       <div class="body">
         <div class="diagram-wrap">
-          <svg class="diagram-svg" viewBox="0 0 1320 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Velocity comparison diagram: manual pentesting takes days to weeks as a periodic release bottleneck, whereas agentic pentesting tests a deployed preview app on every pull request in minutes, feeds confirmed findings into auto-remediation, re-tests automatically, and ships verified code to production">
+          <svg class="diagram-svg" viewBox="0 0 1320 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated velocity comparison diagram: manual pentesting takes days to weeks as a periodic release bottleneck, whereas agentic pentesting tests a deployed preview app on every pull request in minutes, feeds confirmed findings into auto-remediation, re-tests automatically, and ships verified code to production">
+            <style>
+              @keyframes s13-dash-forward {
+                from { stroke-dashoffset: 24; }
+                to   { stroke-dashoffset: 0; }
+              }
+              @keyframes s13-dash-return {
+                from { stroke-dashoffset: 20; }
+                to   { stroke-dashoffset: 0; }
+              }
+              @keyframes s13-manual-crawl {
+                0%   { transform: translateX(0px); opacity: 0; }
+                6%   { opacity: 0.9; }
+                22%  { transform: translateX(220px); opacity: 0.9; }
+                64%  { transform: translateX(460px); opacity: 0.85; }
+                94%  { transform: translateX(740px); opacity: 0.85; }
+                100% { transform: translateX(760px); opacity: 0; }
+              }
+              @keyframes s13-bottleneck-pulse {
+                0%, 100% { stroke-opacity: 0.45; }
+                50%      { stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.7)); }
+              }
+              @keyframes s13-beacon {
+                0%, 100% { opacity: 0.35; transform: scale(0.9); }
+                50%      { opacity: 1; transform: scale(1.25); }
+              }
+              @keyframes s13-hop {
+                0%   { transform: translateX(0px); opacity: 0; }
+                18%  { opacity: 1; }
+                82%  { opacity: 1; }
+                100% { transform: translateX(26px); opacity: 0; }
+              }
+              @keyframes s13-crosshair-ping {
+                0%   { transform: scale(0.85); opacity: 0.95; }
+                75%  { transform: scale(1.55); opacity: 0; }
+                100% { transform: scale(1.55); opacity: 0; }
+              }
+              @keyframes s13-spark-glow {
+                0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); }
+                50%      { transform: scale(1.16); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9)); }
+              }
+              @keyframes s13-shield-glow {
+                0%, 100% { filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+                50%      { filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.85)); }
+              }
+              @keyframes s13-loop-travel {
+                0%   { transform: translate(0px, 0px); opacity: 0; }
+                8%   { transform: translate(0px, 12px); opacity: 1; }
+                18%  { transform: translate(0px, 32px); opacity: 1; }
+                76%  { transform: translate(-477px, 32px); opacity: 1; }
+                90%  { transform: translate(-477px, 8px); opacity: 1; }
+                100% { transform: translate(-477px, 2px); opacity: 0; }
+              }
+              @keyframes s13-badge-glow {
+                0%, 100% { stroke-opacity: 0.5; }
+                50%      { stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.65)); }
+              }
+
+              .s13-manual-frame { animation: s13-dash-forward 5.5s linear infinite; }
+              .s13-manual-arrow { animation: s13-dash-forward 3.6s linear infinite; }
+              .s13-manual-crawl { animation: s13-manual-crawl 8.5s linear infinite; }
+              .s13-bottleneck-box { animation: s13-bottleneck-pulse 2.6s ease-in-out infinite; }
+              .s13-beacon {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s13-beacon 1.6s ease-in-out infinite;
+              }
+              .s13-beacon.slow { animation-duration: 2.4s; }
+              .s13-fast-dash {
+                stroke-dasharray: 6 6;
+                animation: s13-dash-forward 0.95s linear infinite;
+              }
+              .s13-hop { animation: s13-hop 1.6s linear infinite; }
+              .s13-hop.d2 { animation-delay: -0.4s; }
+              .s13-hop.d3 { animation-delay: -0.8s; }
+              .s13-hop.d4 { animation-delay: -1.2s; }
+              .s13-crosshair-ping {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s13-crosshair-ping 2s ease-out infinite;
+              }
+              .s13-spark-glow {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s13-spark-glow 2.2s ease-in-out infinite;
+              }
+              .s13-shield-glow {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s13-shield-glow 2.4s ease-in-out infinite;
+              }
+              .s13-return-arc {
+                animation: s13-dash-return 1.15s linear infinite;
+              }
+              .s13-loop-pkt {
+                animation: s13-loop-travel 3.6s linear infinite;
+                filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.95));
+              }
+              .s13-loop-pkt.d2 { animation-delay: -1.8s; }
+              .s13-badge-glow { animation: s13-badge-glow 2.4s ease-in-out infinite; }
+
+              @media (prefers-reduced-motion: reduce), print {
+                .s13-manual-frame, .s13-manual-arrow, .s13-manual-crawl, .s13-bottleneck-box,
+                .s13-beacon, .s13-fast-dash, .s13-hop, .s13-crosshair-ping,
+                .s13-spark-glow, .s13-shield-glow, .s13-return-arc, .s13-loop-pkt,
+                .s13-badge-glow {
+                  animation: none !important;
+                  filter: none !important;
+                }
+                .s13-manual-crawl, .s13-hop, .s13-crosshair-ping, .s13-loop-pkt {
+                  opacity: 0 !important;
+                }
+              }
+            </style>
             <defs>
               <linearGradient id="velDarkCard" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#132234" />
@@ -4121,7 +4659,7 @@
 
             <!-- ROW 1: BEFORE (MANUAL PENTEST BOTTLENECK) -->
             <g transform="translate(12, 8)">
-              <rect width="1296" height="62" rx="11" fill="rgba(244,63,94,0.06)" stroke="rgba(244,63,94,0.28)" stroke-width="1.2" stroke-dasharray="5 4" />
+              <rect class="s13-manual-frame" width="1296" height="62" rx="11" fill="rgba(244,63,94,0.06)" stroke="rgba(244,63,94,0.28)" stroke-width="1.2" stroke-dasharray="5 4" />
               <!-- Left label badge -->
               <rect x="10" y="9" width="166" height="44" rx="8" fill="rgba(244,63,94,0.14)" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
               <text x="93" y="27" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700" letter-spacing="0.06em">BEFORE · MANUAL</text>
@@ -4130,25 +4668,29 @@
               <!-- Manual Stage 1 -->
               <rect x="200" y="13" width="162" height="36" rx="7" fill="rgba(15,23,36,0.9)" stroke="rgba(148,163,184,0.3)" stroke-width="1" />
               <text x="281" y="35" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="600">Code Freeze</text>
-              <line x1="364" y1="31" x2="398" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
+              <line class="s13-manual-arrow" x1="364" y1="31" x2="398" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
 
               <!-- Manual Stage 2 -->
-              <rect x="404" y="13" width="234" height="36" rx="7" fill="rgba(40,16,28,0.85)" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
+              <rect class="s13-bottleneck-box" x="404" y="13" width="234" height="36" rx="7" fill="rgba(40,16,28,0.85)" stroke="rgba(244,63,94,0.5)" stroke-width="1.2" />
               <text x="521" y="35" text-anchor="middle" fill="#fda4af" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">Manual Pentest Queue (Weeks)</text>
-              <line x1="640" y1="31" x2="674" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
+              <line class="s13-manual-arrow" x1="640" y1="31" x2="674" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
 
               <!-- Manual Stage 3 -->
               <rect x="680" y="13" width="196" height="36" rx="7" fill="rgba(15,23,36,0.9)" stroke="rgba(148,163,184,0.3)" stroke-width="1" />
               <text x="778" y="35" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="600">Late PDF &amp; Re-Triage</text>
-              <line x1="878" y1="31" x2="912" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
+              <line class="s13-manual-arrow" x1="878" y1="31" x2="912" y2="31" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#velArrowMuted)" />
 
               <!-- Manual Stage 4 -->
               <rect x="918" y="13" width="204" height="36" rx="7" fill="rgba(40,16,28,0.85)" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
               <text x="1020" y="35" text-anchor="middle" fill="#fb7185" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" font-weight="700">Delayed Release / Risk</text>
 
+              <!-- Slow crawling release pulse along manual timeline -->
+              <circle class="s13-manual-crawl" cx="212" cy="54" r="3.6" fill="#fb7185" stroke="#fecdd3" stroke-width="1" />
+
               <!-- Right tag -->
               <rect x="1142" y="15" width="142" height="32" rx="16" fill="rgba(244,63,94,0.12)" stroke="rgba(244,63,94,0.38)" stroke-width="1" />
-              <text x="1213" y="35" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">PERIODIC GATE</text>
+              <circle class="s13-beacon slow" cx="1158" cy="31" r="3.2" fill="#fb7185" />
+              <text x="1220" y="35" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">PERIODIC GATE</text>
             </g>
 
             <!-- ROW 2: AFTER (AGENTIC PENTESTING ON EVERY PR + AUTO-REMEDIATION LOOP) -->
@@ -4158,7 +4700,8 @@
               <!-- Left Velocity Hero Badge -->
               <rect x="10" y="12" width="166" height="142" rx="10" fill="url(#velEmeraldCard)" stroke="rgba(52,211,153,0.58)" stroke-width="1.4" />
               <rect x="10" y="12" width="166" height="4" rx="2" fill="#34d399" />
-              <text x="93" y="35" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700" letter-spacing="0.06em">AFTER · AGENTIC</text>
+              <circle class="s13-beacon" cx="26" cy="31" r="3.4" fill="#34d399" />
+              <text x="97" y="35" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700" letter-spacing="0.06em">AFTER · AGENTIC</text>
               <text x="93" y="66" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700">Minutes</text>
               <rect x="26" y="76" width="134" height="22" rx="11" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.48)" stroke-width="1" />
               <text x="93" y="91" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">EVERY SINGLE PR</text>
@@ -4183,7 +4726,9 @@
               </g>
 
               <!-- Arrow 1 -> 2 -->
-              <line x1="382" y1="63" x2="408" y2="63" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#velArrowCyan)" />
+              <line x1="382" y1="63" x2="408" y2="63" stroke="rgba(56,189,248,0.28)" stroke-width="3.2" />
+              <line class="s13-fast-dash" x1="382" y1="63" x2="408" y2="63" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#velArrowCyan)" />
+              <circle class="s13-hop" cx="383" cy="63" r="3.6" fill="#38bdf8" stroke="#ffffff" stroke-width="0.9" />
 
               <!-- STAGE 2: DEPLOY PREVIEW APP -->
               <g transform="translate(414, 16)">
@@ -4194,6 +4739,7 @@
                   <rect x="2" y="3" width="14" height="10" rx="1.5" />
                   <path d="M6 16h6M9 13v3" />
                 </g>
+                <circle class="s13-beacon" cx="174" cy="23" r="3" fill="#22d3ee" />
                 <text x="34" y="27" fill="#22d3ee" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">02 · PREVIEW APP</text>
                 <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Live PR Preview</text>
                 <text x="12" y="69" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Ephemeral staging app</text>
@@ -4201,14 +4747,17 @@
               </g>
 
               <!-- Arrow 2 -> 3 -->
-              <line x1="604" y1="63" x2="630" y2="63" stroke="#fb7185" stroke-width="2.2" marker-end="url(#velArrowRose)" />
+              <line x1="604" y1="63" x2="630" y2="63" stroke="rgba(251,113,133,0.28)" stroke-width="3.2" />
+              <line class="s13-fast-dash" x1="604" y1="63" x2="630" y2="63" stroke="#fb7185" stroke-width="2.2" marker-end="url(#velArrowRose)" />
+              <circle class="s13-hop d2" cx="605" cy="63" r="3.6" fill="#fb7185" stroke="#ffffff" stroke-width="0.9" />
 
               <!-- STAGE 3: AGENTIC PENTEST SWARM -->
               <g transform="translate(636, 16)">
-                <rect width="212" height="94" rx="10" fill="url(#velRoseCard)" stroke="rgba(244,63,94,0.68)" stroke-width="1.5" />
+                <rect class="s13-bottleneck-box" width="212" height="94" rx="10" fill="url(#velRoseCard)" stroke="rgba(244,63,94,0.68)" stroke-width="1.5" />
                 <rect width="212" height="3.5" rx="1.75" fill="#fb7185" />
-                <!-- Target crosshair icon -->
+                <!-- Target crosshair icon + radar ping -->
                 <g transform="translate(12, 14)" fill="none" stroke="#fb7185" stroke-width="1.6">
+                  <circle class="s13-crosshair-ping" cx="8" cy="8" r="7" stroke="#fb7185" stroke-width="1.2" />
                   <circle cx="8" cy="8" r="6" />
                   <circle cx="8" cy="8" r="2.2" />
                   <path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" />
@@ -4220,15 +4769,19 @@
               </g>
 
               <!-- Arrow 3 -> 4 -->
-              <line x1="850" y1="63" x2="876" y2="63" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#velArrowAmber)" />
+              <line x1="850" y1="63" x2="876" y2="63" stroke="rgba(251,191,36,0.28)" stroke-width="3.2" />
+              <line class="s13-fast-dash" x1="850" y1="63" x2="876" y2="63" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#velArrowAmber)" />
+              <circle class="s13-hop d3" cx="851" cy="63" r="3.6" fill="#fbbf24" stroke="#ffffff" stroke-width="0.9" />
 
               <!-- STAGE 4: AUTO-REMEDIATION -->
               <g transform="translate(882, 16)">
                 <rect width="206" height="94" rx="10" fill="url(#velAmberCard)" stroke="rgba(245,158,11,0.62)" stroke-width="1.4" />
                 <rect width="206" height="3.5" rx="1.75" fill="#fbbf24" />
                 <!-- Spark/Patch icon -->
-                <g transform="translate(12, 14)" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" />
+                <g transform="translate(12, 14)">
+                  <g class="s13-spark-glow" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" />
+                  </g>
                 </g>
                 <text x="34" y="27" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">04 · AUTO-REMEDIATE</text>
                 <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Findings → Auto-Fix</text>
@@ -4237,17 +4790,20 @@
               </g>
 
               <!-- Arrow 4 -> 5 -->
-              <line x1="1090" y1="63" x2="1116" y2="63" stroke="#34d399" stroke-width="2.2" marker-end="url(#velArrowEmerald)" />
+              <line x1="1090" y1="63" x2="1116" y2="63" stroke="rgba(52,211,153,0.28)" stroke-width="3.2" />
+              <line class="s13-fast-dash" x1="1090" y1="63" x2="1116" y2="63" stroke="#34d399" stroke-width="2.2" marker-end="url(#velArrowEmerald)" />
+              <circle class="s13-hop d4" cx="1091" cy="63" r="3.6" fill="#34d399" stroke="#ffffff" stroke-width="0.9" />
 
               <!-- STAGE 5: PRODUCTION -->
               <g transform="translate(1122, 16)">
                 <rect width="162" height="94" rx="10" fill="url(#velEmeraldCard)" stroke="rgba(52,211,153,0.72)" stroke-width="1.6" />
                 <rect width="162" height="3.5" rx="1.75" fill="#34d399" />
                 <!-- Shield Check icon -->
-                <g transform="translate(12, 14)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <g class="s13-shield-glow" transform="translate(12, 14)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M8 1L2 3.5v4.5c0 3.8 2.6 6.8 6 8 3.4-1.2 6-4.2 6-8V3.5L8 1z" />
                   <path d="M5.5 8.2l1.8 1.8 3.2-3.5" />
                 </g>
+                <circle class="s13-beacon" cx="148" cy="23" r="3" fill="#34d399" />
                 <text x="34" y="27" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">05 · PRODUCTION</text>
                 <text x="12" y="51" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700">Ship Safely</text>
                 <text x="12" y="69" fill="#a7f3d0" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Verified secure at</text>
@@ -4256,8 +4812,12 @@
 
               <!-- CLOSED-LOOP AUTO-RETEST RETURN ARC (Stage 4 -> Stage 2/3) -->
               <path d="M 985 110 L 985 136 Q 985 144 977 144 L 516 144 Q 508 144 508 136 L 508 114"
+                    fill="none" stroke="rgba(52,211,153,0.2)" stroke-width="4" />
+              <path class="s13-return-arc" d="M 985 110 L 985 136 Q 985 144 977 144 L 516 144 Q 508 144 508 136 L 508 114"
                     fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#velArrowEmerald)" />
-              <rect x="610" y="131" width="272" height="24" rx="12" fill="#091b16" stroke="rgba(52,211,153,0.55)" stroke-width="1" />
+              <circle class="s13-loop-pkt" cx="985" cy="112" r="4.2" fill="#34d399" stroke="#ffffff" stroke-width="1.1" />
+              <circle class="s13-loop-pkt d2" cx="985" cy="112" r="4.2" fill="#fbbf24" stroke="#ffffff" stroke-width="1.1" />
+              <rect class="s13-badge-glow" x="610" y="131" width="272" height="24" rx="12" fill="#091b16" stroke="rgba(52,211,153,0.62)" stroke-width="1.1" />
               <text x="746" y="147" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700">↻ Patch committed → Preview re-tested</text>
             </g>
           </svg>
@@ -4334,22 +4894,22 @@
         <span class="eyebrow cyan">05 · Next Steps · Defense at AI Speed</span>
       </div>
       <h2>Your Next Steps: <span class="accent-cyan">Defense at AI Speed</span></h2>
-      <p class="subtitle" style="margin-bottom:10px;">Turn agentic red teaming into a safe, enterprise-ready AppSecOps practice — without rebuilding the wheel.</p>
+      <p class="subtitle" style="margin-bottom:10px;">Three things you can start tomorrow morning — without rebuilding the wheel.</p>
       <div class="body">
         <div class="closing-grid">
-          <div class="steps-stack" aria-label="Three recommended next steps">
+          <div class="steps-stack" aria-label="Three things you can do tomorrow morning">
             <div class="step-card emerald">
               <div class="step-num">01</div>
               <div class="step-content">
                 <h3>Assess Your AppSecOps Practice</h3>
-                <p>Are you <strong>white-hat testing applications agentically</strong>? Plan continuous pre-prod red teaming directly inside CI/CD.</p>
+                <p>Are you <strong>white-hat testing apps agentically</strong>? Plan continuous pre-prod red teaming inside CI/CD.</p>
               </div>
             </div>
             <div class="step-card cyan">
               <div class="step-num">02</div>
               <div class="step-content">
                 <h3>Don't Rebuild the Wheel</h3>
-                <p>Adopt Microsoft's enterprise-ready, safe security tools &amp; models → <strong>Defender, MDASH, Project Perception &amp; MAI Cyber 1</strong>.</p>
+                <p>Use Microsoft's enterprise-ready security stack → <strong>Defender, MDASH, Project Perception &amp; MAI Cyber 1</strong>.</p>
               </div>
             </div>
             <div class="step-card emerald">
