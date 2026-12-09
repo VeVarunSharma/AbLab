@@ -992,10 +992,10 @@
       line-height: 1.38;
     }
 
-    /* Closing Next Steps + Proof + Contact Layout (Slide 15) */
+    /* Closing Next Steps + Tools Showcase + Contact Layout (Slide 15) */
     .closing-grid {
       display: grid;
-      grid-template-columns: 1.08fr 1fr;
+      grid-template-columns: 0.92fr 1.28fr;
       gap: 18px;
       align-items: stretch;
       flex: 1;
@@ -1014,10 +1014,10 @@
       background: linear-gradient(180deg, rgba(16, 27, 41, 0.96), rgba(11, 19, 30, 0.96));
       border: 1px solid var(--border-subtle);
       border-radius: 13px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
     }
@@ -1027,11 +1027,11 @@
 
     .step-num {
       font-family: var(--font-mono);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1050,20 +1050,20 @@
     .step-content {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
 
     .step-content h3 {
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.24;
     }
 
     .step-content p {
-      font-size: 1.02rem;
-      line-height: 1.44;
+      font-size: 0.96rem;
+      line-height: 1.42;
       color: var(--text-secondary);
     }
 
@@ -1071,40 +1071,225 @@
       color: #ffffff;
     }
 
-    .proof-card {
+    .tools-showcase {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+      padding: 16px 18px;
+    }
+
+    .tools-showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      min-height: 0;
-      padding: 14px 18px;
+      flex-wrap: wrap;
     }
 
-    .proof-card .media-frame {
-      flex: 1;
-      min-height: 0;
-      padding: 10px 12px 8px;
-      gap: 6px;
+    .tools-showcase-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .proof-card .media-frame img {
+    .tools-kicker-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-cyan);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
       flex: 1;
       min-height: 0;
-      width: 100%;
-      height: 100%;
-      max-height: none;
-      object-fit: contain;
+    }
+
+    .tool-tile {
+      background: linear-gradient(180deg, rgba(8, 15, 25, 0.92), rgba(6, 11, 17, 0.92));
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 0;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .tool-tile.cyan { border-color: var(--border-cyan); }
+    .tool-tile.emerald { border-color: var(--border-emerald); }
+    .tool-tile.amber { border-color: var(--border-amber); }
+
+    .tool-tile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    .tool-tile.emerald .tool-icon {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: var(--border-emerald);
+      color: var(--emerald-bright);
+    }
+
+    .tool-tile.amber .tool-icon {
+      background: rgba(245, 158, 11, 0.13);
+      border-color: var(--border-amber);
+      color: var(--amber);
+    }
+
+    .tool-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .tool-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .tool-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tool-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .tool-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      white-space: nowrap;
+    }
+
+    .tool-tile.emerald .tool-chip {
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .tool-tile.amber .tool-chip {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .tool-desc {
+      font-size: 0.91rem;
+      line-height: 1.38;
+      color: var(--text-secondary);
+    }
+
+    .tool-desc strong {
+      color: #ffffff;
+    }
+
+    .tool-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .proof-pill {
+      background: rgba(6, 11, 17, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .proof-pill.cyan { border-color: var(--border-cyan); }
+    .proof-pill.emerald { border-color: var(--border-emerald); }
+
+    .proof-pill-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .proof-pill-lbl {
+      font-size: 0.76rem;
+      line-height: 1.28;
+      color: var(--text-secondary);
+    }
+
+    .proof-pill-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 3px;
+      flex-wrap: wrap;
     }
 
     .closing-footer {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.11), rgba(16, 27, 41, 0.96) 45%, rgba(11, 19, 30, 0.96));
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(16, 27, 41, 0.96) 45%, rgba(11, 19, 30, 0.96));
       border: 1px solid var(--border-emerald);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
       flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
     }
 
     .closing-thanks {
@@ -1112,6 +1297,17 @@
       align-items: center;
       gap: 16px;
       min-width: 0;
+    }
+
+    .closing-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--emerald-bright);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14), 0 6px 18px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
     }
 
     .closing-thanks-title {
@@ -1126,18 +1322,18 @@
     .closing-contact-meta {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       min-width: 0;
     }
 
     .closing-contact-name {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: #ffffff;
     }
 
     .closing-contact-links {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
       display: flex;
       flex-wrap: wrap;
@@ -1217,66 +1413,107 @@
       }
 
       .steps-stack {
-        gap: 9px;
+        gap: 8px;
       }
 
       .step-card {
-        padding: 11px 15px;
-        gap: 12px;
+        padding: 10px 14px;
+        gap: 11px;
       }
 
       .step-num {
         width: 34px;
         height: 34px;
-        font-size: 0.96rem;
+        font-size: 0.94rem;
         border-radius: 8px;
       }
 
       .step-content h3 {
-        font-size: 1.04rem;
+        font-size: 0.98rem;
       }
 
       .step-content p {
-        font-size: 0.9rem;
-        line-height: 1.36;
+        font-size: 0.84rem;
+        line-height: 1.32;
       }
 
-      .proof-card {
+      .tools-showcase {
         padding: 11px 14px;
         gap: 8px;
       }
 
-      .proof-card .media-frame {
-        padding: 8px 10px 6px;
+      .tools-grid {
+        gap: 8px;
+      }
+
+      .tool-tile {
+        padding: 9px 11px;
         gap: 5px;
       }
 
-      .proof-card .media-frame img {
-        max-height: none;
+      .tool-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
       }
 
-      .proof-card .media-caption {
-        font-size: 0.8rem;
+      .tool-icon svg {
+        width: 18px;
+        height: 18px;
       }
 
-      .closing-metric {
+      .tool-name {
+        font-size: 0.96rem;
+      }
+
+      .tool-chip {
+        font-size: 0.62rem;
+        padding: 1px 6px;
+      }
+
+      .tool-desc {
+        font-size: 0.79rem;
+        line-height: 1.3;
+      }
+
+      .tool-tile-foot {
+        padding-top: 4px;
+        font-size: 0.68rem;
+      }
+
+      .proof-strip {
+        gap: 8px;
+      }
+
+      .proof-pill {
         padding: 6px 9px;
       }
 
-      .closing-metric-val {
-        font-size: 1.08rem;
+      .proof-pill-val {
+        font-size: 0.92rem;
       }
 
-      .closing-metric-lbl {
-        font-size: 0.74rem;
+      .proof-pill-lbl {
+        font-size: 0.69rem;
+        line-height: 1.24;
       }
 
       .closing-footer {
-        padding: 9px 16px;
+        padding: 8px 16px;
+      }
+
+      .closing-avatar {
+        width: 82px;
+        height: 82px;
+      }
+
+      .closing-thanks {
+        gap: 13px;
       }
 
       .closing-thanks-title {
-        font-size: 1.16rem;
+        font-size: 1.14rem;
+        padding-right: 12px;
       }
 
       .closing-contact-name {
@@ -1284,7 +1521,7 @@
       }
 
       .closing-contact-links {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
       }
     }
 
@@ -2819,11 +3056,11 @@
       </div>
     </section>
 
-    <!-- SLIDE 15: NEXT STEPS, ENTERPRISE PROOF & CLOSE -->
+    <!-- SLIDE 15: NEXT STEPS, ENTERPRISE TOOLS SHOWCASE & CLOSE -->
     <section class="slide slide-tight"
       data-title="Next Steps: Defense at AI Speed &amp; Closing"
       data-time="9:30 – 10:00 (0:30)"
-      data-notes="To wrap up, here are three clear next steps. First, assess your AppSecOps practice: are you properly white-hat testing your applications agentically today? If not, make a plan to bring continuous red teaming into your pipelines. Second, don't rebuild the wheel — use enterprise-ready, safe Microsoft tools and frameworks including Microsoft Defender, MDASH, Project Perception, and MAI Cyber 1. As a proof point, Microsoft introduced MAI Cyber 1 Flash inside MDASH — our multi-agent vulnerability identification and remediation harness — delivering 96% on CyberGym (outperforming Mythos on the leaderboard) at 50% of the cost of leading models. Third, talk to your local Microsoft account team — we're here to help you design, pilot, and scale safely. Thank you, and feel free to reach out to me directly.">
+      data-notes="To wrap up, here are three clear next steps. First, assess your AppSecOps practice: are you properly white-hat testing your applications agentically today? If not, make a plan to bring continuous pre-prod red teaming into your pipelines. Second, don't rebuild the wheel — use Microsoft's enterprise-ready security stack showcased here: Microsoft Defender for unified cloud and XDR protection, MDASH as our multi-agent vulnerability identification and remediation harness, Project Perception for autonomous agentic security operations, and MAI Cyber 1 Flash — running inside MDASH and delivering 96% on CyberGym (outperforming Mythos on the leaderboard) at 50% of the cost of leading models. Third, talk to your local Microsoft account team — we're here to help you assess, pilot, and scale safely. Thank you, and feel free to reach out to me directly.">
       <div class="slide-top">
         <span class="eyebrow cyan">05 · Next Steps · Defense at AI Speed</span>
       </div>
@@ -2836,45 +3073,142 @@
               <div class="step-num">01</div>
               <div class="step-content">
                 <h3>Assess Your AppSecOps Practice</h3>
-                <p>Are you properly <strong>white-hat testing your applications agentically</strong>? If not, make a plan to bring continuous pre-prod red teaming into your pipelines.</p>
+                <p>Are you <strong>white-hat testing applications agentically</strong>? Plan continuous pre-prod red teaming directly inside CI/CD.</p>
               </div>
             </div>
             <div class="step-card cyan">
               <div class="step-num">02</div>
               <div class="step-content">
                 <h3>Don't Rebuild the Wheel</h3>
-                <p>Use enterprise-ready, safe Microsoft tools &amp; frameworks: <strong>Microsoft Defender</strong>, <strong>MDASH</strong>, <strong>Project Perception</strong> (<a class="source-link" href="https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system" target="_blank" rel="noopener">learn more ↗</a>), and <strong>MAI Cyber 1</strong>.</p>
+                <p>Adopt Microsoft's enterprise-ready, safe security tools &amp; models → <strong>Defender, MDASH, Project Perception &amp; MAI Cyber 1</strong>.</p>
               </div>
             </div>
             <div class="step-card emerald">
               <div class="step-num">03</div>
               <div class="step-content">
                 <h3>Talk to Your Local Microsoft Account Team</h3>
-                <p>We're here to help you assess, pilot, and scale safely across your teams and ministries — <strong>reach out to us!</strong></p>
+                <p>We're ready to help you assess, pilot, and scale safely across your teams and ministries — <strong>reach out to us!</strong></p>
               </div>
             </div>
           </div>
 
-          <div class="card cyan proof-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-              <h3 style="margin:0;">Enterprise Proof · <span class="accent-cyan">MAI Cyber 1 Flash</span></h3>
-              <a class="source-link" href="https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/" target="_blank" rel="noopener">microsoft.ai ↗</a>
-            </div>
-            <div class="closing-metrics">
-              <div class="closing-metric cyan">
-                <div class="closing-metric-val accent-cyan">96% CyberGym</div>
-                <div class="closing-metric-lbl">"Any crash" score — outperforms Mythos on the leaderboard</div>
+          <div class="card cyan tools-showcase" aria-label="Enterprise-ready Microsoft security tools">
+            <div class="tools-showcase-head">
+              <div class="tools-showcase-title">
+                <h3 style="margin:0;">Enterprise Security Stack</h3>
+                <span class="tools-kicker-chip">Step 02 · Ready Today</span>
               </div>
-              <div class="closing-metric emerald">
-                <div class="closing-metric-val accent-emerald">50% Cost</div>
-                <div class="closing-metric-lbl">World-class performance at half the cost of leading models</div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <a class="source-link" href="https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/" target="_blank" rel="noopener">microsoft.ai ↗</a>
+                <a class="source-link" href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/" target="_blank" rel="noopener">Security Blog ↗</a>
               </div>
             </div>
-            <div class="media-frame light-bg">
-              <img src="assets/mdash-benchmark.png" alt="Industry benchmark scatter chart showing Microsoft MDASH multi-model agentic security topping leading benchmarks" />
-              <div class="media-caption">
-                <span><strong>Inside MDASH</strong> — Multi-agent vulnerability ID &amp; remediation harness</span>
-                <a class="source-link" style="color:#0369a1;" href="https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/" target="_blank" rel="noopener">Microsoft Security Blog ↗</a>
+
+            <div class="tools-grid">
+              <article class="tool-tile cyan">
+                <div class="tool-tile-head">
+                  <div class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7.5 3v5.5c0 4.9-3.2 8.9-7.5 10.5-4.3-1.6-7.5-5.6-7.5-10.5V6L12 3z" />
+                      <path d="M9 12.2l2.1 2.1 4.2-4.4" />
+                    </svg>
+                  </div>
+                  <div class="tool-heading">
+                    <div class="tool-name-row">
+                      <span class="tool-name">Microsoft Defender</span>
+                    </div>
+                    <span class="tool-chip" style="align-self:flex-start;">Unified XDR &amp; Cloud</span>
+                  </div>
+                </div>
+                <p class="tool-desc">Unified protection across apps, cloud workloads, identities, and AI systems.</p>
+                <div class="tool-tile-foot">
+                  <span>Continuous runtime defense</span>
+                  <span class="accent-cyan">ENTERPRISE</span>
+                </div>
+              </article>
+
+              <article class="tool-tile emerald">
+                <div class="tool-tile-head">
+                  <div class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="5" r="2.2" />
+                      <circle cx="5.5" cy="17.5" r="2.2" />
+                      <circle cx="18.5" cy="17.5" r="2.2" />
+                      <circle cx="12" cy="12.5" r="2" />
+                      <path d="M12 7.2v3.3M10.3 13.7l-3.1 2.5M13.7 13.7l3.1 2.5" />
+                    </svg>
+                  </div>
+                  <div class="tool-heading">
+                    <div class="tool-name-row">
+                      <span class="tool-name">MDASH</span>
+                    </div>
+                    <span class="tool-chip" style="align-self:flex-start;">Agentic Harness</span>
+                  </div>
+                </div>
+                <p class="tool-desc">Multi-agent vulnerability identification &amp; remediation harness at AI speed.</p>
+                <div class="tool-tile-foot">
+                  <span>Multi-model · Find &amp; fix</span>
+                  <span class="accent-emerald">HARNESS</span>
+                </div>
+              </article>
+
+              <article class="tool-tile amber">
+                <div class="tool-tile-head">
+                  <div class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 12s3.7-6.2 9.5-6.2S21.5 12 21.5 12s-3.7 6.2-9.5 6.2S2.5 12 2.5 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M12 2.5v1.6M12 19.9v1.6" />
+                    </svg>
+                  </div>
+                  <div class="tool-heading">
+                    <div class="tool-name-row">
+                      <span class="tool-name">Project Perception</span>
+                    </div>
+                    <span class="tool-chip" style="align-self:flex-start;">Agentic System</span>
+                  </div>
+                </div>
+                <p class="tool-desc">Autonomous agentic security system for continuous detection and response.</p>
+                <div class="tool-tile-foot">
+                  <span>Microsoft Security</span>
+                  <a class="source-link" href="https://www.microsoft.com/en-us/security/business/microsoft-perception-agentic-system" target="_blank" rel="noopener">learn more ↗</a>
+                </div>
+              </article>
+
+              <article class="tool-tile cyan">
+                <div class="tool-tile-head">
+                  <div class="tool-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2.8L5.5 13.2h5.8l-1 8 8.2-10.7h-5.8L13 2.8z" />
+                    </svg>
+                  </div>
+                  <div class="tool-heading">
+                    <div class="tool-name-row">
+                      <span class="tool-name">MAI Cyber 1</span>
+                    </div>
+                    <span class="tool-chip" style="align-self:flex-start;">Flash · Security Model</span>
+                  </div>
+                </div>
+                <p class="tool-desc">Frontier cyber model <strong>inside MDASH</strong> — top benchmark accuracy at half the cost.</p>
+                <div class="tool-tile-foot">
+                  <span>Purpose-built cyber AI</span>
+                  <a class="source-link" href="https://microsoft.ai/news/introducing-mai-cyber-1-flash-inside-mdash/" target="_blank" rel="noopener">announcement ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="proof-strip" aria-label="MDASH and MAI Cyber 1 Flash benchmark proof points">
+              <div class="proof-pill cyan">
+                <div class="proof-pill-val accent-cyan">96% CyberGym</div>
+                <div class="proof-pill-lbl">"Any crash" — outperforms Mythos</div>
+              </div>
+              <div class="proof-pill emerald">
+                <div class="proof-pill-val accent-emerald">50% Cost</div>
+                <div class="proof-pill-lbl">Half the cost of leading models</div>
+              </div>
+              <div class="proof-pill cyan">
+                <div class="proof-pill-val" style="font-size:0.88rem; color:#ffffff;">MAI Cyber 1 Flash</div>
+                <div class="proof-pill-lbl">Inside <strong>MDASH</strong> multi-agent harness</div>
               </div>
             </div>
           </div>
@@ -2882,6 +3216,7 @@
 
         <div class="closing-footer">
           <div class="closing-thanks">
+            <img class="closing-avatar" src="assets/ve-headshot.jpg" alt="Ve Sharma headshot" />
             <div class="closing-thanks-title">Thank You</div>
             <div class="closing-contact-meta">
               <div class="closing-contact-name"><strong>Ve Sharma</strong> · Senior Solution Engineer — Software, Microsoft</div>
