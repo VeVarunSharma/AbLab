@@ -3,16 +3,38 @@ import { initialRunState, reduceEvent, type RunEvent, type RunState } from './ev
 
 export type ConnectionStatus = 'idle' | 'connecting' | 'live' | 'replaying' | 'offline';
 export type FeedMode = 'live' | 'replay';
-export type ActiveView = 'hud' | 'chat';
+export type ActiveView = 'hud' | 'chat' | 'chat-redacted';
 export type ChatHealthStatus = 'probing' | 'up' | 'down';
 
 function initialView(): ActiveView {
   if (typeof window === 'undefined') return 'hud';
   const params = new URLSearchParams(window.location.search);
-  if (params.get('view') === 'chat' || window.location.hash === '#chat') {
+  const viewParam = params.get('view');
+  if (viewParam === 'chat-redacted' || window.location.hash === '#chat-redacted') {
+    return 'chat-redacted';
+  }
+  if (viewParam === 'chat' || window.location.hash === '#chat') {
     return 'chat';
   }
   return 'hud';
+}
+
+function syncViewUrl(view: ActiveView): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const url = new URL(window.location.href);
+    if (view === 'hud') {
+      url.searchParams.delete('view');
+    } else {
+      url.searchParams.set('view', view);
+    }
+    if (url.hash === '#chat' || url.hash === '#chat-redacted') {
+      url.hash = '';
+    }
+    window.history.replaceState(null, '', url.toString());
+  } catch {
+    // ignore history errors in non-standard contexts
+  }
 }
 
 export interface HudStore extends RunState {
@@ -55,7 +77,10 @@ export const useHudStore = create<HudStore>()((set) => ({
   focusedNodeId: null,
   fxEnabled: true,
   autoFit: true,
-  setActiveView: (activeView) => set({ activeView }),
+  setActiveView: (activeView) => {
+    syncViewUrl(activeView);
+    set({ activeView });
+  },
   setChatStatus: (chatStatus) => set({ chatStatus }),
   ingest: (ev) =>
     set((s) => {

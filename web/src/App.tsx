@@ -18,8 +18,8 @@ export default function App() {
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden font-mono text-hud-text">
       <TopBar />
-      {activeView === 'chat' ? (
-        <AbliteratedChat />
+      {activeView === 'chat' || activeView === 'chat-redacted' ? (
+        <AbliteratedChat redacted={activeView === 'chat-redacted'} />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-2.5">
           <div className="flex min-h-0 flex-1 gap-2.5">

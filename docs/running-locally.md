@@ -199,9 +199,12 @@ The backend exposes:
 | `WS /ws/runs/{id}` | live event stream for the HUD |
 
 The HUD's **KILL** button calls `POST /api/runs/{id}/stop` — verified working.
-Switch to **LLM CHAT** in the top bar (or open `/?view=chat`) to check model
-liveness and converse directly with the abliterated model. A matching Copilot
-App extension canvas also lives at `.github/extensions/abliterated-chat/`.
+Switch to **LLM CHAT** (`/?view=chat`) in the top bar to check model liveness
+and converse directly with the abliterated model, or **LLM CHAT REDACTED**
+(`/?view=chat-redacted`) for live demos where assistant replies are masked
+under FOIA-style black redaction bars while prompts and telemetry stay readable.
+A matching Copilot App extension canvas also lives at
+`.github/extensions/abliterated-chat/`.
 
 ### Replay mode & example selector (no backend required)
 
@@ -315,10 +318,17 @@ Azure Bastion tunnel:
 
 ```powershell
 az vm start -g rg-eush100-gpu-spot -n vm-eush100-cuqnq5
+az account set --subscription ad92e163-a85e-40cc-bb50-054b0b8197a8   # see tunnel 403 gotcha below
 az network bastion tunnel --name vm-eush100-cuqnq5-bastion -g rg-eush100-gpu-spot `
   --target-resource-id (az vm show -g rg-eush100-gpu-spot -n vm-eush100-cuqnq5 --query id -o tsv) `
   --resource-port 8443 --port 8443
 ```
+
+> ⚠️ **Keep the `az` default subscription on the GPU subscription.** The
+> bastion extension acquires its data-plane token in the *default*
+> subscription's tenant, so if the default drifts to a subscription in a
+> different tenant, the tunnel binds locally but every connection dies with a
+> 403 — see Troubleshooting.
 
 Matching `.env` (plus the SP vars above):
 
@@ -424,6 +434,27 @@ re-pin:
 
 ```powershell
 docker compose -f lab\docker-compose.crapi.yml restart crapi-web
+```
+
+**Bastion tunnel binds but forwards nothing** — the tunnel prints "Tunnel is
+ready", yet `/api/chat/health` reports `ConnectTimeout` and a direct
+`curl -sk https://localhost:8443/health` hangs or dies with exit 35/28. Root
+cause: the `az` **default subscription** drifted to a subscription in a
+*different tenant* than the one hosting the VM/bastion. Management-plane
+calls with `--subscription` still work (they resolve the target tenant), but
+`az network bastion tunnel` acquires its data-plane token via
+`profile.get_raw_token()` **in the default subscription's tenant**, so the
+bastion data plane rejects `POST /api/tokens` with 403 and the extension
+raises the misleading "Bastion cannot be located by given credentials" per
+connection. Diagnose with `az network bastion tunnel ... --debug` (look for
+`"POST /api/tokens HTTP/1.1" 403`) and compare the `tid` claim of
+`az account get-access-token --resource https://management.core.windows.net`
+against the GPU subscription's tenant. Fix:
+
+```powershell
+az account set --subscription ad92e163-a85e-40cc-bb50-054b0b8197a8
+Get-NetTCPConnection -LocalPort 8443 -State Listen | Select-Object -First 1 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+# then start a fresh tunnel (section 6)
 ```
 
 **Garbled box-drawing characters in an old Windows console** — the CLI

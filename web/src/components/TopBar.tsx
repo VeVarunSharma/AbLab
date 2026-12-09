@@ -308,7 +308,7 @@ export default function TopBar() {
 
       <div className="h-7 w-px shrink-0 bg-white/[0.08]" />
 
-      {/* View switcher: OPS HUD vs ABLITERATED CHAT */}
+      {/* View switcher: OPS HUD vs LLM CHAT vs LLM CHAT REDACTED */}
       <nav
         aria-label="Primary view"
         className="flex shrink-0 items-center rounded-[6px] border border-white/[0.09] bg-black/40 p-0.5"
@@ -353,6 +353,23 @@ export default function TopBar() {
             }}
           />
           LLM CHAT
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveView('chat-redacted')}
+          aria-pressed={activeView === 'chat-redacted'}
+          className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-display text-[10px] font-semibold tracking-[0.16em] transition ${
+            activeView === 'chat-redacted'
+              ? 'border border-hud-red/55 bg-hud-red/12 text-hud-red shadow-[0_0_10px_rgba(255,77,99,0.24)]'
+              : 'border border-transparent text-hud-dim hover:text-hud-bright'
+          }`}
+          title="Live demo mode — assistant replies masked with classified blackout bars"
+        >
+          <span
+            className="inline-block h-2 w-2.5 rounded-[1px] border border-hud-red/60 bg-black"
+            aria-hidden="true"
+          />
+          LLM CHAT REDACTED
         </button>
       </nav>
 
