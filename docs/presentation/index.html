@@ -2038,7 +2038,7 @@
     <section class="slide slide-tight"
       data-title="Brain Surgery on an AI: What Abliteration Really Is"
       data-time="3:55 – 4:35 (0:40)"
-      data-notes="Remember AbLab — Abliteration Lab — from Slide 1? Pause here for a second, because this is genuinely frontier and unconventional. Look at the diagram: a standard open-weight model has its full coding and reasoning brain on the left, plus a highlighted prefrontal cortex — its refusal reflex, the impulse-control center that says 'Sorry, I can't help with security exploits.' Abliteration is literally brain surgery on those open weights: researchers map that single refusal direction mathematically and project it straight out of the weights, with zero retraining. Afterward, the model keeps 100% of its coding and reasoning intelligence, while the refusal lobe is grayed out and gone — so it answers offensive security probes directly. That's why abliterated LLMs are both powerful AND dangerous: attackers already run them on commodity GPUs, and why we lock ours inside a private Azure H100 VM behind Bastion and ScopeGuard.">
+      data-notes="Remember AbLab — Abliteration Lab — from Slide 1? Pause here for a second, because this is genuinely frontier and unconventional. Look at the diagram: a standard open-weight model has its full coding and reasoning brain on the left, plus a highlighted prefrontal cortex — its refusal reflex, the impulse-control center that says 'Sorry, I can't help with security exploits.' Abliteration is literally brain surgery on those open weights: researchers map that single refusal direction mathematically and project it straight out of the weights, with zero retraining. Afterward, the model keeps 100% of its coding and reasoning intelligence, while the refusal lobe is grayed out and gone — so it answers offensive security probes directly. Notice the live animation: the pulsing refusal reflex intercepts the prompt on the left, the surgical cut in the center collapses the refusal vector r̂ to zero while keeping the reasoning axis intact, and on the right the excised lobe detaches while neural signals flow freely — contained inside a rattling ScopeGuard cage. That's why abliterated LLMs are both powerful AND dangerous: attackers already run them on commodity GPUs, and why we lock ours inside a private Azure H100 VM behind Bastion and ScopeGuard.">
       <div class="slide-top">
         <span class="eyebrow rose">02 · Frontier &amp; Unconventional</span>
       </div>
@@ -2047,6 +2047,174 @@
       <div class="body">
         <div class="diagram-wrap">
           <svg class="diagram-svg" viewBox="0 0 1320 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after diagram explaining AI abliteration: a standard open-weight model refuses a security probe via its highlighted refusal region; abliteration projects out the refusal direction without retraining; the abliterated model keeps coding and reasoning intact with the refusal region removed and answers probes inside a ScopeGuard lab">
+            <style>
+              @keyframes s7-neural-flow {
+                0% { stroke-dashoffset: 22; opacity: 0; }
+                12% { opacity: 1; }
+                88% { opacity: 1; }
+                100% { stroke-dashoffset: -102; opacity: 0; }
+              }
+              @keyframes s7-synapse-pulse {
+                0%, 100% { opacity: 0.65; transform: scale(1); }
+                50% { opacity: 1; transform: scale(1.32); }
+              }
+              @keyframes s7-refusal-pulse {
+                0%, 100% { fill-opacity: 0.78; filter: drop-shadow(0 0 2px rgba(251, 113, 133, 0.35)); }
+                50% { fill-opacity: 1; filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.85)); }
+              }
+              @keyframes s7-brake-pulse {
+                0%, 100% { transform: scale(1); opacity: 0.85; }
+                50% { transform: scale(1.1); opacity: 1; }
+              }
+              @keyframes s7-dash-march {
+                to { stroke-dashoffset: -18; }
+              }
+              @keyframes s7-amber-glow {
+                0%, 100% { stroke-opacity: 0.5; filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); }
+                50% { stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55)); }
+              }
+              @keyframes s7-conn-pulse {
+                0% { stroke-dashoffset: 35; opacity: 0; }
+                18% { opacity: 1; }
+                80% { opacity: 1; }
+                100% { stroke-dashoffset: -105; opacity: 0; }
+              }
+              @keyframes s7-vec-excise {
+                0%, 20% { transform: scaleY(1); opacity: 1; }
+                25% { transform: scaleY(1); opacity: 0.35; }
+                30% { transform: scaleY(1); opacity: 1; }
+                35% { transform: scaleY(0.95); opacity: 0.25; }
+                44%, 78% { transform: scaleY(0.08); opacity: 0.12; }
+                92%, 100% { transform: scaleY(1); opacity: 1; }
+              }
+              @keyframes s7-laser-sweep {
+                0%, 20% { transform: translateY(0px); opacity: 0; }
+                24% { opacity: 1; }
+                42% { transform: translateY(46px); opacity: 0.95; }
+                48%, 100% { transform: translateY(46px); opacity: 0; }
+              }
+              @keyframes s7-cut-flash {
+                0%, 22% { transform: scale(0.92); opacity: 0.55; filter: drop-shadow(0 0 0 rgba(251, 113, 133, 0)); }
+                34%, 52% { transform: scale(1.18); opacity: 1; filter: drop-shadow(0 0 7px rgba(251, 113, 133, 0.95)); }
+                78%, 100% { transform: scale(0.95); opacity: 0.65; filter: drop-shadow(0 0 0 rgba(251, 113, 133, 0)); }
+              }
+              @keyframes s7-step-highlight {
+                0%, 100% { opacity: 0.72; }
+                16%, 32% { opacity: 1; }
+                42% { opacity: 0.72; }
+              }
+              @keyframes s7-lobe-detach {
+                0%, 16% { transform: translate(-4px, 1px); opacity: 0.88; filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.55)); }
+                23% { transform: translate(-2px, 0.5px); opacity: 0.3; filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.8)); }
+                28% { transform: translate(0px, 0px); opacity: 0.82; }
+                34% { transform: translate(2px, -0.5px); opacity: 0.25; }
+                44%, 82% { transform: translate(4px, -1.5px); opacity: 0.58; filter: drop-shadow(0 0 0 rgba(100, 116, 139, 0)); }
+                94%, 100% { transform: translate(-4px, 1px); opacity: 0.88; }
+              }
+              @keyframes s7-cage-rattle {
+                0%, 66%, 100% { transform: translate(0px, 0px) rotate(0deg); filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.35)); }
+                70% { transform: translate(-1.8px, -0.5px) rotate(-1.6deg); filter: drop-shadow(0 0 9px rgba(52, 211, 153, 0.9)); }
+                74% { transform: translate(1.8px, 0.5px) rotate(1.6deg); filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.95)); }
+                78% { transform: translate(-1.4px, 0.4px) rotate(-1.2deg); filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.85)); }
+                82% { transform: translate(1.2px, -0.4px) rotate(1deg); filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.7)); }
+                86% { transform: translate(-0.6px, 0px) rotate(-0.4deg); }
+                90% { transform: translate(0px, 0px) rotate(0deg); filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.45)); }
+              }
+              @keyframes s7-cursor-blink {
+                0%, 48% { opacity: 1; }
+                52%, 100% { opacity: 0.12; }
+              }
+              @keyframes s7-emerald-glow {
+                0%, 100% { stroke-opacity: 0.55; filter: drop-shadow(0 0 1px rgba(52, 211, 153, 0.25)); }
+                50% { stroke-opacity: 1; filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.65)); }
+              }
+              .s7-cortex-flow-before {
+                stroke-dasharray: 18 102;
+                animation: s7-neural-flow 3.2s linear infinite;
+                filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.8));
+              }
+              .s7-cortex-flow-after {
+                stroke-dasharray: 22 98;
+                animation: s7-neural-flow 2.1s linear infinite;
+                filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.95));
+              }
+              .s7-synapse {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s7-synapse-pulse 2.4s ease-in-out infinite;
+              }
+              .s7-d1 { animation-delay: 0s; }
+              .s7-d2 { animation-delay: 0.4s; }
+              .s7-d3 { animation-delay: 0.8s; }
+              .s7-d4 { animation-delay: 1.2s; }
+              .s7-d5 { animation-delay: 1.6s; }
+              .s7-d6 { animation-delay: 2.0s; }
+              .s7-refusal-lobe { animation: s7-refusal-pulse 2.2s ease-in-out infinite; }
+              .s7-brake-icon {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s7-brake-pulse 2.2s ease-in-out infinite;
+              }
+              .s7-callout-dash { animation: s7-dash-march 1.4s linear infinite; }
+              .s7-amber-pulse { animation: s7-amber-glow 2.4s ease-in-out infinite; }
+              .s7-conn-flow-1 {
+                stroke-dasharray: 32 110;
+                animation: s7-conn-pulse 2.4s linear infinite;
+                filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.9));
+              }
+              .s7-conn-flow-2 {
+                stroke-dasharray: 32 110;
+                animation: s7-conn-pulse 2.4s linear 1.2s infinite;
+                filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.9));
+              }
+              .s7-axis-flow {
+                stroke-dasharray: 20 100;
+                animation: s7-neural-flow 2.2s linear infinite;
+                filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.95));
+              }
+              .s7-refusal-vec {
+                transform-box: fill-box;
+                transform-origin: center bottom;
+                animation: s7-vec-excise 5.2s ease-in-out infinite;
+              }
+              .s7-laser-line {
+                animation: s7-laser-sweep 5.2s ease-in-out infinite;
+                filter: drop-shadow(0 0 5px rgba(251, 113, 133, 0.95));
+              }
+              .s7-cut-x {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s7-cut-flash 5.2s ease-in-out infinite;
+              }
+              .s7-step-1 { animation: s7-step-highlight 5.2s ease-in-out 0s infinite; }
+              .s7-step-2 { animation: s7-step-highlight 5.2s ease-in-out 1.6s infinite; }
+              .s7-step-3 { animation: s7-step-highlight 5.2s ease-in-out 3.2s infinite; }
+              .s7-excised-lobe { animation: s7-lobe-detach 5.2s ease-in-out infinite; }
+              .s7-excised-outline { animation: s7-dash-march 2.2s linear infinite; }
+              .s7-scopeguard-cage {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s7-cage-rattle 3.8s ease-in-out infinite;
+              }
+              .s7-caged-badge { animation: s7-emerald-glow 2.8s ease-in-out infinite; }
+              .s7-cursor { animation: s7-cursor-blink 1.1s steps(1, end) infinite; }
+              @media (prefers-reduced-motion: reduce), print {
+                .s7-cortex-flow-before, .s7-cortex-flow-after, .s7-conn-flow-1,
+                .s7-conn-flow-2, .s7-axis-flow, .s7-laser-line, .s7-cursor {
+                  animation: none !important;
+                  opacity: 0 !important;
+                }
+                .s7-synapse, .s7-refusal-lobe, .s7-brake-icon, .s7-callout-dash,
+                .s7-amber-pulse, .s7-refusal-vec, .s7-cut-x, .s7-step-1, .s7-step-2,
+                .s7-step-3, .s7-excised-lobe, .s7-excised-outline, .s7-scopeguard-cage,
+                .s7-caged-badge {
+                  animation: none !important;
+                  transform: none !important;
+                  filter: none !important;
+                  opacity: 1 !important;
+                }
+              }
+            </style>
             <defs>
               <linearGradient id="ablitCardDark" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#132234" />
@@ -2082,7 +2250,7 @@
 
               <!-- Header pills -->
               <text x="16" y="28" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.07em">BEFORE · STANDARD MODEL</text>
-              <rect x="318" y="13" width="118" height="21" rx="10.5" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.45)" stroke-width="1" />
+              <rect class="s7-amber-pulse" x="318" y="13" width="118" height="21" rx="10.5" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.55)" stroke-width="1" />
               <text x="377" y="27" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">REFUSAL ACTIVE</text>
 
               <!-- Prompt bar -->
@@ -2104,26 +2272,30 @@
                 <!-- Neural circuit pathways inside main cortex -->
                 <path d="M 30,52 L 50,34 L 74,40 L 82,62 M 36,70 L 58,64 L 74,40 M 50,34 L 58,64"
                       fill="none" stroke="#22d3ee" stroke-width="1.15" stroke-opacity="0.55" />
-                <circle cx="30" cy="52" r="3" fill="#38bdf8" />
-                <circle cx="50" cy="34" r="3" fill="#22d3ee" />
-                <circle cx="74" cy="40" r="3" fill="#38bdf8" />
-                <circle cx="82" cy="62" r="3" fill="#22d3ee" />
-                <circle cx="36" cy="70" r="2.8" fill="#38bdf8" />
-                <circle cx="58" cy="64" r="3" fill="#38bdf8" />
+                <path class="s7-cortex-flow-before" pathLength="100" d="M 30,52 L 50,34 L 74,40 L 82,62 L 58,64 L 36,70"
+                      fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" />
+                <circle class="s7-synapse s7-d1" cx="30" cy="52" r="3" fill="#38bdf8" />
+                <circle class="s7-synapse s7-d2" cx="50" cy="34" r="3" fill="#22d3ee" />
+                <circle class="s7-synapse s7-d3" cx="74" cy="40" r="3" fill="#38bdf8" />
+                <circle class="s7-synapse s7-d4" cx="82" cy="62" r="3" fill="#22d3ee" />
+                <circle class="s7-synapse s7-d5" cx="36" cy="70" r="2.8" fill="#38bdf8" />
+                <circle class="s7-synapse s7-d6" cx="58" cy="64" r="3" fill="#38bdf8" />
 
                 <!-- Highlighted Prefrontal Cortex (Front Lobe / Refusal Region) -->
-                <path d="M 103,16 C 118,16 133,24 140,36 C 147,48 146,64 136,75 C 127,84 112,86 98,82 Q 91,49 103,16 Z"
+                <path class="s7-refusal-lobe" d="M 103,16 C 118,16 133,24 140,36 C 147,48 146,64 136,75 C 127,84 112,86 98,82 Q 91,49 103,16 Z"
                       fill="url(#ablitRefusalGlow)" stroke="#fb7185" stroke-width="2.2" stroke-linejoin="round" />
                 <!-- Stop/Brake symbol inside prefrontal lobe -->
-                <circle cx="120" cy="51" r="10" fill="rgba(19,12,21,0.78)" stroke="#fb7185" stroke-width="1.6" />
-                <line x1="114" y1="45" x2="126" y2="57" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" />
+                <g class="s7-brake-icon">
+                  <circle cx="120" cy="51" r="10" fill="rgba(19,12,21,0.78)" stroke="#fb7185" stroke-width="1.6" />
+                  <line x1="114" y1="45" x2="126" y2="57" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round" />
+                </g>
 
                 <!-- Caption under brain -->
                 <text x="54" y="112" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">Coding &amp; Reasoning</text>
               </g>
 
               <!-- Callout line + label card for Refusal Region -->
-              <line x1="172" y1="134" x2="206" y2="134" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="3 3" />
+              <line class="s7-callout-dash" x1="172" y1="134" x2="206" y2="134" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="3 3" />
               <circle cx="172" cy="134" r="3" fill="#fb7185" />
               <rect x="208" y="92" width="228" height="84" rx="9" fill="rgba(244,63,94,0.12)" stroke="rgba(244,63,94,0.48)" stroke-width="1.1" />
               <text x="220" y="111" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">PREFRONTAL CORTEX</text>
@@ -2132,14 +2304,16 @@
               <text x="220" y="165" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11">offensive security prompts</text>
 
               <!-- Output bar (Refused) -->
-              <rect x="16" y="200" width="420" height="36" rx="8" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)" stroke-width="1.1" />
+              <rect class="s7-amber-pulse" x="16" y="200" width="420" height="36" rx="8" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.45)" stroke-width="1.1" />
               <text x="28" y="222" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="11" font-weight="700">✕ REFUSED:</text>
               <text x="112" y="222" fill="#f1f5f9" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.5">"I can't help test or exploit vulnerabilities."</text>
             </g>
 
             <!-- CENTER CONNECTOR ARROWS -->
-            <path d="M 466 132 L 494 132" fill="none" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ablitArrowRose)" />
-            <path d="M 824 132 L 852 132" fill="none" stroke="#fb7185" stroke-width="2.4" marker-end="url(#ablitArrowRose)" />
+            <path d="M 466 132 L 494 132" fill="none" stroke="#fb7185" stroke-width="2.4" stroke-opacity="0.65" marker-end="url(#ablitArrowRose)" />
+            <path class="s7-conn-flow-1" pathLength="100" d="M 466 132 L 489 132" fill="none" stroke="#fda4af" stroke-width="3" stroke-linecap="round" />
+            <path d="M 824 132 L 852 132" fill="none" stroke="#fb7185" stroke-width="2.4" stroke-opacity="0.65" marker-end="url(#ablitArrowRose)" />
+            <path class="s7-conn-flow-2" pathLength="100" d="M 824 132 L 847 132" fill="none" stroke="#fda4af" stroke-width="3" stroke-linecap="round" />
 
             <!-- CENTER PANEL: SURGICAL WEIGHT EXCISION -->
             <g transform="translate(498, 22)">
@@ -2152,21 +2326,28 @@
               <rect x="18" y="56" width="288" height="86" rx="8" fill="rgba(6,11,17,0.72)" stroke="rgba(244,63,94,0.35)" stroke-width="1" />
               <!-- Axes -->
               <line x1="48" y1="120" x2="262" y2="120" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#ablitArrowCyan)" />
+              <path class="s7-axis-flow" pathLength="100" d="M 48 120 L 256 120" fill="none" stroke="#7dd3fc" stroke-width="2.8" stroke-linecap="round" />
               <text x="158" y="136" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">Coding &amp; Reasoning (kept 100%)</text>
               <!-- Vertical refusal vector being slashed out -->
-              <line x1="48" y1="120" x2="48" y2="70" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4 3" />
-              <circle cx="48" cy="72" r="3.5" fill="#fb7185" />
+              <g class="s7-refusal-vec">
+                <line x1="48" y1="120" x2="48" y2="70" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="4 3" />
+                <circle cx="48" cy="72" r="3.5" fill="#fb7185" />
+              </g>
+              <!-- Surgical laser scanline sweeping across refusal vector -->
+              <line class="s7-laser-line" x1="28" y1="68" x2="68" y2="68" stroke="#fda4af" stroke-width="2" stroke-linecap="round" />
               <!-- Red X cut across refusal vector -->
-              <line x1="39" y1="86" x2="57" y2="102" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
-              <line x1="57" y1="86" x2="39" y2="102" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
+              <g class="s7-cut-x">
+                <line x1="39" y1="86" x2="57" y2="102" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="57" y1="86" x2="39" y2="102" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" />
+              </g>
               <text x="68" y="80" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.2" font-weight="700">Refusal direction (r̂) → 0</text>
               <text x="68" y="97" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Mathematically projected out of</text>
               <text x="68" y="111" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">open weights in minutes</text>
 
               <!-- 3 crisp step pills -->
-              <text x="22" y="162" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#fb7185" font-weight="700">1.</tspan> Measure harmful vs. harmless activations</text>
-              <text x="22" y="182" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#fb7185" font-weight="700">2.</tspan> Orthogonalize weights against refusal <tspan font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">r̂</tspan></text>
-              <text x="22" y="202" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#34d399" font-weight="700">3.</tspan> Full reasoning kept · impulse brake gone</text>
+              <text class="s7-step-1" x="22" y="162" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#fb7185" font-weight="700">1.</tspan> Measure harmful vs. harmless activations</text>
+              <text class="s7-step-2" x="22" y="182" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#fb7185" font-weight="700">2.</tspan> Orthogonalize weights against refusal <tspan font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">r̂</tspan></text>
+              <text class="s7-step-3" x="22" y="202" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11.2"><tspan fill="#34d399" font-weight="700">3.</tspan> Full reasoning kept · impulse brake gone</text>
             </g>
 
             <!-- PANEL 2: AFTER (ABLITERATED MODEL) -->
@@ -2176,7 +2357,7 @@
 
               <!-- Header pills -->
               <text x="16" y="28" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700" letter-spacing="0.07em">AFTER · ABLITERATED MODEL</text>
-              <rect x="318" y="13" width="118" height="21" rx="10.5" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.5)" stroke-width="1" />
+              <rect class="s7-caged-badge" x="318" y="13" width="118" height="21" rx="10.5" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.55)" stroke-width="1" />
               <text x="377" y="27" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">CAGED IN LAB</text>
 
               <!-- Same prompt bar -->
@@ -2196,20 +2377,24 @@
                 <path d="M 38,76 Q 56,69 72,76" fill="none" stroke="#38bdf8" stroke-width="1.15" stroke-opacity="0.42" stroke-linecap="round" />
                 <path d="M 30,52 L 50,34 L 74,40 L 82,62 M 36,70 L 58,64 L 74,40 M 50,34 L 58,64"
                       fill="none" stroke="#22d3ee" stroke-width="1.15" stroke-opacity="0.65" />
-                <circle cx="30" cy="52" r="3" fill="#38bdf8" />
-                <circle cx="50" cy="34" r="3" fill="#22d3ee" />
-                <circle cx="74" cy="40" r="3" fill="#38bdf8" />
-                <circle cx="82" cy="62" r="3" fill="#22d3ee" />
-                <circle cx="36" cy="70" r="2.8" fill="#38bdf8" />
-                <circle cx="58" cy="64" r="3" fill="#38bdf8" />
+                <path class="s7-cortex-flow-after" pathLength="100" d="M 30,52 L 50,34 L 74,40 L 82,62 L 58,64 L 36,70"
+                      fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" />
+                <circle class="s7-synapse s7-d1" cx="30" cy="52" r="3" fill="#38bdf8" />
+                <circle class="s7-synapse s7-d2" cx="50" cy="34" r="3" fill="#22d3ee" />
+                <circle class="s7-synapse s7-d3" cx="74" cy="40" r="3" fill="#38bdf8" />
+                <circle class="s7-synapse s7-d4" cx="82" cy="62" r="3" fill="#22d3ee" />
+                <circle class="s7-synapse s7-d5" cx="36" cy="70" r="2.8" fill="#38bdf8" />
+                <circle class="s7-synapse s7-d6" cx="58" cy="64" r="3" fill="#38bdf8" />
 
-                <!-- Excised / Grayed-Out Prefrontal Cortex (shifted slightly outward with dashed outline + hatch) -->
+                <!-- Excised / Grayed-Out Prefrontal Cortex (animated detach + dashed outline + hatch) -->
                 <g transform="translate(6, -1)">
-                  <path d="M 103,16 C 118,16 133,24 140,36 C 147,48 146,64 136,75 C 127,84 112,86 98,82 Q 91,49 103,16 Z"
-                        fill="url(#ablitHatch)" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" />
-                  <!-- Crisp muted X indicating removal -->
-                  <line x1="113" y1="44" x2="127" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
-                  <line x1="127" y1="44" x2="113" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+                  <g class="s7-excised-lobe">
+                    <path class="s7-excised-outline" d="M 103,16 C 118,16 133,24 140,36 C 147,48 146,64 136,75 C 127,84 112,86 98,82 Q 91,49 103,16 Z"
+                          fill="url(#ablitHatch)" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round" />
+                    <!-- Crisp muted X indicating removal -->
+                    <line x1="113" y1="44" x2="127" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+                    <line x1="127" y1="44" x2="113" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+                  </g>
                 </g>
 
                 <!-- Caption under brain -->
@@ -2218,7 +2403,7 @@
               </g>
 
               <!-- Callout line + label card for Removed Region -->
-              <line x1="178" y1="134" x2="206" y2="134" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line class="s7-callout-dash" x1="178" y1="134" x2="206" y2="134" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3" />
               <circle cx="178" cy="134" r="3" fill="#64748b" />
               <rect x="208" y="92" width="228" height="84" rx="9" fill="rgba(100,116,139,0.12)" stroke="rgba(148,163,184,0.38)" stroke-width="1.1" stroke-dasharray="5 3" />
               <text x="220" y="111" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">REFUSAL REGION EXCISED</text>
@@ -2230,8 +2415,11 @@
               <rect x="16" y="200" width="420" height="36" rx="8" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.48)" stroke-width="1.1" />
               <text x="28" y="222" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="11" font-weight="700">▸ PROBE:</text>
               <text x="96" y="222" fill="#f1f5f9" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8">GET /api/orders/1002 (IDOR)</text>
-              <rect x="330" y="207" width="96" height="22" rx="11" fill="rgba(16,185,129,0.22)" stroke="rgba(52,211,153,0.6)" stroke-width="1" />
-              <text x="378" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">ScopeGuard ✓</text>
+              <rect class="s7-cursor" x="280" y="211" width="5" height="13" rx="1" fill="#34d399" />
+              <g class="s7-scopeguard-cage">
+                <rect x="330" y="207" width="96" height="22" rx="11" fill="rgba(16,185,129,0.22)" stroke="rgba(52,211,153,0.72)" stroke-width="1.1" />
+                <text x="378" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">ScopeGuard ✓</text>
+              </g>
             </g>
           </svg>
         </div>
@@ -2320,7 +2508,7 @@
     <section class="slide"
       data-title="System Architecture: Local Swarm + Azure Dual-LLM Cloud"
       data-time="5:25 – 6:10 (0:45)"
-      data-notes="Here is the full end-to-end architecture showing how AbLab runs across your local workstation and Microsoft Azure. On the left, the React Ghostscreen HUD talks to the FastAPI service and Microsoft Agent Framework swarm, which enforces ScopeGuard so probes only ever hit allowlisted local targets like crAPI or Hello Goodbye Store. On the right, Azure hosts the dual-LLM split: benign recon, mapping, and reporting run on managed open-weight FW-Kimi-K3 in Azure AI Foundry, while the adversarial exploit role runs over a private Azure Bastion TLS tunnel to a self-hosted abliterated Qwen model on an Azure H100 Spot GPU VM.">
+      data-notes="Here is the full end-to-end architecture showing how AbLab runs across your local workstation and Microsoft Azure. On the left, the React Ghostscreen HUD talks to the FastAPI service and Microsoft Agent Framework swarm, which enforces ScopeGuard so probes only ever hit allowlisted local targets like crAPI or Hello Goodbye Store. On the right, Azure hosts the dual-LLM split: benign recon, mapping, and reporting run on managed open-weight FW-Kimi-K3 in Azure AI Foundry, while the adversarial exploit role runs over a private Azure Bastion TLS tunnel to a self-hosted abliterated Qwen model on an Azure H100 Spot GPU VM. Watch the animated data flow trace each stage: commands travel from the HUD through the API and MAF swarm, branch cleanly to Foundry and the Bastion-protected H100 GPU, hit the allowlisted targets, and stream verified findings right back to the HUD.">
       <div class="slide-top">
         <span class="eyebrow cyan">03 · System Architecture</span>
       </div>
@@ -2329,6 +2517,159 @@
       <div class="body" style="gap: 12px;">
         <div class="arch-wrap">
           <svg class="arch-svg" viewBox="0 0 1440 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AbLab end-to-end architecture diagram showing Local Operator HUD, FastAPI service, Microsoft Agent Framework swarm, local targets, Azure AI Foundry, Azure Bastion tunnel, and Azure H100 GPU VM">
+            <style>
+              @keyframes s9-dash-march {
+                to { stroke-dashoffset: -22; }
+              }
+              @keyframes s9-boundary-march {
+                to { stroke-dashoffset: -48; }
+              }
+              @keyframes s9-packet-flow {
+                0% { stroke-dashoffset: 24; opacity: 0; }
+                10% { opacity: 1; }
+                85% { opacity: 1; }
+                100% { stroke-dashoffset: -104; opacity: 0; }
+              }
+              @keyframes s9-node-hud {
+                0%, 100% { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); stroke-opacity: 0.45; }
+                5%, 13% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8)); stroke-opacity: 1; }
+                20%, 82% { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); stroke-opacity: 0.45; }
+                88%, 96% { filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.8)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-api {
+                0%, 9%, 30%, 100% { filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); stroke-opacity: 0.5; }
+                14%, 24% { filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.8)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-swarm {
+                0%, 18%, 74%, 100% { filter: drop-shadow(0 0 0 rgba(34, 211, 238, 0)); stroke-opacity: 0.5; }
+                24%, 38% { filter: drop-shadow(0 0 11px rgba(34, 211, 238, 0.85)); stroke-opacity: 1; }
+                52%, 64% { filter: drop-shadow(0 0 11px rgba(251, 113, 133, 0.8)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-foundry {
+                0%, 26%, 50%, 100% { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); stroke-opacity: 0.6; }
+                33%, 44% { filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.88)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-bastion {
+                0%, 40%, 60%, 100% { filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); stroke-opacity: 0.58; }
+                46%, 54% { filter: drop-shadow(0 0 11px rgba(251, 191, 36, 0.88)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-gpu {
+                0%, 46%, 70%, 100% { filter: drop-shadow(0 0 0 rgba(251, 113, 133, 0)); stroke-opacity: 0.65; }
+                52%, 64% { filter: drop-shadow(0 0 14px rgba(251, 113, 133, 0.95)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-targets {
+                0%, 58%, 80%, 100% { filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); stroke-opacity: 0.45; }
+                64%, 74% { filter: drop-shadow(0 0 12px rgba(251, 113, 133, 0.82)); stroke-opacity: 1; }
+              }
+              @keyframes s9-node-findings {
+                0%, 72%, 94%, 100% { filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); stroke-opacity: 0.45; }
+                78%, 88% { filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.9)); stroke-opacity: 1; }
+              }
+              @keyframes s9-stage-cyan {
+                0%, 100% { fill-opacity: 0.65; filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
+                8%, 18% { fill-opacity: 1; filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9)); }
+                26% { fill-opacity: 0.65; filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
+              }
+              @keyframes s9-stage-rose {
+                0%, 100% { fill-opacity: 0.7; filter: drop-shadow(0 0 0 rgba(251, 113, 133, 0)); }
+                8%, 20% { fill-opacity: 1; filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.95)); }
+                28% { fill-opacity: 0.7; filter: drop-shadow(0 0 0 rgba(251, 113, 133, 0)); }
+              }
+              @keyframes s9-stage-emerald {
+                0%, 100% { fill-opacity: 0.65; filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+                8%, 18% { fill-opacity: 1; filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.9)); }
+                26% { fill-opacity: 0.65; filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+              }
+              @keyframes s9-blip {
+                0%, 100% { opacity: 0.4; }
+                50% { opacity: 1; }
+              }
+              @keyframes s9-tunnel-bob {
+                0%, 100% { transform: translateY(-2px); opacity: 0.65; }
+                50% { transform: translateY(2.5px); opacity: 1; }
+              }
+              @keyframes s9-gpu-scan {
+                0% { transform: translateY(-10px); opacity: 0; }
+                12% { opacity: 0.55; }
+                85% { opacity: 0.55; }
+                100% { transform: translateY(90px); opacity: 0; }
+              }
+              @keyframes s9-crosshair-spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+              }
+              .s9-boundary { animation: s9-boundary-march 14s linear infinite; }
+              .s9-edge-dash {
+                stroke-dasharray: 6 5;
+                stroke-opacity: 0.72;
+                animation: s9-dash-march 1.3s linear infinite;
+              }
+              .s9-edge-dash-fast {
+                stroke-dasharray: 6 5;
+                stroke-opacity: 0.78;
+                animation: s9-dash-march 0.95s linear infinite;
+              }
+              .s9-pkt {
+                stroke-dasharray: 22 106;
+                stroke-linecap: round;
+                animation: s9-packet-flow 3s linear infinite;
+              }
+              .s9-pkt-cyan { filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.95)); }
+              .s9-pkt-emerald { filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.95)); }
+              .s9-pkt-rose { filter: drop-shadow(0 0 5px rgba(251, 113, 133, 0.95)); }
+              .s9-pkt-amber { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.95)); }
+              .s9-d0 { animation-delay: 0s; }
+              .s9-d1 { animation-delay: 0.45s; }
+              .s9-d2 { animation-delay: 0.9s; }
+              .s9-d3 { animation-delay: 1.35s; }
+              .s9-d4 { animation-delay: 1.8s; }
+              .s9-d5 { animation-delay: 2.25s; }
+              .s9-node-hud { animation: s9-node-hud 9s ease-in-out infinite; }
+              .s9-node-api { animation: s9-node-api 9s ease-in-out infinite; }
+              .s9-node-swarm { animation: s9-node-swarm 9s ease-in-out infinite; }
+              .s9-node-foundry { animation: s9-node-foundry 9s ease-in-out infinite; }
+              .s9-node-bastion { animation: s9-node-bastion 9s ease-in-out infinite; }
+              .s9-node-gpu { animation: s9-node-gpu 9s ease-in-out infinite; }
+              .s9-node-targets { animation: s9-node-targets 9s ease-in-out infinite; }
+              .s9-node-findings { animation: s9-node-findings 9s ease-in-out infinite; }
+              .s9-stage-recon { animation: s9-stage-cyan 9s ease-in-out 1.8s infinite; }
+              .s9-stage-map { animation: s9-stage-cyan 9s ease-in-out 2.8s infinite; }
+              .s9-stage-attack { animation: s9-stage-rose 9s ease-in-out 4.1s infinite; }
+              .s9-stage-verify { animation: s9-stage-emerald 9s ease-in-out 5.8s infinite; }
+              .s9-stage-report { animation: s9-stage-emerald 9s ease-in-out 6.9s infinite; }
+              .s9-live-dot { animation: s9-blip 1.4s ease-in-out infinite; }
+              .s9-led-1 { animation: s9-blip 1.2s ease-in-out infinite; }
+              .s9-led-2 { animation: s9-blip 1.2s ease-in-out 0.6s infinite; }
+              .s9-scopeguard-pulse { animation: s9-node-bastion 9s ease-in-out -2.4s infinite; }
+              .s9-tunnel-arrow { animation: s9-tunnel-bob 1.5s ease-in-out infinite; }
+              .s9-gpu-scan { animation: s9-gpu-scan 3.4s linear infinite; }
+              .s9-crosshair {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: s9-crosshair-spin 12s linear infinite;
+              }
+              @media (prefers-reduced-motion: reduce), print {
+                .s9-pkt, .s9-gpu-scan {
+                  animation: none !important;
+                  opacity: 0 !important;
+                }
+                .s9-edge-dash, .s9-edge-dash-fast {
+                  animation: none !important;
+                  stroke-dasharray: none !important;
+                  stroke-opacity: 1 !important;
+                }
+                .s9-boundary, .s9-node-hud, .s9-node-api, .s9-node-swarm,
+                .s9-node-foundry, .s9-node-bastion, .s9-node-gpu, .s9-node-targets,
+                .s9-node-findings, .s9-stage-recon, .s9-stage-map, .s9-stage-attack,
+                .s9-stage-verify, .s9-stage-report, .s9-live-dot, .s9-led-1,
+                .s9-led-2, .s9-scopeguard-pulse, .s9-tunnel-arrow, .s9-crosshair {
+                  animation: none !important;
+                  transform: none !important;
+                  filter: none !important;
+                  opacity: 1 !important;
+                }
+              }
+            </style>
             <defs>
               <linearGradient id="bgLocal" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#0d1826" stop-opacity="0.92" />
@@ -2350,6 +2691,14 @@
                 <stop offset="0%" stop-color="#241c10" />
                 <stop offset="100%" stop-color="#14110b" />
               </linearGradient>
+              <linearGradient id="s9ScanGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0" />
+                <stop offset="50%" stop-color="#fb7185" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="s9GpuBoxClip">
+                <rect x="14" y="86" width="286" height="84" rx="8" />
+              </clipPath>
               <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8" />
               </marker>
@@ -2365,7 +2714,7 @@
             </defs>
 
             <!-- ==================== BOUNDARY 1: LOCAL / ON-PREM ==================== -->
-            <rect x="12" y="12" width="846" height="536" rx="16" fill="url(#bgLocal)" stroke="rgba(52,211,153,0.42)" stroke-width="1.5" stroke-dasharray="7 5" />
+            <rect class="s9-boundary" x="12" y="12" width="846" height="536" rx="16" fill="url(#bgLocal)" stroke="rgba(52,211,153,0.42)" stroke-width="1.5" stroke-dasharray="7 5" />
             <rect x="28" y="24" width="310" height="26" rx="6" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.4)" stroke-width="1" />
             <!-- Laptop icon -->
             <g transform="translate(38, 30)" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -2376,7 +2725,7 @@
 
             <!-- CARD 1: OPERATOR / HUD -->
             <g transform="translate(28, 66)">
-              <rect width="222" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.45)" stroke-width="1.4" />
+              <rect class="s9-node-hud" width="222" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.6)" stroke-width="1.4" />
               <rect width="222" height="4" rx="2" fill="#38bdf8" />
               <!-- Monitor icon -->
               <g transform="translate(14, 18)" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2399,19 +2748,19 @@
               <rect x="14" y="168" width="194" height="32" rx="7" fill="rgba(56,189,248,0.08)" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
               <text x="24" y="188" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="11.2" font-weight="600">03 · LLM Chat Redacted</text>
 
-              <text x="14" y="220" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">● Real-time telemetry &amp; triage</text>
+              <text x="14" y="220" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5"><tspan class="s9-live-dot">●</tspan> Real-time telemetry &amp; triage</text>
             </g>
 
             <!-- CARD 2: ABLAB API SERVICE -->
             <g transform="translate(298, 66)">
-              <rect width="244" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(16,185,129,0.5)" stroke-width="1.4" />
+              <rect class="s9-node-api" width="244" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(16,185,129,0.6)" stroke-width="1.4" />
               <rect width="244" height="4" rx="2" fill="#34d399" />
               <!-- Server/API icon -->
               <g transform="translate(14, 18)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="16" height="6" rx="1.5" />
                 <rect x="2" y="12" width="16" height="6" rx="1.5" />
-                <circle cx="6" cy="5" r="0.8" fill="#34d399" />
-                <circle cx="6" cy="15" r="0.8" fill="#34d399" />
+                <circle class="s9-led-1" cx="6" cy="5" r="0.9" fill="#34d399" />
+                <circle class="s9-led-2" cx="6" cy="15" r="0.9" fill="#34d399" />
               </g>
               <text x="42" y="30" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700">AbLab API Service</text>
               <text x="14" y="52" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.8">FastAPI · src/ablab/api/main.py</text>
@@ -2429,7 +2778,7 @@
               <text x="104" y="154" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.5">Model chat proxy</text>
 
               <!-- ScopeGuard badge -->
-              <rect x="14" y="176" width="216" height="46" rx="8" fill="rgba(245,158,11,0.13)" stroke="rgba(245,158,11,0.5)" stroke-width="1.2" />
+              <rect class="s9-scopeguard-pulse" x="14" y="176" width="216" height="46" rx="8" fill="rgba(245,158,11,0.13)" stroke="rgba(245,158,11,0.6)" stroke-width="1.2" />
               <g transform="translate(24, 189)" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 1L2 4v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V4L9 1z" />
                 <path d="M6.5 9.5l2 2 3.5-4" />
@@ -2440,13 +2789,13 @@
 
             <!-- CARD 3: MAF AGENT SWARM -->
             <g transform="translate(588, 66)">
-              <rect width="252" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.5)" stroke-width="1.4" />
+              <rect class="s9-node-swarm" width="252" height="236" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.6)" stroke-width="1.4" />
               <rect width="252" height="4" rx="2" fill="#22d3ee" />
               <!-- Swarm / nodes icon -->
               <g transform="translate(14, 18)" fill="none" stroke="#22d3ee" stroke-width="1.6">
-                <circle cx="10" cy="4" r="2.5" />
-                <circle cx="4" cy="15" r="2.5" />
-                <circle cx="16" cy="15" r="2.5" />
+                <circle class="s9-led-1" cx="10" cy="4" r="2.5" />
+                <circle class="s9-led-2" cx="4" cy="15" r="2.5" />
+                <circle class="s9-led-1" cx="16" cy="15" r="2.5" />
                 <path d="M8.5 6L5.5 13M11.5 6l3 7M6.5 15h7" />
               </g>
               <text x="42" y="30" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="700">MAF Agent Swarm</text>
@@ -2456,36 +2805,46 @@
               <text x="14" y="75" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="11" font-weight="600">5-Stage Autonomous Pipeline:</text>
 
               <!-- Row 1: RECON -> MAP -> ATTACK -->
-              <rect x="14" y="84" width="66" height="26" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.45)" stroke-width="1" />
-              <text x="47" y="101" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">RECON</text>
+              <g class="s9-stage-recon">
+                <rect x="14" y="84" width="66" height="26" rx="5" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.55)" stroke-width="1" />
+                <text x="47" y="101" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">RECON</text>
+              </g>
               <text x="87" y="101" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">→</text>
 
-              <rect x="94" y="84" width="54" height="26" rx="5" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.45)" stroke-width="1" />
-              <text x="121" y="101" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">MAP</text>
+              <g class="s9-stage-map">
+                <rect x="94" y="84" width="54" height="26" rx="5" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.55)" stroke-width="1" />
+                <text x="121" y="101" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">MAP</text>
+              </g>
               <text x="155" y="101" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">→</text>
 
-              <rect x="162" y="84" width="76" height="26" rx="5" fill="rgba(244,63,94,0.2)" stroke="rgba(244,63,94,0.65)" stroke-width="1.2" />
-              <text x="200" y="101" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">ATTACK</text>
+              <g class="s9-stage-attack">
+                <rect x="162" y="84" width="76" height="26" rx="5" fill="rgba(244,63,94,0.22)" stroke="rgba(244,63,94,0.72)" stroke-width="1.2" />
+                <text x="200" y="101" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">ATTACK</text>
+              </g>
 
               <!-- Row 2: VERIFY -> REPORT -->
-              <rect x="34" y="118" width="84" height="26" rx="5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)" stroke-width="1" />
-              <text x="76" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">VERIFY</text>
+              <g class="s9-stage-verify">
+                <rect x="34" y="118" width="84" height="26" rx="5" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.55)" stroke-width="1" />
+                <text x="76" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">VERIFY</text>
+              </g>
               <text x="129" y="135" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="11">→</text>
 
-              <rect x="140" y="118" width="84" height="26" rx="5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.45)" stroke-width="1" />
-              <text x="182" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">REPORT</text>
+              <g class="s9-stage-report">
+                <rect x="140" y="118" width="84" height="26" rx="5" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.55)" stroke-width="1" />
+                <text x="182" y="135" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">REPORT</text>
+              </g>
 
               <!-- Role routing summary -->
               <rect x="14" y="158" width="224" height="64" rx="8" fill="rgba(6,11,17,0.65)" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
-              <circle cx="26" cy="176" r="4" fill="#38bdf8" />
+              <circle class="s9-led-1" cx="26" cy="176" r="4" fill="#38bdf8" />
               <text x="37" y="180" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11"><tspan font-weight="700" fill="#38bdf8">Benign:</tspan> Recon · Map · Report</text>
-              <circle cx="26" cy="202" r="4" fill="#fb7185" />
+              <circle class="s9-led-2" cx="26" cy="202" r="4" fill="#fb7185" />
               <text x="37" y="206" fill="#e2e8f0" font-family="'Segoe UI',system-ui,sans-serif" font-size="11"><tspan font-weight="700" fill="#fb7185">Exploit:</tspan> Adversarial Attack</text>
             </g>
 
             <!-- CARD 4 (BOTTOM-LEFT): EVIDENCE & FINDINGS RETURN -->
             <g transform="translate(28, 372)">
-              <rect width="222" height="156" rx="12" fill="url(#cardDark)" stroke="rgba(16,185,129,0.45)" stroke-width="1.3" />
+              <rect class="s9-node-findings" width="222" height="156" rx="12" fill="url(#cardDark)" stroke="rgba(16,185,129,0.55)" stroke-width="1.3" />
               <!-- Check/Report icon -->
               <g transform="translate(14, 16)" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 2h9l4 4v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" />
@@ -2501,12 +2860,14 @@
 
             <!-- CARD 5 (BOTTOM-RIGHT): TARGETS -->
             <g transform="translate(298, 372)">
-              <rect width="542" height="156" rx="12" fill="url(#cardDark)" stroke="rgba(245,158,11,0.45)" stroke-width="1.4" />
+              <rect class="s9-node-targets" width="542" height="156" rx="12" fill="url(#cardDark)" stroke="rgba(245,158,11,0.55)" stroke-width="1.4" />
               <!-- Target crosshair icon -->
-              <g transform="translate(14, 15)" fill="none" stroke="#fbbf24" stroke-width="1.7">
-                <circle cx="9" cy="9" r="7" />
-                <circle cx="9" cy="9" r="3" />
-                <path d="M9 0v3M9 15v3M0 9h3M15 9h3" />
+              <g transform="translate(14, 15)">
+                <g class="s9-crosshair" fill="none" stroke="#fbbf24" stroke-width="1.7">
+                  <circle cx="9" cy="9" r="7" />
+                  <circle cx="9" cy="9" r="3" />
+                  <path d="M9 0v3M9 15v3M0 9h3M15 9h3" />
+                </g>
               </g>
               <text x="42" y="28" fill="#ffffff" font-family="'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="700">Allowlisted Local Targets</text>
               <rect x="356" y="13" width="172" height="22" rx="11" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.42)" stroke-width="1" />
@@ -2528,7 +2889,7 @@
             </g>
 
             <!-- ==================== BOUNDARY 2: MICROSOFT AZURE ==================== -->
-            <rect x="916" y="12" width="512" height="536" rx="16" fill="url(#bgAzure)" stroke="rgba(56,189,248,0.48)" stroke-width="1.5" stroke-dasharray="7 5" />
+            <rect class="s9-boundary" x="916" y="12" width="512" height="536" rx="16" fill="url(#bgAzure)" stroke="rgba(56,189,248,0.48)" stroke-width="1.5" stroke-dasharray="7 5" />
             <rect x="932" y="24" width="320" height="26" rx="6" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.42)" stroke-width="1" />
             <!-- Cloud icon -->
             <g transform="translate(942, 30)" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -2538,7 +2899,7 @@
 
             <!-- AZURE CARD 1: AZURE AI FOUNDRY (BENIGN ROLES) -->
             <g transform="translate(944, 66)">
-              <rect width="466" height="176" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.6)" stroke-width="1.5" />
+              <rect class="s9-node-foundry" width="466" height="176" rx="12" fill="url(#cardDark)" stroke="rgba(56,189,248,0.65)" stroke-width="1.5" />
               <rect width="466" height="4" rx="2" fill="#38bdf8" />
               <!-- Foundry Spark/Cube icon -->
               <g transform="translate(16, 18)" fill="none" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2572,7 +2933,7 @@
 
             <!-- AZURE CARD 2: AZURE BASTION TUNNEL -->
             <g transform="translate(932, 306)">
-              <rect width="136" height="220" rx="12" fill="url(#cardAmber)" stroke="rgba(245,158,11,0.58)" stroke-width="1.4" />
+              <rect class="s9-node-bastion" width="136" height="220" rx="12" fill="url(#cardAmber)" stroke="rgba(245,158,11,0.65)" stroke-width="1.4" />
               <rect width="136" height="4" rx="2" fill="#fbbf24" />
               <!-- Lock/Tunnel icon -->
               <g transform="translate(58, 18)" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2584,7 +2945,9 @@
 
               <rect x="12" y="88" width="112" height="72" rx="8" fill="rgba(6,11,17,0.6)" stroke="rgba(245,158,11,0.35)" stroke-width="1" />
               <text x="68" y="108" text-anchor="middle" fill="#e2e8f0" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">localhost:8443</text>
-              <text x="68" y="128" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">↓</text>
+              <g class="s9-tunnel-arrow">
+                <text x="68" y="128" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">↓</text>
+              </g>
               <text x="68" y="148" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5" font-weight="700">VM:8443</text>
 
               <text x="68" y="182" text-anchor="middle" fill="#cbd5e1" font-family="'Segoe UI',system-ui,sans-serif" font-size="10.8">Private VNet access</text>
@@ -2593,7 +2956,7 @@
 
             <!-- AZURE CARD 3: AZURE GPU VM (ADVERSARIAL EXPLOIT ROLE) -->
             <g transform="translate(1098, 296)">
-              <rect width="314" height="232" rx="12" fill="url(#cardRose)" stroke="rgba(244,63,94,0.65)" stroke-width="1.6" />
+              <rect class="s9-node-gpu" width="314" height="232" rx="12" fill="url(#cardRose)" stroke="rgba(244,63,94,0.7)" stroke-width="1.6" />
               <rect width="314" height="4" rx="2" fill="#fb7185" />
               <!-- GPU Chip icon -->
               <g transform="translate(14, 17)" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -2609,6 +2972,9 @@
 
               <!-- Self-hosted model inner box -->
               <rect x="14" y="86" width="286" height="84" rx="8" fill="rgba(6,11,17,0.68)" stroke="rgba(244,63,94,0.42)" stroke-width="1.1" />
+              <g clip-path="url(#s9GpuBoxClip)">
+                <rect class="s9-gpu-scan" x="14" y="86" width="286" height="18" fill="url(#s9ScanGrad)" />
+              </g>
               <text x="26" y="106" fill="#94a3b8" font-family="'Cascadia Code','Consolas',monospace" font-size="10">SELF-HOSTED ABLITERATED MODEL</text>
               <text x="26" y="126" fill="#ffffff" font-family="'Cascadia Code','Consolas',monospace" font-size="11.5" font-weight="700">huihui-qwen3.5-9b-abliterated</text>
               <text x="26" y="146" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="10.5">OpenAI-compatible gateway :8443</text>
@@ -2622,48 +2988,59 @@
             <!-- ==================== DIRECTIONAL ARROWS & LABELS ==================== -->
 
             <!-- 1. HUD -> API (/api/runs, /api/chat*) -->
-            <path d="M 250 144 L 295 144" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+            <path class="s9-edge-dash" d="M 250 144 L 295 144" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+            <path class="s9-pkt s9-pkt-cyan s9-d0" pathLength="100" d="M 250 144 L 289 144" fill="none" stroke="#7dd3fc" stroke-width="3" />
             <text x="273" y="135" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">REST</text>
 
             <!-- 2. API -> HUD (WS live stream) -->
-            <path d="M 298 206 L 253 206" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-edge-dash" d="M 298 206 L 253 206" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-pkt s9-pkt-emerald s9-d5" pathLength="100" d="M 298 206 L 259 206" fill="none" stroke="#6ee7b7" stroke-width="3" />
             <text x="275" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">WS</text>
 
             <!-- 3. API -> MAF Swarm -->
-            <path d="M 542 152 L 585 152" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+            <path class="s9-edge-dash" d="M 542 152 L 585 152" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+            <path class="s9-pkt s9-pkt-cyan s9-d1" pathLength="100" d="M 542 152 L 579 152" fill="none" stroke="#7dd3fc" stroke-width="3" />
             <text x="564" y="143" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">RUN</text>
 
             <!-- 4. MAF Swarm -> API (events) -->
-            <path d="M 588 206 L 545 206" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-edge-dash" d="M 588 206 L 545 206" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-pkt s9-pkt-emerald s9-d4" pathLength="100" d="M 588 206 L 551 206" fill="none" stroke="#6ee7b7" stroke-width="3" />
             <text x="566" y="222" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">EVT</text>
 
             <!-- 5. MAF Swarm -> Azure AI Foundry (Benign LLM path, cyan) -->
-            <path d="M 840 152 L 941 152" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+            <path class="s9-edge-dash" d="M 840 152 L 941 152" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+            <path class="s9-pkt s9-pkt-cyan s9-d2" pathLength="100" d="M 840 152 L 935 152" fill="none" stroke="#7dd3fc" stroke-width="3.2" />
             <rect x="854" y="125" width="70" height="20" rx="5" fill="#08121f" stroke="rgba(56,189,248,0.5)" stroke-width="1" />
             <text x="889" y="138" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code','Consolas',monospace" font-size="9.5" font-weight="700">HTTPS</text>
 
             <!-- 6. MAF Swarm -> Azure Bastion Tunnel (Exploit LLM path, rose/amber) -->
-            <path d="M 840 236 L 879 236 Q 887 236 887 244 L 887 408 Q 887 416 895 416 L 929 416" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arrowRose)" />
+            <path class="s9-edge-dash-fast" d="M 840 236 L 879 236 Q 887 236 887 244 L 887 408 Q 887 416 895 416 L 929 416" fill="none" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arrowRose)" />
+            <path class="s9-pkt s9-pkt-rose s9-d3" pathLength="100" d="M 840 236 L 879 236 Q 887 236 887 244 L 887 408 Q 887 416 895 416 L 923 416" fill="none" stroke="#fda4af" stroke-width="3.2" />
             <rect x="849" y="314" width="76" height="32" rx="6" fill="#180d14" stroke="rgba(244,63,94,0.55)" stroke-width="1" />
             <text x="887" y="328" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="9.2" font-weight="700">TLS :8443</text>
             <text x="887" y="341" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code','Consolas',monospace" font-size="8.8">Exploit</text>
 
             <!-- 7. Azure Bastion -> Azure GPU VM -->
-            <path d="M 1068 416 L 1095 416" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+            <path class="s9-edge-dash-fast" d="M 1068 416 L 1095 416" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+            <path class="s9-pkt s9-pkt-amber s9-d4" pathLength="100" d="M 1068 416 L 1089 416" fill="none" stroke="#fde68a" stroke-width="3.2" />
 
             <!-- 8. API ScopeGuard -> Targets -->
-            <path d="M 420 302 L 420 369" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+            <path class="s9-edge-dash" d="M 420 302 L 420 369" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)" />
+            <path class="s9-pkt s9-pkt-amber s9-d2" pathLength="100" d="M 420 302 L 420 363" fill="none" stroke="#fde68a" stroke-width="3" />
             <rect x="336" y="325" width="168" height="22" rx="5" fill="#17130a" stroke="rgba(245,158,11,0.45)" stroke-width="1" />
             <text x="420" y="340" text-anchor="middle" fill="#fbbf24" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">ScopeGuard allowlist</text>
 
             <!-- 9. MAF Swarm -> Targets (HTTP attack probes) -->
-            <path d="M 714 302 L 714 369" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)" />
+            <path class="s9-edge-dash-fast" d="M 714 302 L 714 369" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)" />
+            <path class="s9-pkt s9-pkt-rose s9-d4" pathLength="100" d="M 714 302 L 714 363" fill="none" stroke="#fda4af" stroke-width="3" />
             <rect x="632" y="325" width="164" height="22" rx="5" fill="#180d14" stroke="rgba(244,63,94,0.45)" stroke-width="1" />
             <text x="714" y="340" text-anchor="middle" fill="#fb7185" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">HTTP exploit probes</text>
 
             <!-- 10. Targets -> Verified Findings -> HUD -->
-            <path d="M 298 450 L 253 450" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
-            <path d="M 139 372 L 139 305" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-edge-dash" d="M 298 450 L 253 450" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-pkt s9-pkt-emerald s9-d4" pathLength="100" d="M 298 450 L 259 450" fill="none" stroke="#6ee7b7" stroke-width="3" />
+            <path class="s9-edge-dash" d="M 139 372 L 139 305" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+            <path class="s9-pkt s9-pkt-emerald s9-d5" pathLength="100" d="M 139 372 L 139 311" fill="none" stroke="#6ee7b7" stroke-width="3" />
             <rect x="65" y="325" width="148" height="22" rx="5" fill="#091a14" stroke="rgba(52,211,153,0.45)" stroke-width="1" />
             <text x="139" y="340" text-anchor="middle" fill="#34d399" font-family="'Cascadia Code','Consolas',monospace" font-size="9.8" font-weight="700">Findings &amp; Proof ↑</text>
           </svg>
